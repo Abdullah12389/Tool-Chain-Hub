@@ -1,0 +1,178 @@
+@using toolhub.Data
+@model toolhub.Data.Workflow
+
+@{
+    bool isEdit = ViewBag.Page == "Edit";
+    bool isViewOnly = ViewBag.IsViewOnly ?? false;
+    ViewData["Title"] = isViewOnly ? "View Workflow" : (isEdit ? "Edit Workflow" : "Create Workflow");
+    var tools = ViewBag.Tools as IEnumerable<Tool> ?? Enumerable.Empty<Tool>();
+    var selectedVisibility = Model?.Visibility ?? Visibility.PRIVATE;
+}
+
+@section Breadcrumb {
+    <nav aria-label="breadcrumb" class="th-breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Index">Workflows</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+        </ol>
+    </nav>
+}
+
+<div class="card th-card">
+    <div class="card-header bg-white border-bottom py-3">
+        <h4 class="mb-0 fw-bold">@ViewData["Title"]</h4>
+    </div>
+
+    <div class="card-body p-4">
+        <form id="workflowForm" asp-controller="Workflow" asp-action="@(isEdit ? "Edit" : "Create")" method="post">
+            @if (isEdit)
+            {
+                <input type="hidden" name="Id" value="@Model?.Id" />
+            }
+            <input type="hidden" id="ToolIds" name="ToolIds" />
+            <input type="hidden" id="GraphJson" name="GraphJson" value="@Model?.GraphJson" />
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label for="Title" class="form-label fw-semibold">Workflow Title</label>
+                    <input type="text"
+                           class="form-control"
+                           id="Title"
+                           name="Title"
+                           value="@(isEdit || isViewOnly ? Model?.Title : "")"
+                           readonly="@isViewOnly"
+                           required />
+                </div>
+                <div class="col-md-5">
+                    <label for="Description" class="form-label fw-semibold">Description</label>
+                    <input type="text"
+                           class="form-control"
+                           id="Description"
+                           name="Description"
+                           value="@(isEdit || isViewOnly ? Model?.Description : "")"
+                           readonly="@isViewOnly"
+                           required />
+                </div>
+                <div class="col-md-3">
+                    <label for="Visibility" class="form-label fw-semibold">Visibility</label>
+                    <select id="Visibility" name="Visibility" class="form-select" disabled="@isViewOnly">
+                        <option value="PRIVATE" selected="@(selectedVisibility == Visibility.PRIVATE)">Private (Only Me)</option>
+                        <option value="PUBLIC" selected="@(selectedVisibility == Visibility.PUBLIC)">Public (Everyone)</option>
+                    </select>
+                </div>
+            </div>
+
+            @if (!isViewOnly)
+            {
+                <div class="mb-3 d-flex align-items-center gap-2">
+                    <label for="toolSelector" class="form-label fw-semibold mb-0">Add Tool:</label>
+                    <select id="toolSelector" class="form-select w-auto">
+                        @foreach (var tool in tools)
+                        {
+                            <option value="@tool.Id">@tool.Name</option>
+                        }
+                    </select>
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="addSelectedToolNode()">
+                        + Add to Canvas
+                    </button>
+                </div>
+            }
+
+            <!-- Drawflow Canvas -->
+            <div id="drawflow" class="border rounded mb-4" style="height: 500px; width: 100%; background: #f8fafc;"></div>
+
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-controller="Workflow" asp-action="Index" class="btn btn-outline-secondary">
+                    @(isViewOnly ? "Back" : "Cancel")
+                </a>
+                @if (!isViewOnly)
+                {
+                    <button type="submit" class="btn btn-primary">
+                        @(isEdit ? "Update Workflow" : "Save Workflow")
+                    </button>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+<template id="tpl-node-start">
+    @await Component.InvokeAsync("ToolNode", new ToolNodeViewModel
+    {
+        ToolId = 0,
+        Name = "Start",
+        Url = "",
+        IsStartNode = true,
+        IsViewOnly = isViewOnly
+    })
+</template>
+
+@foreach (var tool in tools)
+{
+    <template id="tpl-node-@tool.Id">
+        @await Component.InvokeAsync("ToolNode", new ToolNodeViewModel
+        {
+            ToolId = tool.Id,
+            Name = tool.Name,
+            Url = tool.Url,
+            IsVerified = tool.IsVerified,
+            IsStartNode = false,
+            IsViewOnly = isViewOnly
+        })
+    </template>
+}
+
+@section Scripts {
+    <script>
+        const isViewOnly = @isViewOnly.ToString().ToLower();
+        const container = document.getElementById("drawflow");
+        const editor = new Drawflow(container);
+
+        if (isViewOnly) editor.editor_mode = "fixed";
+        editor.start();
+
+        const savedJson = document.getElementById("GraphJson").value;
+        if (savedJson) {
+            editor.import(JSON.parse(savedJson));
+        } else {
+            const startHtml = document.getElementById("tpl-node-start").innerHTML;
+            editor.addNode("start", 0, 1, 80, 200, "start-node", {}, startHtml);
+        }
+
+        function addSelectedToolNode(fromNodeId = null, x = 350, y = 200) {
+            const select = document.getElementById("toolSelector");
+            if (!select.value) return;
+            const html = document.getElementById(`tpl-node-${select.value}`).innerHTML;
+            const newId = editor.addNode("tool", 1, 1, x, y, "tool-node", { toolId: select.value }, html);
+
+            if (fromNodeId) {
+                editor.addConnection(fromNodeId, newId, "output_1", "input_1");
+            }
+        }
+        function addNextNode(btn) {
+            const nodeEl = btn.closest(".drawflow-node");
+            const id = parseInt(nodeEl.id.replace("node-", ""));
+            const node = editor.getNodeFromId(id);
+            addSelectedToolNode(id, node.pos_x + 260, node.pos_y);
+        }
+
+        function deleteThisNode(btn) {
+            const nodeEl = btn.closest(".drawflow-node");
+            editor.removeNodeId(nodeEl.id);
+        }
+        document.getElementById("workflowForm").addEventListener("submit", () => {
+            const graphData = editor.export();
+            document.getElementById("GraphJson").value = JSON.stringify(graphData);
+            const toolIds = new Set();
+            const nodes = graphData.drawflow.Home.data;
+            for (const key in nodes) {
+                const toolId = nodes[key].data?.toolId;
+                if (toolId) {
+                    toolIds.add(parseInt(toolId));
+                }
+            }
+            document.getElementById("ToolIds").value = Array.from(toolIds).join(",");
+        });
+    </script>
+}

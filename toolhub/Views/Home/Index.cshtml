@@ -1,0 +1,90 @@
+﻿@model toolhub.Models.HomeStatsViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="th-hero mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge bg-primary-subtle text-primary fw-semibold mb-2 px-3 py-2 rounded-pill">
+                Developer Toolchain &amp; Workflow Registry
+            </span>
+            <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -0.02em;">
+                Build, connect, and verify developer workflows.
+            </h1>
+            <p class="lead text-muted mb-4">
+                ToolHub lets engineers catalog developer tools, compose visual toolchains with Drawflow,
+                track workflow issues through structured lifecycles, and collaborate with the community.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Workflow" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                    Explore Workflows &rarr;
+                </a>
+                <a asp-controller="Tool" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
+                    Browse Tools
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="th-stat-card d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="th-stat-label">Tools in Library</div>
+                            <div class="th-stat-value">@Model.TotalTools</div>
+                        </div>
+                        <a asp-controller="Tool" asp-action="Index" class="btn btn-sm btn-outline-primary">View Tools</a>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="th-stat-card">
+                        <div class="th-stat-label">Public Workflows</div>
+                        <div class="th-stat-value">@Model.TotalPublicWorkflows</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="th-stat-card">
+                        <div class="th-stat-label">Contributors</div>
+                        <div class="th-stat-value">@Model.TotalContributors</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card th-card h-100">
+            <div class="card-body">
+                <div class="text-primary fw-bold small text-uppercase mb-2">01. Catalog Tools</div>
+                <h5 class="fw-bold">Verified Tool Library</h5>
+                <p class="text-muted small mb-0">
+                    Submit developer tools with URLs and descriptions. Admins verify trusted tools and notify contributors in real time.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card th-card h-100">
+            <div class="card-body">
+                <div class="text-primary fw-bold small text-uppercase mb-2">02. Compose Workflows</div>
+                <h5 class="fw-bold">Visual Drawflow Pipelines</h5>
+                <p class="text-muted small mb-0">
+                    Link tools into interactive node graphs. Keep drafts Private in your profile or publish them Publicly anytime.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card th-card h-100">
+            <div class="card-body">
+                <div class="text-primary fw-bold small text-uppercase mb-2">03. Track Issues</div>
+                <h5 class="fw-bold">Step-by-Step Resolution</h5>
+                <p class="text-muted small mb-0">
+                    Report workflow issues and track them from Initiated &rarr; In Progress &rarr; Resolved with live SignalR notifications.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

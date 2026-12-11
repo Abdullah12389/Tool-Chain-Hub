@@ -1,0 +1,263 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "My Profile";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<!-- Stats Overview -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="th-stat-card">
+            <div class="th-stat-label">Workflows Posted</div>
+            <div class="th-stat-value">@Model.WorkflowsPostedCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="th-stat-card">
+            <div class="th-stat-label">Upvotes Received</div>
+            <div class="th-stat-value text-success">@Model.UpvotesReceivedCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="th-stat-card">
+            <div class="th-stat-label">Upvotes Given</div>
+            <div class="th-stat-value text-info">@Model.UpvotesGivenCount</div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Settings Form -->
+<div class="card th-card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-semibold">Profile Details</h5>
+        @if (!string.IsNullOrWhiteSpace(Model.Input?.GithubProfileUrl))
+        {
+            <a href="@Model.Input.GithubProfileUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">
+                GitHub Profile &rarr;
+            </a>
+        }
+    </div>
+    <div class="card-body">
+        <form id="profile-form" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="Input.Username" class="form-label fw-semibold"></label>
+                    <input asp-for="Input.Username" class="form-control" placeholder="Choose your username" />
+                    <span asp-validation-for="Input.Username" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Input.PhoneNumber" class="form-label fw-semibold"></label>
+                    <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Optional phone number" />
+                    <span asp-validation-for="Input.PhoneNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-md-12">
+                    <label asp-for="Input.GithubProfileUrl" class="form-label fw-semibold"></label>
+                    <input asp-for="Input.GithubProfileUrl" class="form-control" placeholder="https://github.com/username" />
+                    <span asp-validation-for="Input.GithubProfileUrl" class="text-danger small"></span>
+                </div>
+                <div class="col-md-12">
+                    <label asp-for="Input.Bio" class="form-label fw-semibold"></label>
+                    <textarea asp-for="Input.Bio" class="form-control" rows="2" placeholder="Tell the community what you build..."></textarea>
+                    <span asp-validation-for="Input.Bio" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mt-3 d-flex justify-content-end">
+                <button id="update-profile-button" type="submit" class="btn btn-primary">Save Profile</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Profile Search Bar -->
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text"
+               name="SearchTerm"
+               value="@Model.SearchTerm"
+               class="form-control"
+               placeholder="Search your workflows, tools, or issues..." />
+        <button type="submit" class="btn btn-primary">Search</button>
+        @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+        {
+            <a asp-page="./Index" class="btn btn-outline-secondary">Clear</a>
+        }
+    </div>
+</form>
+
+<!-- Workspace Tabs -->
+<ul class="nav nav-tabs mb-3" id="profileTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="workflows-tab" data-bs-toggle="tab" data-bs-target="#my-workflows" type="button" role="tab">
+            My Workflows <span class="badge bg-secondary ms-1">@Model.MyWorkflows.Count()</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tools-tab" data-bs-toggle="tab" data-bs-target="#my-tools" type="button" role="tab">
+            My Tools <span class="badge bg-secondary ms-1">@Model.MyTools.Count()</span>
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="issues-tab" data-bs-toggle="tab" data-bs-target="#my-issues" type="button" role="tab">
+            My Issues <span class="badge bg-secondary ms-1">@Model.MyIssues.Count()</span>
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content" id="profileTabsContent">
+    <!-- MY WORKFLOWS -->
+    <div class="tab-pane fade show active" id="my-workflows" role="tabpanel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">My Workflows</h5>
+            <a asp-area="" asp-controller="Workflow" asp-action="Create" class="btn btn-sm btn-primary">+ New Workflow</a>
+        </div>
+        @if (!Model.MyWorkflows.Any())
+        {
+            <div class="alert alert-light border">No workflows found.</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var wf in Model.MyWorkflows)
+                {
+                    <div class="col-md-6">
+                        <div class="card th-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="card-title fw-bold mb-0">
+                                        <a asp-area="" asp-controller="Workflow" asp-action="Details" asp-route-id="@wf.Id" class="text-decoration-none">
+                                            @wf.Title
+                                        </a>
+                                    </h6>
+                                    <div class="d-flex gap-1">
+                                        @if (wf.Visibility == toolhub.Data.Visibility.PRIVATE)
+                                        {
+                                            <span class="badge bg-warning text-dark">Private</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-info text-dark">Public</span>
+                                        }
+                                        <span class="badge @(wf.IsVerified ? "bg-success" : "bg-secondary")">
+                                            @(wf.IsVerified ? "Verified" : "Unverified")
+                                        </span>
+                                    </div>
+                                </div>
+                                <p class="card-text text-muted small flex-grow-1">@wf.Description</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                                    <span class="text-muted small">@wf.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                    <div class="d-flex gap-2">
+                                        <a asp-area="" asp-controller="Workflow" asp-action="Edit" asp-route-id="@wf.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <form asp-area="" asp-controller="Workflow" asp-action="Delete" asp-route-id="@wf.Id" method="post" onsubmit="return confirm('Delete workflow @wf.Title?');">
+                                            <input type="hidden" name="returnUrl" value="/Identity/Account/Manage" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- MY TOOLS -->
+    <div class="tab-pane fade" id="my-tools" role="tabpanel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">My Tools</h5>
+            <a asp-area="" asp-controller="Tool" asp-action="Create" class="btn btn-sm btn-primary">+ New Tool</a>
+        </div>
+        @if (!Model.MyTools.Any())
+        {
+            <div class="alert alert-light border">No tools found.</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var tool in Model.MyTools)
+                {
+                    <div class="col-md-6">
+                        <div class="card th-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="card-title fw-bold mb-0">
+                                        <a asp-area="" asp-controller="Tool" asp-action="Details" asp-route-id="@tool.Id" class="text-decoration-none">
+                                            @tool.Name
+                                        </a>
+                                    </h6>
+                                    <span class="badge @(tool.IsVerified ? "bg-success" : "bg-secondary")">
+                                        @(tool.IsVerified ? "Verified" : "Unverified")
+                                    </span>
+                                </div>
+                                <p class="card-text text-muted small flex-grow-1">@tool.Description</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                                    <span class="text-muted small">Added: @tool.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                    <div class="d-flex gap-2">
+                                        <a asp-area="" asp-controller="Tool" asp-action="Edit" asp-route-id="@tool.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <form asp-area="" asp-controller="Tool" asp-action="Delete" asp-route-id="@tool.Id" method="post" onsubmit="return confirm('Delete tool @tool.Name?');">
+                                            <input type="hidden" name="returnUrl" value="/Identity/Account/Manage" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- MY ISSUES -->
+    <div class="tab-pane fade" id="my-issues" role="tabpanel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">My Issues</h5>
+            <a asp-area="" asp-controller="Issue" asp-action="Create" class="btn btn-sm btn-primary">+ Report Issue</a>
+        </div>
+        @if (!Model.MyIssues.Any())
+        {
+            <div class="alert alert-light border">No issues reported by you.</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var issue in Model.MyIssues)
+                {
+                    <div class="col-md-6">
+                        <div class="card th-card h-100">
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <span class="text-muted small fw-semibold">Issue #@issue.Id</span>
+                                        <h6 class="card-title fw-bold mb-0">@issue.Title</h6>
+                                    </div>
+                                    <span class="badge @(issue.Status == Status.RESOLVED ? "bg-success" : issue.Status == Status.INPROGRESS ? "bg-warning text-dark" : "bg-secondary")">
+                                        @issue.Status
+                                    </span>
+                                </div>
+                                <p class="card-text text-muted small flex-grow-1">@issue.Desciption</p>
+                                <div class="small text-muted border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
+                                    <span>Workflow #@issue.WorkflowId</span>
+                                    <span>@issue.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                </div>
+                                <div class="mt-2 d-flex justify-content-end">
+                                    <a asp-area="" asp-controller="Issue" asp-action="Index" asp-route-workflowId="@issue.WorkflowId" class="btn btn-sm btn-outline-secondary">
+                                        View Workflow Issues &rarr;
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,100 @@
+@model Tool
+
+@{
+    ViewData["Title"] = Model.Name;
+    int upvoteCount = ViewBag.UpvoteCount ?? 0;
+    bool hasUpvoted = ViewBag.HasUpvoted ?? false;
+}
+
+@section Breadcrumb {
+    <nav aria-label="breadcrumb" class="th-breadcrumb d-flex justify-content-between align-items-center">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Tool" asp-action="Index">Tools</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+        <div class="d-flex gap-3 small">
+            <a asp-controller="Workflow" asp-action="Index" class="text-decoration-none">Browse Workflows &rarr;</a>
+        </div>
+    </nav>
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card th-card">
+            <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+                <div class="d-flex align-items-center gap-2">
+                    <h4 class="mb-0 fw-bold">@Model.Name</h4>
+                    @if (Model.IsVerified)
+                    {
+                        <span class="badge bg-success">Verified</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Unverified</span>
+                    }
+                </div>
+                <a asp-controller="Tool" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                    Back to Tools
+                </a>
+            </div>
+
+            <div class="card-body p-4">
+                <div class="mb-3">
+                    <h6 class="text-muted text-uppercase small fw-bold mb-1">Description</h6>
+                    <p class="mb-0">@Model.Description</p>
+                </div>
+
+                <div class="mb-3">
+                    <h6 class="text-muted text-uppercase small fw-bold mb-1">Website</h6>
+                    <a href="@Model.Url" target="_blank" rel="noopener noreferrer">@Model.Url</a>
+                </div>
+
+                <div class="mb-4 text-muted small">
+                    Added on @Model.CreatedAt.ToString("MMM dd, yyyy")
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <button type="button"
+                            id="upvoteBtn"
+                            data-tool-id="@Model.Id"
+                            class="btn @(hasUpvoted ? "btn-primary" : "btn-outline-primary")">
+                        &#9650; <span id="upvoteLabel">@(hasUpvoted ? "Upvoted" : "Upvote")</span>
+                        <span id="upvoteCount" class="badge @(hasUpvoted ? "bg-light text-primary" : "bg-primary") ms-1">
+                            @upvoteCount
+                        </span>
+                    </button>
+
+                    <a href="@Model.Url" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                        Launch Tool &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $("#upvoteBtn").on("click", function () {
+            const $btn = $(this);
+            const toolId = $btn.data("tool-id");
+
+            $.post("/ToolUpvote/Toggle", { toolId: toolId }, function (res) {
+                $("#upvoteCount").text(res.count);
+
+                if (res.upvoted) {
+                    $btn.removeClass("btn-outline-primary").addClass("btn-primary");
+                    $("#upvoteLabel").text("Upvoted");
+                    $("#upvoteCount").removeClass("bg-primary").addClass("bg-light text-primary");
+                } else {
+                    $btn.removeClass("btn-primary").addClass("btn-outline-primary");
+                    $("#upvoteLabel").text("Upvote");
+                    $("#upvoteCount").removeClass("bg-light text-primary").addClass("bg-primary");
+                }
+            });
+        });
+    </script>
+}

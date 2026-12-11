@@ -1,0 +1,13 @@
+use ToolChainHubDb;
+-- INSERT Into AspNetRoles (Id,Name,NormalizedName) values (1,'Admin','ADMIN');
+-- SELECT * FROM AspNetRoles;
+-- SELECT * From AspNetUsers;
+-- Insert Into AspNetUserRoles (UserId,RoleId) VALUES (
+--     (Select Id From AspNetUsers WHERE Email = 'abdullahhamid2395@gmail.com'),
+--     (Select Id From AspNetRoles WHERE Name = 'Admin')
+-- );
+-- SELECT * From AspNetUserRoles;
+-- SELECT i.*,u.UserName
+-- FROM Issues i
+-- Left Join AspNetUsers u ON  u.Id = i.UserId
+-- WHERE WorkflowId = 1;

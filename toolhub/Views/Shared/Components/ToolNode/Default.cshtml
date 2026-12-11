@@ -1,0 +1,22 @@
+@model ToolNodeViewModel
+
+<div class="tool-node-card p-2">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="fw-bold">@Model.Name</span>
+        @if (!Model.IsViewOnly)
+        {
+            <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-success py-0 px-2" onclick="addNextNode(this)" title="Add Next Tool">+</button>
+                @if (!Model.IsStartNode)
+                {
+                    <button type="button" class="btn btn-danger py-0 px-2" onclick="deleteThisNode(this)" title="Remove Node">-</button>
+                }
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Url))
+    {
+        <a href="@Model.Url" target="_blank" rel="noopener noreferrer" class="small">Go To</a>
+    }
+</div>

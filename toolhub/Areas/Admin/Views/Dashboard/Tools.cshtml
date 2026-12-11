@@ -1,0 +1,45 @@
+@model IEnumerable<Tool>
+@{
+    ViewData["Title"] = "Manage Tools";
+}
+
+<div class="card">
+    <div class="card-body table-responsive p-0">
+        <table class="table table-hover text-nowrap">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th class="text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var wf in Model)
+                {
+                    <tr>
+                        <td>@wf.Id</td>
+                        <td>@wf.Name</td>
+                        <td>
+                            @if (wf.IsVerified)
+                            {
+                                <span class="badge badge-success">Verified</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-secondary">Unverified</span>
+                            }
+                        </td>
+                        <td class="text-right">
+                            <form asp-action="ToggleVerifyTool" asp-route-id="@wf.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm @(wf.IsVerified ? "btn-outline-secondary" : "btn-success")">
+                                    @(wf.IsVerified ? "Revoke" : "Verify")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

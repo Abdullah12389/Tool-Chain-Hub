@@ -1,0 +1,60 @@
+@using toolhub.Data
+@model IEnumerable<Workflow>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border">
+        No public workflows found.
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var workflow in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card th-card h-100">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title fw-bold mb-0">
+                                <a asp-controller="Workflow"
+                                   asp-action="Details"
+                                   asp-route-id="@workflow.Id"
+                                   class="text-decoration-none text-dark">
+                                    @workflow.Title
+                                </a>
+                            </h5>
+                            @if (workflow.IsVerified)
+                            {
+                                <span class="badge bg-success">Verified</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Unverified</span>
+                            }
+                        </div>
+                        <p class="card-text text-muted small flex-grow-1">
+                            @if (!string.IsNullOrEmpty(workflow.Description) && workflow.Description.Length > 120)
+                            {
+                                @workflow.Description.Substring(0, 120)<text>...</text>
+                            }
+                            else
+                            {
+                                @workflow.Description
+                            }
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
+                            <span class="text-muted small">@workflow.CreatedAt.ToString("MMM dd, yyyy")</span>
+                            <a asp-controller="Workflow"
+                               asp-action="Details"
+                               asp-route-id="@workflow.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                View Workflow &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

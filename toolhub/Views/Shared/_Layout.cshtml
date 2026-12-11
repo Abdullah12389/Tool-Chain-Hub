@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ToolHub</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/drawflow/dist/drawflow.min.css" />
+    <link rel="stylesheet" href="~/toolhub.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm th-navbar mb-3">
+            <div class="container">
+                <a class="navbar-brand th-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="th-brand-mark">TH</span>
+                    <span>ToolHub</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center">
+                    <ul class="navbar-nav me-auto gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium" asp-area="" asp-controller="Workflow" asp-action="Index">Workflows</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark fw-medium" asp-area="" asp-controller="Tool" asp-action="Index">Tools</a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-primary fw-semibold" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        @await RenderSectionAsync("Breadcrumb", required: false)
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-white">
+        <div class="container d-flex justify-content-between align-items-center py-2">
+            <span>&copy; 2026 ToolHub — Developer Toolchain Directory</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/drawflow/dist/drawflow.min.js"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+        <script>
+            (function () {
+                function loadNotifications() {
+                    $.get("/Notification/GetMyNotifications", function (data) {
+                        const $badge = $("#notifBadge");
+                        if (data.unreadCount > 0) {
+                            $badge.text(data.unreadCount).removeClass("d-none");
+                        } else {
+                            $badge.addClass("d-none");
+                        }
+
+                        const $list = $("#notifList");
+                        $list.empty();
+                        if (!data.notifications || data.notifications.length === 0) {
+                            $list.append('<div class="p-3 text-center text-muted small">No notifications yet.</div>');
+                            return;
+                        }
+
+                        data.notifications.forEach(function (n) {
+                            const unreadCls = n.isRead ? "" : "unread fw-semibold";
+                            const toggleLabel = n.isRead ? "Mark unread" : "Mark read";
+                            const toggleAction = n.isRead ? "/Notification/MarkAsUnread" : "/Notification/MarkAsRead";
+                            const item = `
+                                <div class="p-2 border-bottom th-notif-item ${unreadCls}">
+                                    <div class="small text-dark">${n.content}</div>
+                                    <div class="d-flex justify-content-between align-items-center mt-1">
+                                        <span class="text-muted" style="font-size: 0.72rem;">${n.createdAt}</span>
+                                        <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none notif-toggle" data-id="${n.id}" data-url="${toggleAction}" style="font-size: 0.75rem;">
+                                            ${toggleLabel}
+                                        </button>
+                                    </div>
+                                </div>`;
+                            $list.append(item);
+                        });
+                    });
+                }
+
+                $(document).on("click", ".notif-toggle", function (e) {
+                    e.stopPropagation();
+                    const $btn = $(this);
+                    $.post($btn.data("url"), { id: $btn.data("id") }, function () {
+                        loadNotifications();
+                    });
+                });
+
+                $("#markAllReadBtn").on("click", function (e) {
+                    e.stopPropagation();
+                    $.post("/Notification/MarkAllAsRead", function () {
+                        loadNotifications();
+                    });
+                });
+
+                loadNotifications();
+
+                const notifConnection = new signalR.HubConnectionBuilder()
+                    .withUrl("/notificationHub")
+                    .withAutomaticReconnect()
+                    .build();
+
+                notifConnection.on("ReceiveNotification", function () {
+                    loadNotifications();
+                });
+
+                notifConnection.start().catch(function (err) {
+                    console.error(err);
+                });
+            })();
+        </script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

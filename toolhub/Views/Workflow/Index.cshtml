@@ -1,0 +1,62 @@
+@using toolhub.Data
+@model IEnumerable<Workflow>
+
+@{
+    ViewData["Title"] = "Workflows";
+    var recentWorkflows = ViewBag.RecentWorkflows as List<RecentWorkflow> ?? new List<RecentWorkflow>();
+}
+
+@section Breadcrumb {
+    <nav aria-label="breadcrumb" class="th-breadcrumb d-flex justify-content-between align-items-center">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Workflows</li>
+        </ol>
+        <div class="d-flex gap-2 small">
+            <a asp-controller="Tool" asp-action="Index" class="text-decoration-none">Browse Tools &rarr;</a>
+        </div>
+    </nav>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="fw-bold mb-0">Public Workflows</h2>
+        <p class="text-muted small mb-0">Explore community toolchains and pipelines</p>
+    </div>
+    <a asp-controller="Workflow" asp-action="Create" class="btn btn-primary">+ Add New Workflow</a>
+</div>
+
+<div class="mb-4">
+    <input type="text"
+           class="form-control"
+           placeholder="Search workflows by title or description..."
+           data-search-url="/Workflow/Search"
+           data-search-target="#workflowTableContainer" />
+</div>
+
+<div id="workflowTableContainer">
+    <partial name="_WorkflowTablePartial" model="Model" />
+</div>
+
+@if (recentWorkflows.Any())
+{
+    <section class="mt-5">
+        <div class="card th-card">
+            <div class="card-header bg-light fw-semibold">
+                Recently Viewed Workflows
+            </div>
+            <div class="list-group list-group-flush">
+                @foreach (var item in recentWorkflows)
+                {
+                    <a asp-controller="Workflow"
+                       asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <span>@item.Title</span>
+                        <span class="text-muted small">Open &rarr;</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+}
