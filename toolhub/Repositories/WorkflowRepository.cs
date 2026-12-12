@@ -52,7 +52,7 @@ public class WorkflowRepository : GenericRepository<Workflow>, IWorkflowReposito
                     transaction
                 );
             }
-            await _connection.ExecuteAsync(addContributer, new {WorkflowId = workflowId, UserId = workflow.UserId, Role = Role.Owner});
+            await _connection.ExecuteAsync(addContributer, new {WorkflowId = workflowId, UserId = workflow.UserId, Role = Role.Owner},transaction);
 
             transaction.Commit();
             return workflowId;
