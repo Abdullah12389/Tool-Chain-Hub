@@ -155,3 +155,30 @@
         @{ await RenderIssueGrid(allIssues, "No issues found for this workflow."); }
     </div>
 </div>
+
+@{
+    int page = ViewBag.Page ?? 0;
+    int pageSize = ViewBag.PageSize ?? 50;
+    int totalCount = ViewBag.TotalCount ?? allIssues.Count;
+    bool hasPrev = page > 0;
+    bool hasNext = ((page + 1) * pageSize) < totalCount;
+}
+
+@if (totalCount > pageSize || page > 0)
+{
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4">
+        <span class="tch-mono small" style="color: var(--th-muted);">
+            Page @(page + 1) &middot; @totalCount total issues
+        </span>
+        <div class="d-flex gap-2">
+            @if (hasPrev)
+            {
+                <a asp-controller="Issue" asp-action="Index" asp-route-workflowId="@workflowId" asp-route-page="@(page - 1)" class="btn tch-btn-secondary btn-sm">&larr; Previous</a>
+            }
+            @if (hasNext)
+            {
+                <a asp-controller="Issue" asp-action="Index" asp-route-workflowId="@workflowId" asp-route-page="@(page + 1)" class="btn tch-btn-secondary btn-sm">Next &rarr;</a>
+            }
+        </div>
+    </div>
+}

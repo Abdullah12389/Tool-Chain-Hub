@@ -52,4 +52,14 @@ public class ToolRepository : GenericRepository<Tool>, IToolRepository
         string query = "SELECT COUNT(Id) FROM Tools";
         return await _connection.ExecuteScalarAsync<int>(query);
     }
+
+    public async Task<IEnumerable<Tool>> GetPagedAsync(int offset, int limit = 50)
+    {
+        const string query = """
+            SELECT * FROM Tools
+            ORDER BY CreatedAt DESC, Id DESC
+            OFFSET @Offset ROWS FETCH NEXT @Limit ROWS ONLY
+            """;
+        return await _connection.QueryAsync<Tool>(query, new { Offset = offset, Limit = limit });
+    }
 }

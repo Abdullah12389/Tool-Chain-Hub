@@ -14,6 +14,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<ToolWorkflow> ToolWorkflow{get;set;}
     public DbSet<Notification> Notifications{get;set;}
     public DbSet<Contributer> Contributers{get;set;}
+    public DbSet<Contributors> Contributors{get;set;}
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -36,6 +37,16 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasOne(c => c.User)
             .WithMany()
             .HasForeignKey(c => c.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<Contributors>()
+            .HasOne(c => c.User)
+            .WithMany()
+            .HasForeignKey(c => c.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<Contributors>()
+            .HasOne(c => c.Workflow)
+            .WithMany()
+            .HasForeignKey(c => c.WorkflowId)
             .OnDelete(DeleteBehavior.Restrict);
         builder.Entity<WorkflowUpvote>()
             .HasOne(wu => wu.User)

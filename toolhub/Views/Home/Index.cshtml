@@ -1,90 +1,363 @@
-﻿@model toolhub.Models.HomeStatsViewModel
+﻿@using toolhub.Data
+@model toolhub.Models.HomeStatsViewModel
 @{
-    ViewData["Title"] = "Home";
+    ViewData["Title"] = "Tool-Chain-Hub — Developer Tool Discovery & Workflow Sharing";
+    ViewData["FullWidth"] = true;
 }
 
-<div class="th-hero mb-4">
-    <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-            <span class="badge bg-primary-subtle text-primary fw-semibold mb-2 px-3 py-2 rounded-pill">
-                Developer Toolchain &amp; Workflow Registry
-            </span>
-            <h1 class="display-5 fw-bold mb-3" style="letter-spacing: -0.02em;">
-                Build, connect, and verify developer workflows.
-            </h1>
-            <p class="lead text-muted mb-4">
-                ToolHub lets engineers catalog developer tools, compose visual toolchains with Drawflow,
-                track workflow issues through structured lifecycles, and collaborate with the community.
-            </p>
-            <div class="d-flex flex-wrap gap-2">
-                <a asp-controller="Workflow" asp-action="Index" class="btn btn-primary btn-lg px-4">
-                    Explore Workflows &rarr;
-                </a>
-                <a asp-controller="Tool" asp-action="Index" class="btn btn-outline-secondary btn-lg px-4">
-                    Browse Tools
-                </a>
-            </div>
-        </div>
-        <div class="col-lg-5">
-            <div class="row g-3">
-                <div class="col-12">
-                    <div class="th-stat-card d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="th-stat-label">Tools in Library</div>
-                            <div class="th-stat-value">@Model.TotalTools</div>
+<div class="tch-landing-shell" id="tch-landing-shell">
+    <!-- Scroll-linked SVG Pipeline Cable Overlay -->
+    <svg class="tch-cable-layer" id="tch-cable-svg" aria-hidden="true">
+        <path class="tch-cable-track" id="tch-cable-track" d="" />
+        <path class="tch-cable-live" id="tch-cable-live" d="" />
+        <circle class="tch-cable-pulse" id="tch-cable-pulse" r="5" cx="0" cy="0" />
+    </svg>
+
+    <!-- 1. HERO SECTION -->
+    <section class="tch-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="tch-eyebrow">
+                        <span class="tch-status-dot tch-dot-green"></span>
+                        <span>DEVELOPER TOOLCHAIN &amp; WORKFLOW REGISTRY</span>
+                    </div>
+
+                    <h1 class="tch-hero-title">
+                        Wire your stack.<br />
+                        <span class="tch-accent">Verify the chain.</span>
+                    </h1>
+
+                    <p class="tch-hero-sub">
+                        Catalog developer tools, compose visual Drawflow pipelines, track workflow issues through structured lifecycles, and share public chains with the community.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <a asp-controller="Workflow" asp-action="Index" class="btn tch-btn-primary btn-lg px-4 py-2">
+                            Explore Workflows &rarr;
+                        </a>
+                        <a asp-controller="Tool" asp-action="Index" class="btn tch-btn-secondary btn-lg px-4 py-2">
+                            Browse Tools
+                        </a>
+                    </div>
+
+                    <div class="tch-stat-pills">
+                        <div class="tch-stat-pill">
+                            <span class="tch-stat-pill-val">@Model.TotalTools</span>
+                            <span class="tch-stat-pill-lbl">Tools in Library</span>
                         </div>
-                        <a asp-controller="Tool" asp-action="Index" class="btn btn-sm btn-outline-primary">View Tools</a>
+                        <div class="tch-stat-pill">
+                            <span class="tch-stat-pill-val">@Model.TotalPublicWorkflows</span>
+                            <span class="tch-stat-pill-lbl">Public Workflows</span>
+                        </div>
+                        <div class="tch-stat-pill">
+                            <span class="tch-stat-pill-val">@Model.TotalContributors</span>
+                            <span class="tch-stat-pill-lbl">Contributors</span>
+                        </div>
                     </div>
                 </div>
-                <div class="col-6">
-                    <div class="th-stat-card">
-                        <div class="th-stat-label">Public Workflows</div>
-                        <div class="th-stat-value">@Model.TotalPublicWorkflows</div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="th-stat-card">
-                        <div class="th-stat-label">Contributors</div>
-                        <div class="th-stat-value">@Model.TotalContributors</div>
+
+                <div class="col-lg-6">
+                    <div class="tch-linky-stage">
+                        <div class="tch-stage-topbar">
+                            <span class="tch-stage-label">LINKY // PIPELINE_FEED</span>
+                            <span class="tch-status-badge" style="background:#ECFDF5; color:#065F46; border-color:rgba(16,185,129,0.35);">
+                                <span class="tch-status-dot tch-dot-green"></span>
+                                ONLINE
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-center py-2">
+                            <partial name="_LinkyMascot" />
+                        </div>
+
+                        <div class="text-center tch-mono small" style="color: var(--th-muted);">
+                            Scroll down to energize the pipeline &darr;
+                        </div>
+
+                        <div class="tch-top-socket-wrap">
+                            <span class="tch-socket-port is-connected" id="linky-top-socket" title="Pipeline Feed Origin"></span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <!-- 2. INTERACTIVE SCROLL PIPELINE -->
+    <section class="tch-pipeline-section" id="pipeline">
+        <div class="container">
+            <div class="tch-section-header">
+                <div class="tch-section-kicker">// WORKFLOW_LIFECYCLE</div>
+                <h2 class="tch-section-title">From cataloged tools to verified pipelines.</h2>
+                <p class="mb-0" style="color: var(--th-muted); font-size: 1.04rem;">
+                    As you scroll, Linky's feed routes power down the pipeline. Each node snaps online when the signal arrives.
+                </p>
+            </div>
+
+            <div class="tch-pipeline-stack">
+                <!-- NODE 01: Discover Tools (Real DB Records) -->
+                <div class="tch-node-row">
+                    <div class="tch-node-rail">
+                        <span class="tch-socket-port" id="node-socket-1" aria-hidden="true"></span>
+                    </div>
+                    <article class="tch-node-card" id="pipeline-node-1" data-node="1">
+                        <div class="tch-node-head">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="tch-node-id">NODE-01</span>
+                                <span class="tch-mono small fw-semibold" style="color: var(--th-primary);">DISCOVER TOOLS</span>
+                            </div>
+                            <span class="tch-status-badge" data-status-badge>
+                                <span class="tch-status-dot"></span>
+                                <span data-status-text>STANDBY</span>
+                            </span>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <h3 class="h4 fw-bold mb-0">01 Discover Tools</h3>
+                            <a asp-controller="Tool" asp-action="Index" class="tch-mono small fw-semibold text-decoration-none" style="color: var(--th-primary);">
+                                Open Tool Library &rarr;
+                            </a>
+                        </div>
+                        <p class="mb-0" style="color: var(--th-muted); max-width: 660px;">
+                            Search @Model.TotalTools developer tools submitted by contributors, complete with official URLs, descriptions, and admin verification status.
+                        </p>
+
+                        @if (Model.FeaturedTools.Any())
+                        {
+                            <div class="tch-tool-preview-grid">
+                                @foreach (var tool in Model.FeaturedTools)
+                                {
+                                    <a asp-controller="Tool" asp-action="Details" asp-route-id="@tool.Id" class="tch-mini-tool text-decoration-none">
+                                        <span class="tch-mini-tool-name">@tool.Name</span>
+                                        <span class="tch-mini-tool-tag">
+                                            TOOL-@tool.Id // @(tool.IsVerified ? "verified" : "unverified")
+                                        </span>
+                                    </a>
+                                }
+                            </div>
+                        }
+                    </article>
+                </div>
+
+                <!-- NODE 02: Build Chains (Drawflow Visual Editor) -->
+                <div class="tch-node-row">
+                    <div class="tch-node-rail">
+                        <span class="tch-socket-port" id="node-socket-2" aria-hidden="true"></span>
+                    </div>
+                    <article class="tch-node-card" id="pipeline-node-2" data-node="2">
+                        <div class="tch-node-head">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="tch-node-id">NODE-02</span>
+                                <span class="tch-mono small fw-semibold" style="color: var(--th-primary);">COMPOSE CHAINS</span>
+                            </div>
+                            <span class="tch-status-badge" data-status-badge>
+                                <span class="tch-status-dot"></span>
+                                <span data-status-text>STANDBY</span>
+                            </span>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <h3 class="h4 fw-bold mb-0">02 Build Chains with Drawflow</h3>
+                            <a asp-controller="Workflow" asp-action="Create" class="tch-mono small fw-semibold text-decoration-none" style="color: var(--th-primary);">
+                                Launch Canvas &rarr;
+                            </a>
+                        </div>
+                        <p class="mb-0" style="color: var(--th-muted); max-width: 660px;">
+                            Link cataloged tools into interactive Drawflow node graphs. Keep drafts Private in your workspace or publish them Publicly when ready.
+                        </p>
+
+                        <!-- Animated Mini Node Graph -->
+                        <div class="tch-minigraph-box">
+                            <svg viewBox="0 0 680 120" width="100%" style="height:auto; min-height: 92px;" role="img" aria-label="Drawflow node connection diagram">
+                                <path class="tch-graph-wire" d="M 160 60 C 200 60, 200 35, 240 35" />
+                                <path class="tch-graph-wire" d="M 160 60 C 200 60, 200 85, 240 85" />
+                                <path class="tch-graph-wire" d="M 410 35 C 455 35, 455 60, 500 60" />
+                                <path class="tch-graph-wire" d="M 410 85 C 455 85, 455 60, 500 60" />
+
+                                <path class="tch-graph-wire-flow" d="M 160 60 C 200 60, 200 35, 240 35" />
+                                <path class="tch-graph-wire-flow" d="M 160 60 C 200 60, 200 85, 240 85" />
+                                <path class="tch-graph-wire-flow" d="M 410 35 C 455 35, 455 60, 500 60" />
+                                <path class="tch-graph-wire-flow" d="M 410 85 C 455 85, 455 60, 500 60" />
+
+                                <rect x="12" y="38" width="148" height="44" rx="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/>
+                                <circle cx="28" cy="60" r="4" fill="#FF5A1F"/>
+                                <text x="40" y="57" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#1A1A1A">Start Node</text>
+                                <text x="40" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5E5C56">ENTRY_PORT</text>
+
+                                <rect x="240" y="13" width="170" height="44" rx="8" fill="#FFFFFF" stroke="#E2E0DB" stroke-width="1.5"/>
+                                <circle cx="256" cy="35" r="4" fill="#10B981"/>
+                                <text x="268" y="32" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#1A1A1A">Tool Node A</text>
+                                <text x="268" y="47" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5E5C56">LINKED_TOOL</text>
+
+                                <rect x="240" y="63" width="170" height="44" rx="8" fill="#FFFFFF" stroke="#E2E0DB" stroke-width="1.5"/>
+                                <circle cx="256" cy="85" r="4" fill="#10B981"/>
+                                <text x="268" y="82" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#1A1A1A">Tool Node B</text>
+                                <text x="268" y="97" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#5E5C56">LINKED_TOOL</text>
+
+                                <rect x="500" y="38" width="168" height="44" rx="8" fill="#1A1A1A"/>
+                                <circle cx="516" cy="60" r="4" fill="#10B981"/>
+                                <text x="528" y="57" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Public Workflow</text>
+                                <text x="528" y="72" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#9CA3AF">SAVED_GRAPH</text>
+                            </svg>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- NODE 03: Publish, Upvote & Track Issues (Real Codebase Features) -->
+                <div class="tch-node-row">
+                    <div class="tch-node-rail">
+                        <span class="tch-socket-port" id="node-socket-3" aria-hidden="true"></span>
+                    </div>
+                    <article class="tch-node-card" id="pipeline-node-3" data-node="3">
+                        <div class="tch-node-head">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="tch-node-id">NODE-03</span>
+                                <span class="tch-mono small fw-semibold" style="color: var(--th-primary);">VERIFY &amp; TRACK</span>
+                            </div>
+                            <span class="tch-status-badge" data-status-badge>
+                                <span class="tch-status-dot"></span>
+                                <span data-status-text>STANDBY</span>
+                            </span>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                            <h3 class="h4 fw-bold mb-0">03 Upvote &amp; Resolve Issues</h3>
+                            <a asp-controller="Workflow" asp-action="Index" class="tch-mono small fw-semibold text-decoration-none" style="color: var(--th-primary);">
+                                View Public Workflows &rarr;
+                            </a>
+                        </div>
+                        <p class="mb-0" style="color: var(--th-muted); max-width: 660px;">
+                            Community members upvote trusted tools and workflows, report workflow issues, and track resolution states from Initiated to Resolved with real-time SignalR alerts.
+                        </p>
+
+                        <div class="tch-fork-box">
+                            <div class="d-flex flex-wrap align-items-center gap-2 tch-mono small">
+                                <span class="tch-stack-pill">Initiated</span>
+                                <span style="color: var(--th-muted);">&rarr;</span>
+                                <span class="tch-stack-pill">In Progress</span>
+                                <span style="color: var(--th-muted);">&rarr;</span>
+                                <span class="tch-stack-pill" style="border-color: rgba(16,185,129,0.45); color: #065F46; background: #ECFDF5;">Resolved</span>
+                            </div>
+                            <a asp-controller="Workflow" asp-action="Index" class="tch-fork-btn text-decoration-none">
+                                Browse Workflows &rarr;
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FEATURED TOOL CHAINS (Strict DB-Backed Grid) -->
+    <section class="tch-featured-section" id="featured-chains">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+                <div>
+                    <div class="tch-section-kicker">// PUBLIC_WORKFLOWS</div>
+                    <h2 class="tch-section-title mb-1">Featured Public Workflows</h2>
+                    <p class="mb-0" style="color: var(--th-muted);">
+                        Live public workflows loaded directly from the Tool-Chain-Hub registry.
+                    </p>
+                </div>
+
+                <div class="tch-filter-bar" role="tablist" aria-label="Filter public workflows by verification status">
+                    <button type="button" class="tch-filter-btn is-active" data-filter="all">All</button>
+                    <button type="button" class="tch-filter-btn" data-filter="verified">Verified</button>
+                    <button type="button" class="tch-filter-btn" data-filter="unverified">Community</button>
+                </div>
+            </div>
+
+            @if (!Model.FeaturedWorkflows.Any())
+            {
+                <div class="alert alert-light border mt-4">
+                    No public workflows have been published yet.
+                    <a asp-controller="Workflow" asp-action="Create" class="fw-semibold ms-1">Create the first workflow &rarr;</a>
+                </div>
+            }
+            else
+            {
+                <div class="tch-chain-grid" id="tch-chain-grid">
+                    @foreach (var wf in Model.FeaturedWorkflows)
+                    {
+                        <article class="tch-chain-card" data-verified="@(wf.IsVerified ? "verified" : "unverified")">
+                            <div>
+                                <div class="tch-chain-meta">
+                                    <span class="tch-node-id">WF-@wf.Id</span>
+                                    @if (wf.IsVerified)
+                                    {
+                                        <span class="tch-chain-cat" style="background: #ECFDF5; color: #065F46;">Verified</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="tch-chain-cat">Community</span>
+                                    }
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">@wf.Title</h3>
+                                <p class="small mb-3" style="color: var(--th-muted);">
+                                    @if (!string.IsNullOrEmpty(wf.Description) && wf.Description.Length > 130)
+                                    {
+                                        @wf.Description.Substring(0, 130)<text>...</text>
+                                    }
+                                    else
+                                    {
+                                        @wf.Description
+                                    }
+                                </p>
+                            </div>
+                            <div class="tch-chain-foot">
+                                <span class="tch-mono small" style="color: var(--th-muted);">@wf.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                <a asp-controller="Workflow" asp-action="Details" asp-route-id="@wf.Id" class="tch-mono small fw-semibold text-decoration-none" style="color: var(--th-primary);">
+                                    View Workflow &rarr;
+                                </a>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- 4. BOTTOM CTA & DARK FOOTER (#1A1A1A) -->
+    <section class="tch-bottom-cta" id="bottom-cta">
+        <div class="container text-center">
+            <div class="tch-bottom-socket-wrap">
+                <span class="tch-bottom-socket" id="cta-bottom-socket" aria-hidden="true"></span>
+                <span class="tch-mono small mt-2" id="cta-socket-label" style="color: #9CA3AF;">TERMINAL_SOCKET // AWAITING_SIGNAL</span>
+            </div>
+
+            <h2 class="display-6 fw-bold mb-3" style="letter-spacing: -0.025em;">
+                Ready to wire your next workflow?
+            </h2>
+            <p class="mx-auto mb-4" style="color: #A8A6A0; max-width: 520px;">
+                Open the Drawflow builder, connect verified developer tools, and share reproducible pipelines with the community.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a asp-controller="Workflow" asp-action="Create" class="tch-cta-final-btn" id="tch-final-cta-btn">
+                    <span>Launch Chain Builder</span>
+                    <span>&rarr;</span>
+                </a>
+                <a asp-controller="Tool" asp-action="Create" class="btn btn-outline-light px-4 py-3 fw-semibold" style="border-radius: 10px; border-color: #3F3F3C;">
+                    Add a Tool
+                </a>
+            </div>
+
+            <footer class="tch-dark-footer">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="tch-status-dot tch-dot-green"></span>
+                    <span class="tch-mono">&copy; 2026 Tool-Chain-Hub</span>
+                </div>
+                <div class="d-flex flex-wrap gap-4 tch-mono">
+                    <a asp-controller="Workflow" asp-action="Index">Workflows</a>
+                    <a asp-controller="Tool" asp-action="Index">Tools</a>
+                    <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </div>
+            </footer>
+        </div>
+    </section>
 </div>
 
-<div class="row g-3">
-    <div class="col-md-4">
-        <div class="card th-card h-100">
-            <div class="card-body">
-                <div class="text-primary fw-bold small text-uppercase mb-2">01. Catalog Tools</div>
-                <h5 class="fw-bold">Verified Tool Library</h5>
-                <p class="text-muted small mb-0">
-                    Submit developer tools with URLs and descriptions. Admins verify trusted tools and notify contributors in real time.
-                </p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card th-card h-100">
-            <div class="card-body">
-                <div class="text-primary fw-bold small text-uppercase mb-2">02. Compose Workflows</div>
-                <h5 class="fw-bold">Visual Drawflow Pipelines</h5>
-                <p class="text-muted small mb-0">
-                    Link tools into interactive node graphs. Keep drafts Private in your profile or publish them Publicly anytime.
-                </p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card th-card h-100">
-            <div class="card-body">
-                <div class="text-primary fw-bold small text-uppercase mb-2">03. Track Issues</div>
-                <h5 class="fw-bold">Step-by-Step Resolution</h5>
-                <p class="text-muted small mb-0">
-                    Report workflow issues and track them from Initiated &rarr; In Progress &rarr; Resolved with live SignalR notifications.
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
+@section Scripts {
+    <script src="~/js/landing.js" asp-append-version="true"></script>
+}

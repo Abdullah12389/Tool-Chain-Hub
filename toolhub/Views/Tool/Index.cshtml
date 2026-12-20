@@ -7,27 +7,30 @@
 
 @section Breadcrumb {
     <nav aria-label="breadcrumb" class="th-breadcrumb d-flex justify-content-between align-items-center">
-        <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <ol class="breadcrumb mb-0 tch-mono small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Home</a></li>
             <li class="breadcrumb-item active" aria-current="page">Tools</li>
         </ol>
-        <div class="d-flex gap-2 small">
-            <a asp-controller="Workflow" asp-action="Index" class="text-decoration-none">&larr; Browse Workflows</a>
+        <div class="d-flex gap-2 tch-mono small">
+            <a asp-controller="Workflow" asp-action="Index" class="text-decoration-none" style="color: var(--th-primary);">&larr; Browse Workflows</a>
         </div>
     </nav>
 }
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="tch-page-head">
     <div>
-        <h2 class="fw-bold mb-0">Tool Library</h2>
-        <p class="text-muted small mb-0">Developer tools cataloged by the community</p>
+        <div class="tch-section-kicker mb-1">// TOOL_REGISTRY</div>
+        <h1 class="tch-page-title">Tool Library</h1>
+        <p class="mb-0 mt-1" style="color: var(--th-muted);">
+            Developer tools cataloged and verified by the community (@Model.Count() total).
+        </p>
     </div>
-    <a asp-controller="Tool" asp-action="Create" class="btn btn-primary">+ Add New Tool</a>
+    <a asp-controller="Tool" asp-action="Create" class="btn tch-btn-primary px-3 py-2">+ Add New Tool</a>
 </div>
 
-<div class="mb-4">
+<div class="tch-search-wrap">
     <input type="text"
-           class="form-control"
+           class="form-control tch-input"
            placeholder="Search tools by name or description..."
            data-search-url="/Tool/Search"
            data-search-target="#toolTableContainer" />

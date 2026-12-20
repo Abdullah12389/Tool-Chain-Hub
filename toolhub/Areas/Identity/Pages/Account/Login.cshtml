@@ -3,60 +3,74 @@
 
 @{
     ViewData["Title"] = "Log in";
+    ViewData["LinkyMode"] = "compact";
 }
 
-<div class="container mt-5">
+<div class="tch-auth-shell">
     <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Log in to ToolHub</h4>
+        <div class="col-md-7 col-lg-5">
+            <div class="tch-auth-card">
+                <div class="tch-auth-hero">
+                    <div class="d-flex justify-content-center mb-2">
+                        <partial name="_LinkyMascot" />
+                    </div>
+                    <div class="tch-section-kicker mb-1">// AUTH_GATEWAY</div>
+                    <h1 class="h4 fw-bold mb-1">Log in to Tool-Chain-Hub</h1>
+                    <p class="small mb-0" style="color: var(--th-muted);">
+                        Access your saved workflows, tool submissions, and notifications.
+                    </p>
                 </div>
-                <div class="card-body p-4">
+
+                <div class="p-4">
                     <form id="account" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
 
                         <div class="mb-3">
                             <label asp-for="Input.Email" class="form-label fw-semibold">Email</label>
-                            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                            <input asp-for="Input.Email" class="form-control tch-input" autocomplete="username" aria-required="true" placeholder="name@example.com" />
                             <span asp-validation-for="Input.Email" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">
                             <div class="d-flex justify-content-between align-items-center">
                                 <label asp-for="Input.Password" class="form-label fw-semibold mb-1">Password</label>
-                                <a id="forgot-password" asp-page="./ForgotPassword" class="small text-decoration-none">Forgot password?</a>
+                                <a id="forgot-password" asp-page="./ForgotPassword" class="tch-mono small text-decoration-none" style="color: var(--th-primary);">Forgot password?</a>
                             </div>
-                            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="••••••••" />
+                            <input asp-for="Input.Password" class="form-control tch-input" autocomplete="current-password" aria-required="true" placeholder="••••••••" />
                             <span asp-validation-for="Input.Password" class="text-danger small"></span>
                         </div>
 
                         <div class="form-check mb-4">
                             <input class="form-check-input" asp-for="Input.RememberMe" />
-                            <label asp-for="Input.RememberMe" class="form-check-label">
+                            <label asp-for="Input.RememberMe" class="form-check-label small" style="color: var(--th-muted);">
                                 @Html.DisplayNameFor(m => m.Input.RememberMe)
                             </label>
                         </div>
 
-                        <button id="login-submit" type="submit" class="btn btn-primary w-100">Log in</button>
+                        <button id="login-submit" type="submit" class="btn tch-btn-primary w-100 py-2">
+                            Log in &rarr;
+                        </button>
                     </form>
 
                     @if ((Model.ExternalLogins?.Count ?? 0) > 0)
                     {
-                        <hr class="my-4" />
+                        <hr class="my-4" style="border-color: var(--th-border);" />
                         <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="d-grid gap-2">
                             @foreach (var provider in Model.ExternalLogins!)
                             {
-                                <button type="submit" class="btn btn-outline-secondary" name="provider" value="@provider.Name">
+                                <button type="submit" class="btn tch-btn-secondary" name="provider" value="@provider.Name">
                                     Continue with @provider.DisplayName
                                 </button>
                             }
                         </form>
                     }
                 </div>
-                <div class="card-footer bg-light text-center py-3">
-                    <span class="text-muted small">Don't have an account?</span>
-                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="small fw-semibold text-decoration-none ms-1">Register</a>
+
+                <div class="tch-auth-footer">
+                    <span class="small" style="color: var(--th-muted);">Don't have an account?</span>
+                    <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="tch-mono small fw-semibold text-decoration-none ms-1" style="color: var(--th-primary);">
+                        Register &rarr;
+                    </a>
                 </div>
             </div>
         </div>

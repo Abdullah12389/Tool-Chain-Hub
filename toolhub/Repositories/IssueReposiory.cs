@@ -19,6 +19,25 @@ public class IssueReposiory : GenericRepository<Issue>, IIssueRepository
         return await _connection.QueryAsync<IssueViewModel>(query, new { WorkflowId = workflowId });
     }
 
+    public async Task<IEnumerable<IssueViewModel>> GetByWorkflowIdPagedAsync(int workflowId, int offset, int limit = 50)
+    {
+        const string query = """
+            SELECT i.*, u.UserName
+            FROM Issues i
+            LEFT JOIN AspNetUsers u ON u.Id = i.UserId
+            WHERE i.WorkflowId = @WorkflowId
+            ORDER BY i.CreatedAt DESC, i.Id DESC
+            OFFSET @Offset ROWS FETCH NEXT @Limit ROWS ONLY
+            """;
+        return await _connection.QueryAsync<IssueViewModel>(query, new { WorkflowId = workflowId, Offset = offset, Limit = limit });
+    }
+
+    public async Task<int> GetCountByWorkflowIdAsync(int workflowId)
+    {
+        const string query = "SELECT COUNT(Id) FROM Issues WHERE WorkflowId = @WorkflowId";
+        return await _connection.ExecuteScalarAsync<int>(query, new { WorkflowId = workflowId });
+    }
+
     public async Task<IEnumerable<IssueViewModel>> GetByUserIdAsync(string userId, string? term = null)
     {
         if (string.IsNullOrWhiteSpace(term))

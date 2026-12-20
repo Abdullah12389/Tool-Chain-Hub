@@ -1,0 +1,60 @@
+@{
+    var mode = ViewData["LinkyMode"] as string ?? "hero";
+    bool isCompact = string.Equals(mode, "compact", StringComparison.OrdinalIgnoreCase);
+    string maxWidth = isCompact ? "150px" : "360px";
+}
+
+<svg viewBox="0 0 360 225" width="100%" style="max-width:@maxWidth; height:auto;" role="img" aria-label="Linky the cable-plug robot mascot">
+    @if (!isCompact)
+    {
+        <rect x="16" y="14" width="328" height="196" rx="12" fill="#F8F7F4" stroke="#E2E0DB" stroke-width="1.5"/>
+        <line x1="16" y1="184" x2="344" y2="184" stroke="#E2E0DB" stroke-width="1.5"/>
+        <rect x="154" y="184" width="52" height="26" rx="6" fill="#1A1A1A"/>
+        <rect x="166" y="191" width="28" height="9" rx="3" fill="#2E2E2B"/>
+        <circle cx="180" cy="195.5" r="3" fill="#10B981"/>
+        <path d="M 244 134 C 270 134, 272 174, 224 176 C 194 177, 180 172, 180 185" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+    }
+    else
+    {
+        <path d="M 244 134 C 268 134, 274 162, 246 172" fill="none" stroke="#FF5A1F" stroke-width="6" stroke-linecap="round"/>
+    }
+
+    <ellipse cx="145" cy="182" rx="44" ry="6" fill="#E2E0DB"/>
+
+    <g class="tch-linky-body">
+        <!-- Legs -->
+        <rect x="122" y="148" width="14" height="30" rx="5" fill="#1A1A1A"/>
+        <rect x="154" y="148" width="14" height="30" rx="5" fill="#1A1A1A"/>
+        <rect x="118" y="172" width="22" height="9" rx="4" fill="#FF5A1F"/>
+        <rect x="150" y="172" width="22" height="9" rx="4" fill="#FF5A1F"/>
+
+        <!-- Left Arm -->
+        <path d="M 102 108 C 84 114, 84 136, 98 142" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="99" cy="143" r="6" fill="#FF5A1F"/>
+
+        <!-- Torso -->
+        <rect x="104" y="92" width="82" height="62" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+        <rect x="116" y="106" width="58" height="22" rx="6" fill="#F8F7F4" stroke="#E2E0DB" stroke-width="1.5"/>
+        <circle cx="128" cy="117" r="4" fill="#10B981"/>
+        <rect x="138" y="114" width="26" height="6" rx="3" fill="#1A1A1A"/>
+        <rect x="128" y="136" width="34" height="6" rx="3" fill="#FF5A1F"/>
+
+        <!-- Head -->
+        <rect x="110" y="34" width="70" height="50" rx="12" fill="#FF5A1F" stroke="#1A1A1A" stroke-width="3"/>
+        <rect x="126" y="18" width="9" height="16" rx="3" fill="#1A1A1A"/>
+        <rect x="155" y="18" width="9" height="16" rx="3" fill="#1A1A1A"/>
+        <rect x="128" y="21" width="5" height="6" rx="1" fill="#F8F7F4"/>
+        <rect x="157" y="21" width="5" height="6" rx="1" fill="#F8F7F4"/>
+
+        <!-- Visor -->
+        <rect x="120" y="45" width="50" height="26" rx="7" fill="#1A1A1A"/>
+        <circle cx="135" cy="58" r="4.5" fill="#10B981"/>
+        <circle cx="155" cy="58" r="4.5" fill="#10B981"/>
+        <path d="M 140 65 Q 145 69 150 65" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Right Arm holding plug connector -->
+        <path d="M 188 108 C 208 112, 218 128, 232 132" fill="none" stroke="#1A1A1A" stroke-width="10" stroke-linecap="round"/>
+        <rect x="228" y="123" width="20" height="18" rx="4" fill="#1A1A1A"/>
+        <rect x="242" y="127" width="8" height="10" rx="2" fill="#FF5A1F"/>
+    </g>
+</svg>

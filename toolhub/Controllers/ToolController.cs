@@ -1,22 +1,50 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using toolhub.Services;
 
 public class ToolController : Controller
 {
+    private const int PageSize = 50;
     private readonly IToolRepository _repository;
     private readonly IToolUpvoteRepository _upvoteRepository;
+    private readonly CacheKeyHelper _cacheHelper;
 
-    public ToolController(IToolRepository toolRepository, IToolUpvoteRepository upvoteRepository)
+    public ToolController(
+        IToolRepository toolRepository,
+        IToolUpvoteRepository upvoteRepository,
+        CacheKeyHelper cacheHelper)
     {
         _repository = toolRepository;
         _upvoteRepository = upvoteRepository;
+        _cacheHelper = cacheHelper;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int page = 0)
     {
-        var tools = await _repository.GetAllAsync();
+        if (page < 0) page = 0;
+        var tools = await _cacheHelper.GetOrSetAsync(
+            _cacheHelper.ToolsPageKey(page),
+            () => _repository.GetPagedAsync(page * PageSize, PageSize));
+
+        ViewBag.Page = page;
+        ViewBag.PageSize = PageSize;
+        ViewBag.TotalCount = await _repository.GetCountAsync();
         return View(tools);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Page(int page = 0)
+    {
+        if (page < 0) page = 0;
+        var tools = await _cacheHelper.GetOrSetAsync(
+            _cacheHelper.ToolsPageKey(page),
+            () => _repository.GetPagedAsync(page * PageSize, PageSize));
+
+        ViewBag.Page = page;
+        ViewBag.PageSize = PageSize;
+        ViewBag.TotalCount = await _repository.GetCountAsync();
+        return PartialView("_ToolTablePartial", tools);
     }
 
     [Authorize]
@@ -42,9 +70,11 @@ public class ToolController : Controller
             Name = Name,
             Description = Desciption,
             Url = Url,
+            IsVerified = User.IsInRole("Collaborator"),
             CreatedAt = DateTime.UtcNow
         };
         await _repository.AddAsync(newTool);
+        await _cacheHelper.InvalidateToolsAsync();
         return RedirectToAction(nameof(Index));
     }
 
@@ -67,6 +97,7 @@ public class ToolController : Controller
 
         await _repository.DeleteToolLinks(id);
         await _repository.DeleteAsync(id);
+        await _cacheHelper.InvalidateToolsAsync();
 
         if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
         {
@@ -107,10 +138,12 @@ public class ToolController : Controller
         existing.Url = Url;
 
         await _repository.UpdateAsync(existing);
+        await _cacheHelper.InvalidateToolsAsync();
         return Redirect("/Identity/Account/Manage");
     }
 
     [HttpGet]
+    [ResponseCache(Duration = 1200, Location = ResponseCacheLocation.Client, VaryByQueryKeys = new[] { "id" })]
     public async Task<IActionResult> Details(int id)
     {
         var tool = await _repository.GetByIdAsync(id);

@@ -182,6 +182,22 @@ public class WorkflowRepository : GenericRepository<Workflow>, IWorkflowReposito
         return await _connection.ExecuteScalarAsync<int>(query);
     }
 
+    public async Task<IEnumerable<Workflow>> GetPublicPagedAsync(int offset, int limit = 50)
+    {
+        const string query = """
+            SELECT * FROM Workflows
+            WHERE Visibility = @Visibility
+            ORDER BY CreatedAt DESC, Id DESC
+            OFFSET @Offset ROWS FETCH NEXT @Limit ROWS ONLY
+            """;
+        return await _connection.QueryAsync<Workflow>(query, new
+        {
+            Visibility = (int)Visibility.PUBLIC,
+            Offset = offset,
+            Limit = limit
+        });
+    }
+
     public async Task<bool> DeleteWorkflowlinks(int workflowId)
     {
         if (_connection.State != ConnectionState.Open)
@@ -191,6 +207,8 @@ public class WorkflowRepository : GenericRepository<Workflow>, IWorkflowReposito
         string toolLinkDelete = "DELETE FROM ToolWorkflow WHERE WorkflowId = @WorkflowId";
         string upvoteDelete = "DELETE FROM WorkflowUpvotes WHERE WorkflowId = @WorkflowId";
         string issueDelete = "DELETE FROM Issues WHERE WorkflowId = @WorkflowId";
+        string contributerDelete = "DELETE FROM Contributers WHERE WorkflowId = @WorkflowId";
+        string contributorsDelete = "DELETE FROM Contributors WHERE WorkflowId = @WorkflowId";
         string workflowDelete = "DELETE FROM Workflows WHERE Id = @WorkflowId";
 
         using IDbTransaction transaction = _connection.BeginTransaction();
@@ -199,6 +217,8 @@ public class WorkflowRepository : GenericRepository<Workflow>, IWorkflowReposito
             await _connection.ExecuteAsync(toolLinkDelete, new { WorkflowId = workflowId }, transaction);
             await _connection.ExecuteAsync(upvoteDelete, new { WorkflowId = workflowId }, transaction);
             await _connection.ExecuteAsync(issueDelete, new { WorkflowId = workflowId }, transaction);
+            await _connection.ExecuteAsync(contributerDelete, new { WorkflowId = workflowId }, transaction);
+            await _connection.ExecuteAsync(contributorsDelete, new { WorkflowId = workflowId }, transaction);
             int rows = await _connection.ExecuteAsync(workflowDelete, new { WorkflowId = workflowId }, transaction);
             transaction.Commit();
             return rows > 0;

@@ -17,12 +17,26 @@ public class HomeController : Controller
 
     public async Task<IActionResult> Index()
     {
+        var allTools = await _toolRepository.GetAllAsync();
+        var publicWorkflows = await _workflowRepository.GetPublicAsync();
+
         var stats = new HomeStatsViewModel
         {
             TotalTools = await _toolRepository.GetCountAsync(),
             TotalPublicWorkflows = await _workflowRepository.GetPublicCountAsync(),
-            TotalContributors = await _workflowRepository.GetContributorCountAsync()
+            TotalContributors = await _workflowRepository.GetContributorCountAsync(),
+            FeaturedTools = allTools
+                .OrderByDescending(t => t.IsVerified)
+                .ThenByDescending(t => t.CreatedAt)
+                .Take(4)
+                .ToList(),
+            FeaturedWorkflows = publicWorkflows
+                .OrderByDescending(w => w.IsVerified)
+                .ThenByDescending(w => w.CreatedAt)
+                .Take(6)
+                .ToList()
         };
+
         return View(stats);
     }
 

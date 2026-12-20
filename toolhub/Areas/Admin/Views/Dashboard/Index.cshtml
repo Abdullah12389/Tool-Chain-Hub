@@ -2,48 +2,60 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<div class="row">
-    <div class="col-lg-3 col-6">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3>@ViewBag.WorkflowCount</h3>
-                <p>Total Workflows</p>
+<div class="tch-page-head">
+    <div>
+        <div class="tch-section-kicker mb-1">// ADMIN_CONTROL_CENTER</div>
+        <h1 class="tch-page-title">Admin Dashboard</h1>
+        <p class="mb-0 mt-1" style="color: var(--th-muted);">Manage users, roles, and workflow/tool verification.</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-3">
+        <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="th-stat-label">Registered Users</div>
+                <div class="th-stat-value">@ViewBag.UserCount</div>
             </div>
-            <div class="icon"><i class="fas fa-project-diagram"></i></div>
-            <a asp-action="Workflows" class="small-box-footer">Manage <i class="fas fa-arrow-circle-right"></i></a>
+            <a asp-action="Users" class="tch-mono small fw-semibold text-decoration-none mt-3 d-inline-block" style="color: var(--th-primary);">
+                Manage Users &rarr;
+            </a>
         </div>
     </div>
 
-    <div class="col-lg-3 col-6">
-        <div class="small-box bg-success">
-            <div class="inner">
-                <h3>@ViewBag.ToolCount</h3>
-                <p>Total Tools</p>
+    <div class="col-md-6 col-lg-3">
+        <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="th-stat-label">Total Workflows</div>
+                <div class="th-stat-value">@ViewBag.WorkflowCount</div>
             </div>
-            <div class="icon"><i class="fas fa-tools"></i></div>
-            <a asp-action="Tools" class="small-box-footer">Manage <i class="fas fa-arrow-circle-right"></i></a>
+            <a asp-action="Workflows" class="tch-mono small fw-semibold text-decoration-none mt-3 d-inline-block" style="color: var(--th-primary);">
+                Manage Workflows &rarr;
+            </a>
         </div>
     </div>
 
-    <div class="col-lg-3 col-6">
-        <div class="small-box bg-warning">
-            <div class="inner">
-                <h3>@ViewBag.UnverifiedWorkflows</h3>
-                <p>Pending Verification</p>
+    <div class="col-md-6 col-lg-3">
+        <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="th-stat-label">Total Tools</div>
+                <div class="th-stat-value">@ViewBag.ToolCount</div>
             </div>
-            <div class="icon"><i class="fas fa-clock"></i></div>
-            <a asp-action="Workflows" class="small-box-footer">Review <i class="fas fa-arrow-circle-right"></i></a>
+            <a asp-action="Tools" class="tch-mono small fw-semibold text-decoration-none mt-3 d-inline-block" style="color: var(--th-primary);">
+                Manage Tools &rarr;
+            </a>
         </div>
     </div>
 
-    <div class="col-lg-3 col-6">
-        <div class="small-box bg-danger">
-            <div class="inner">
-                <h3>@ViewBag.IssueCount</h3>
-                <p>Reported Issues</p>
+    <div class="col-md-6 col-lg-3">
+        <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
+            <div>
+                <div class="th-stat-label">Pending Verification</div>
+                <div class="th-stat-value">@ViewBag.UnverifiedWorkflows</div>
             </div>
-            <div class="icon"><i class="fas fa-exclamation-triangle"></i></div>
-            <a asp-area="" asp-controller="Issue" asp-action="Index" class="small-box-footer">View All <i class="fas fa-arrow-circle-right"></i></a>
+            <a asp-action="Workflows" class="tch-mono small fw-semibold text-decoration-none mt-3 d-inline-block" style="color: var(--th-primary);">
+                Review Queue &rarr;
+            </a>
         </div>
     </div>
 </div>

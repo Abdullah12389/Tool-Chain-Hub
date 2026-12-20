@@ -3,76 +3,58 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] - ToolHub Admin</title>
+    <title>@ViewData["Title"] - Tool-Chain-Hub Admin</title>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="hold-transition sidebar-mini">
-<div class="wrapper">
-    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
-            </li>
-            <li class="nav-item d-none d-sm-inline-block">
-                <a asp-area="" asp-controller="Home" asp-action="Index" class="nav-link">Back to User Site</a>
-            </li>
-        </ul>
-    </nav>
-
-    <!-- Left Sidebar -->
-    <aside class="main-sidebar sidebar-dark-primary elevation-4">
-        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="brand-link">
-            <span class="brand-text font-weight-light px-3">ToolHub <b>Admin</b></span>
-        </a>
-
-        <div class="sidebar">
-            <nav class="mt-2">
-                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
-                    <li class="nav-item">
-                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="nav-link">
-                            <i class="nav-icon fas fa-tachometer-alt"></i>
-                            <p>Dashboard</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Workflows" class="nav-link">
-                            <i class="nav-icon fas fa-project-diagram"></i>
-                            <p>Manage Workflows</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Tools" class="nav-link">
-                            <i class="nav-icon fas fa-tools"></i>
-                            <p>Manage Tools</p>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </aside>
-
-    <!-- Main Content -->
-    <div class="content-wrapper">
-        <section class="content-header">
-            <div class="container-fluid">
-                <h1>@ViewData["Title"]</h1>
+<body>
+    <header class="tch-header sticky-top">
+        <nav class="navbar navbar-expand-md th-navbar">
+            <div class="container">
+                <a class="navbar-brand th-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                    <span class="th-brand-mark">A</span>
+                    <span class="th-brand-text">Tool-Chain-Hub</span>
+                    <span class="th-brand-tag">ADMIN</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse justify-content-between align-items-center">
+                    <ul class="navbar-nav mx-auto gap-1 tch-nav-links">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Users">Users</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Workflows">Workflows</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Tools">Tools</a>
+                        </li>
+                    </ul>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn tch-btn-secondary btn-sm">
+                        &larr; Back to Site
+                    </a>
+                </div>
             </div>
-        </section>
+        </nav>
+    </header>
 
-        <section class="content">
-            <div class="container-fluid">
-                @RenderBody()
-            </div>
-        </section>
+    <div class="container py-4">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
     </div>
 
-</div>
-
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
-@await RenderSectionAsync("Scripts", required: false)
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

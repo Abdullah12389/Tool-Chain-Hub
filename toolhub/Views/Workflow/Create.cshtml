@@ -11,20 +11,27 @@
 
 @section Breadcrumb {
     <nav aria-label="breadcrumb" class="th-breadcrumb">
-        <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Index">Workflows</a></li>
+        <ol class="breadcrumb mb-0 tch-mono small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Index" class="text-decoration-none">Workflows</a></li>
             <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
         </ol>
     </nav>
 }
 
-<div class="card th-card">
-    <div class="card-header bg-white border-bottom py-3">
-        <h4 class="mb-0 fw-bold">@ViewData["Title"]</h4>
+<div class="th-card overflow-hidden">
+    <div class="px-4 py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2" style="background: var(--th-bg); border-color: var(--th-border) !important;">
+        <div>
+            <div class="tch-section-kicker mb-0">// @(isEdit ? "EDIT_PIPELINE" : "NEW_PIPELINE")</div>
+            <h1 class="h4 mb-0 fw-bold">@ViewData["Title"]</h1>
+        </div>
+        @if (isEdit && Model != null)
+        {
+            <span class="tch-node-id">WF-@Model.Id</span>
+        }
     </div>
 
-    <div class="card-body p-4">
+    <div class="p-4">
         <form id="workflowForm" asp-controller="Workflow" asp-action="@(isEdit ? "Edit" : "Create")" method="post">
             @if (isEdit)
             {
@@ -33,30 +40,32 @@
             <input type="hidden" id="ToolIds" name="ToolIds" />
             <input type="hidden" id="GraphJson" name="GraphJson" value="@Model?.GraphJson" />
 
-            <div class="row g-3 mb-3">
+            <div class="row g-3 mb-4">
                 <div class="col-md-4">
                     <label for="Title" class="form-label fw-semibold">Workflow Title</label>
                     <input type="text"
-                           class="form-control"
+                           class="form-control tch-input"
                            id="Title"
                            name="Title"
                            value="@(isEdit || isViewOnly ? Model?.Title : "")"
+                           placeholder="e.g., Zero-Downtime PR Gate"
                            readonly="@isViewOnly"
                            required />
                 </div>
                 <div class="col-md-5">
                     <label for="Description" class="form-label fw-semibold">Description</label>
                     <input type="text"
-                           class="form-control"
+                           class="form-control tch-input"
                            id="Description"
                            name="Description"
                            value="@(isEdit || isViewOnly ? Model?.Description : "")"
+                           placeholder="Describe what this toolchain accomplishes..."
                            readonly="@isViewOnly"
                            required />
                 </div>
                 <div class="col-md-3">
                     <label for="Visibility" class="form-label fw-semibold">Visibility</label>
-                    <select id="Visibility" name="Visibility" class="form-select" disabled="@isViewOnly">
+                    <select id="Visibility" name="Visibility" class="form-select tch-input" disabled="@isViewOnly">
                         <option value="PRIVATE" selected="@(selectedVisibility == Visibility.PRIVATE)">Private (Only Me)</option>
                         <option value="PUBLIC" selected="@(selectedVisibility == Visibility.PUBLIC)">Public (Everyone)</option>
                     </select>
@@ -65,30 +74,33 @@
 
             @if (!isViewOnly)
             {
-                <div class="mb-3 d-flex align-items-center gap-2">
-                    <label for="toolSelector" class="form-label fw-semibold mb-0">Add Tool:</label>
-                    <select id="toolSelector" class="form-select w-auto">
-                        @foreach (var tool in tools)
-                        {
-                            <option value="@tool.Id">@tool.Name</option>
-                        }
-                    </select>
-                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="addSelectedToolNode()">
-                        + Add to Canvas
-                    </button>
+                <div class="mb-3 p-3 rounded d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: var(--th-bg); border: 1px solid var(--th-border);">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <label for="toolSelector" class="form-label tch-mono small fw-semibold mb-0">ADD_TOOL_NODE:</label>
+                        <select id="toolSelector" class="form-select form-select-sm tch-input w-auto">
+                            @foreach (var tool in tools)
+                            {
+                                <option value="@tool.Id">@tool.Name</option>
+                            }
+                        </select>
+                        <button type="button" class="btn tch-btn-secondary btn-sm" onclick="addSelectedToolNode()">
+                            + Add to Canvas
+                        </button>
+                    </div>
+                    <span class="tch-mono small" style="color: var(--th-muted);">Drag nodes &amp; connect output &rarr; input ports</span>
                 </div>
             }
 
             <!-- Drawflow Canvas -->
-            <div id="drawflow" class="border rounded mb-4" style="height: 500px; width: 100%; background: #f8fafc;"></div>
+            <div id="drawflow" class="tch-drawflow-frame mb-4"></div>
 
-            <div class="d-flex justify-content-end gap-2">
-                <a asp-controller="Workflow" asp-action="Index" class="btn btn-outline-secondary">
+            <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: var(--th-border) !important;">
+                <a asp-controller="Workflow" asp-action="Index" class="btn tch-btn-secondary px-3">
                     @(isViewOnly ? "Back" : "Cancel")
                 </a>
                 @if (!isViewOnly)
                 {
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn tch-btn-primary px-4">
                         @(isEdit ? "Update Workflow" : "Save Workflow")
                     </button>
                 }

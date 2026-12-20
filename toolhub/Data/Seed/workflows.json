@@ -1,0 +1,1221 @@
+[
+  {
+    "Title": "Zero-Downtime Kubernetes PR Preview",
+    "Description": "Builds container images with Buildx, validates manifests with Kubeconform, and deploys ephemeral previews via Helm.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "GitHub Actions",
+      "Docker Buildx",
+      "Helm"
+    ]
+  },
+  {
+    "Title": ".NET 10 + Vite Full-Stack CI Pipeline",
+    "Description": "Runs ASP.NET Core xUnit tests, formats C# with CSharpier, bundles frontend assets with Vite, and runs Playwright E2E.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      ".NET",
+      "ASP.NET Core",
+      "xUnit.net",
+      "Vite",
+      "Playwright"
+    ]
+  },
+  {
+    "Title": "Terraform Drift & Policy Compliance Gate",
+    "Description": "Plans OpenTofu infrastructure changes, checks security with Checkov and TFLint, and estimates cost via Infracost.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "OpenTofu",
+      "TFLint",
+      "Checkov",
+      "Infracost"
+    ]
+  },
+  {
+    "Title": "Container Supply Chain Signing & SBOM",
+    "Description": "Builds minimal OCI images, generates CycloneDX SBOMs with Syft, scans with Trivy, and signs digests using Cosign.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Docker",
+      "Syft",
+      "Trivy",
+      "Cosign"
+    ]
+  },
+  {
+    "Title": "Local RAG Evaluation & Prompt Harness",
+    "Description": "Runs local embeddings with Ollama, stores vectors in Qdrant, and asserts prompt regression quality via Promptfoo.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Ollama",
+      "Qdrant",
+      "Promptfoo",
+      "Python"
+    ]
+  },
+  {
+    "Title": "TypeScript Monorepo Fast CI",
+    "Description": "Orchestrates affected package builds with Turborepo, lints with Biome, type-checks with TypeScript, and tests with Vitest.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Turborepo",
+      "pnpm",
+      "Biome",
+      "TypeScript",
+      "Vitest"
+    ]
+  },
+  {
+    "Title": "PostgreSQL Schema-as-Code Migration",
+    "Description": "Validates SQL migrations with Atlas and SQLFluff, runs integration tests against Testcontainers, and deploys safely.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "PostgreSQL",
+      "Atlas",
+      "Testcontainers"
+    ]
+  },
+  {
+    "Title": "Go Microservice Release Automation",
+    "Description": "Lints with golangci-lint, checks CVEs with govulncheck, builds static binaries via GoReleaser, and packages with ko.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Go",
+      "GoReleaser",
+      "ko"
+    ]
+  },
+  {
+    "Title": "Rust High-Speed API Build & Audit",
+    "Description": "Formats and tests with cargo-nextest, audits crates with cargo-audit and cargo-deny, and profiles with Criterion.rs.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Rust",
+      "Cargo"
+    ]
+  },
+  {
+    "Title": "OpenTelemetry Full-Stack Observability",
+    "Description": "Collects app traces via OpenTelemetry, ships logs with Fluent Bit to Grafana Loki, and dashboards in Grafana.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "OpenTelemetry",
+      "Fluent Bit",
+      "Grafana Loki",
+      "Grafana Tempo",
+      "Grafana"
+    ]
+  },
+  {
+    "Title": "Python FastAPI Production Pipeline",
+    "Description": "Installs deps with uv, lints with Ruff, type-checks with Pyright, tests with pytest, and serves via Uvicorn.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Python",
+      "uv",
+      "Ruff",
+      "Pyright",
+      "pytest",
+      "FastAPI",
+      "Uvicorn"
+    ]
+  },
+  {
+    "Title": "GitOps Progressive Delivery with Argo CD",
+    "Description": "Syncs declarative Kubernetes manifests from Git using Argo CD, validates policies via Kyverno, and monitors with Prometheus.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Git",
+      "Argo CD",
+      "Kyverno",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "API Contract & Mock-First Development",
+    "Description": "Lints OpenAPI specs with Spectral, spins up Prism mock servers, renders Scalar docs, and runs Schemathesis fuzz tests.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "OpenAPI",
+      "Scalar"
+    ]
+  },
+  {
+    "Title": "Secret Scanning & Pre-Commit Guardrail",
+    "Description": "Prevents credential leaks with Gitleaks and TruffleHog wired into Pre-commit hooks and GitHub Actions.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Git",
+      "Pre-commit",
+      "Gitleaks",
+      "TruffleHog",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "Title": "Serverless Edge API on Cloudflare",
+    "Description": "Develops TypeScript Hono routes locally with Wrangler, validates schemas with Zod, and deploys to Cloudflare Workers.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "TypeScript",
+      "Hono",
+      "Wrangler"
+    ]
+  },
+  {
+    "Title": "High-Throughput Event Streaming Pipeline",
+    "Description": "Ingests DB changes via Debezium into Redpanda, processes streams with Apache Flink, and sinks into ClickHouse.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Debezium",
+      "Redpanda",
+      "Apache Flink",
+      "ClickHouse"
+    ]
+  },
+  {
+    "Title": "Local .NET & Postgres Dev Bootstrap",
+    "Description": "Spins up PostgreSQL, Redis, and Mailpit via Docker Compose for rapid local ASP.NET Core and EF Core development.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Docker Compose",
+      "PostgreSQL",
+      "Redis",
+      "Mailpit",
+      "Entity Framework Core"
+    ]
+  },
+  {
+    "Title": "Frontend Accessibility & Visual Regression",
+    "Description": "Builds components in Storybook, audits WCAG rules with Axe-core, and captures visual diffs with Playwright.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Storybook",
+      "Playwright",
+      "Chromatic"
+    ]
+  },
+  {
+    "Title": "Load & Chaos Benchmarking Suite",
+    "Description": "Runs scripted HTTP load tests with k6 and Vegeta while monitoring container metrics in Netdata and Prometheus.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "k6",
+      "Vegeta",
+      "Netdata",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "Zero-Trust Internal Service Mesh",
+    "Description": "Secures pod-to-pod traffic with Cilium eBPF and Cert-Manager mTLS while exposing internal apps via Tailscale.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Kubernetes",
+      "Cilium",
+      "Cert-Manager",
+      "Tailscale"
+    ]
+  },
+  {
+    "Title": "Automated Kubernetes Chain",
+    "Description": "Automates validation, build, and verification across kubectl, Helm, k9s, Stern, Prometheus in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "kubectl",
+      "Helm",
+      "k9s",
+      "Stern",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "Production Kubernetes Chain",
+    "Description": "Production-hardened workflow orchestrating kubectl, Helm, k9s, Stern, Prometheus in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "kubectl",
+      "Helm",
+      "k9s",
+      "Stern",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "Local Dev Kubernetes Chain",
+    "Description": "Fast local developer feedback loop combining kubectl, Helm, k9s, Stern, Prometheus in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "kubectl",
+      "Helm",
+      "k9s",
+      "Stern",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "CI Gate Kubernetes Chain",
+    "Description": "Pull-request quality and security gate running kubectl, Helm, k9s, Stern, Prometheus in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "kubectl",
+      "Helm",
+      "k9s",
+      "Stern",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "Automated Container Hardening Chain",
+    "Description": "Automates validation, build, and verification across Podman, Buildah, Trivy, Grype in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Podman",
+      "Buildah",
+      "Trivy",
+      "Grype"
+    ]
+  },
+  {
+    "Title": "Production Container Hardening Chain",
+    "Description": "Production-hardened workflow orchestrating Podman, Buildah, Trivy, Grype in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Podman",
+      "Buildah",
+      "Trivy",
+      "Grype"
+    ]
+  },
+  {
+    "Title": "Local Dev Container Hardening Chain",
+    "Description": "Fast local developer feedback loop combining Podman, Buildah, Trivy, Grype in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Podman",
+      "Buildah",
+      "Trivy",
+      "Grype"
+    ]
+  },
+  {
+    "Title": "CI Gate Container Hardening Chain",
+    "Description": "Pull-request quality and security gate running Podman, Buildah, Trivy, Grype in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Podman",
+      "Buildah",
+      "Trivy",
+      "Grype"
+    ]
+  },
+  {
+    "Title": "Automated CI/CD Runner Chain",
+    "Description": "Automates validation, build, and verification across Dagger, act, GitHub Actions in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Dagger",
+      "act",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "Title": "Production CI/CD Runner Chain",
+    "Description": "Production-hardened workflow orchestrating Dagger, act, GitHub Actions in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Dagger",
+      "act",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "Title": "Local Dev CI/CD Runner Chain",
+    "Description": "Fast local developer feedback loop combining Dagger, act, GitHub Actions in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Dagger",
+      "act",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "Title": "CI Gate CI/CD Runner Chain",
+    "Description": "Pull-request quality and security gate running Dagger, act, GitHub Actions in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Dagger",
+      "act",
+      "GitHub Actions"
+    ]
+  },
+  {
+    "Title": "Automated Next.js Production Chain",
+    "Description": "Automates validation, build, and verification across Next.js, React, Tailwind CSS, Playwright, Vercel CLI in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Playwright",
+      "Vercel CLI"
+    ]
+  },
+  {
+    "Title": "Production Next.js Production Chain",
+    "Description": "Production-hardened workflow orchestrating Next.js, React, Tailwind CSS, Playwright, Vercel CLI in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Playwright",
+      "Vercel CLI"
+    ]
+  },
+  {
+    "Title": "Local Dev Next.js Production Chain",
+    "Description": "Fast local developer feedback loop combining Next.js, React, Tailwind CSS, Playwright, Vercel CLI in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Playwright",
+      "Vercel CLI"
+    ]
+  },
+  {
+    "Title": "CI Gate Next.js Production Chain",
+    "Description": "Pull-request quality and security gate running Next.js, React, Tailwind CSS, Playwright, Vercel CLI in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Playwright",
+      "Vercel CLI"
+    ]
+  },
+  {
+    "Title": "Automated SvelteKit Edge Stack Chain",
+    "Description": "Automates validation, build, and verification across SvelteKit, Vite, Drizzle ORM, Turso, Wrangler in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "SvelteKit",
+      "Vite",
+      "Drizzle ORM",
+      "Turso",
+      "Wrangler"
+    ]
+  },
+  {
+    "Title": "Production SvelteKit Edge Stack Chain",
+    "Description": "Production-hardened workflow orchestrating SvelteKit, Vite, Drizzle ORM, Turso, Wrangler in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "SvelteKit",
+      "Vite",
+      "Drizzle ORM",
+      "Turso",
+      "Wrangler"
+    ]
+  },
+  {
+    "Title": "Local Dev SvelteKit Edge Stack Chain",
+    "Description": "Fast local developer feedback loop combining SvelteKit, Vite, Drizzle ORM, Turso, Wrangler in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "SvelteKit",
+      "Vite",
+      "Drizzle ORM",
+      "Turso",
+      "Wrangler"
+    ]
+  },
+  {
+    "Title": "CI Gate SvelteKit Edge Stack Chain",
+    "Description": "Pull-request quality and security gate running SvelteKit, Vite, Drizzle ORM, Turso, Wrangler in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "SvelteKit",
+      "Vite",
+      "Drizzle ORM",
+      "Turso",
+      "Wrangler"
+    ]
+  },
+  {
+    "Title": "Automated Vue & Nuxt Pipeline Chain",
+    "Description": "Automates validation, build, and verification across Vue.js, Nuxt, Vitest, ESLint, Prettier in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Vue.js",
+      "Nuxt",
+      "Vitest",
+      "ESLint",
+      "Prettier"
+    ]
+  },
+  {
+    "Title": "Production Vue & Nuxt Pipeline Chain",
+    "Description": "Production-hardened workflow orchestrating Vue.js, Nuxt, Vitest, ESLint, Prettier in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Vue.js",
+      "Nuxt",
+      "Vitest",
+      "ESLint",
+      "Prettier"
+    ]
+  },
+  {
+    "Title": "Local Dev Vue & Nuxt Pipeline Chain",
+    "Description": "Fast local developer feedback loop combining Vue.js, Nuxt, Vitest, ESLint, Prettier in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Vue.js",
+      "Nuxt",
+      "Vitest",
+      "ESLint",
+      "Prettier"
+    ]
+  },
+  {
+    "Title": "CI Gate Vue & Nuxt Pipeline Chain",
+    "Description": "Pull-request quality and security gate running Vue.js, Nuxt, Vitest, ESLint, Prettier in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Vue.js",
+      "Nuxt",
+      "Vitest",
+      "ESLint",
+      "Prettier"
+    ]
+  },
+  {
+    "Title": "Automated Astro Docs Publishing Chain",
+    "Description": "Automates validation, build, and verification across Astro, Netlify CLI in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Astro",
+      "Netlify CLI"
+    ]
+  },
+  {
+    "Title": "Production Astro Docs Publishing Chain",
+    "Description": "Production-hardened workflow orchestrating Astro, Netlify CLI in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Astro",
+      "Netlify CLI"
+    ]
+  },
+  {
+    "Title": "Local Dev Astro Docs Publishing Chain",
+    "Description": "Fast local developer feedback loop combining Astro, Netlify CLI in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Astro",
+      "Netlify CLI"
+    ]
+  },
+  {
+    "Title": "CI Gate Astro Docs Publishing Chain",
+    "Description": "Pull-request quality and security gate running Astro, Netlify CLI in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Astro",
+      "Netlify CLI"
+    ]
+  },
+  {
+    "Title": "Automated Data Warehouse ELT Chain",
+    "Description": "Automates validation, build, and verification across dbt, DuckDB, Polars in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "dbt",
+      "DuckDB",
+      "Polars"
+    ]
+  },
+  {
+    "Title": "Production Data Warehouse ELT Chain",
+    "Description": "Production-hardened workflow orchestrating dbt, DuckDB, Polars in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "dbt",
+      "DuckDB",
+      "Polars"
+    ]
+  },
+  {
+    "Title": "Local Dev Data Warehouse ELT Chain",
+    "Description": "Fast local developer feedback loop combining dbt, DuckDB, Polars in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "dbt",
+      "DuckDB",
+      "Polars"
+    ]
+  },
+  {
+    "Title": "CI Gate Data Warehouse ELT Chain",
+    "Description": "Pull-request quality and security gate running dbt, DuckDB, Polars in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "dbt",
+      "DuckDB",
+      "Polars"
+    ]
+  },
+  {
+    "Title": "Automated MLOps Experimentation Chain",
+    "Description": "Automates validation, build, and verification across PyTorch, MLflow, Weights & Biases, DVC, Ray in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "PyTorch",
+      "MLflow",
+      "Weights & Biases",
+      "DVC",
+      "Ray"
+    ]
+  },
+  {
+    "Title": "Production MLOps Experimentation Chain",
+    "Description": "Production-hardened workflow orchestrating PyTorch, MLflow, Weights & Biases, DVC, Ray in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "PyTorch",
+      "MLflow",
+      "Weights & Biases",
+      "DVC",
+      "Ray"
+    ]
+  },
+  {
+    "Title": "Local Dev MLOps Experimentation Chain",
+    "Description": "Fast local developer feedback loop combining PyTorch, MLflow, Weights & Biases, DVC, Ray in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "PyTorch",
+      "MLflow",
+      "Weights & Biases",
+      "DVC",
+      "Ray"
+    ]
+  },
+  {
+    "Title": "CI Gate MLOps Experimentation Chain",
+    "Description": "Pull-request quality and security gate running PyTorch, MLflow, Weights & Biases, DVC, Ray in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "PyTorch",
+      "MLflow",
+      "Weights & Biases",
+      "DVC",
+      "Ray"
+    ]
+  },
+  {
+    "Title": "Automated Local LLM Gateway Chain",
+    "Description": "Automates validation, build, and verification across llama.cpp, vLLM, LiteLLM in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "llama.cpp",
+      "vLLM",
+      "LiteLLM"
+    ]
+  },
+  {
+    "Title": "Production Local LLM Gateway Chain",
+    "Description": "Production-hardened workflow orchestrating llama.cpp, vLLM, LiteLLM in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "llama.cpp",
+      "vLLM",
+      "LiteLLM"
+    ]
+  },
+  {
+    "Title": "Local Dev Local LLM Gateway Chain",
+    "Description": "Fast local developer feedback loop combining llama.cpp, vLLM, LiteLLM in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "llama.cpp",
+      "vLLM",
+      "LiteLLM"
+    ]
+  },
+  {
+    "Title": "CI Gate Local LLM Gateway Chain",
+    "Description": "Pull-request quality and security gate running llama.cpp, vLLM, LiteLLM in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "llama.cpp",
+      "vLLM",
+      "LiteLLM"
+    ]
+  },
+  {
+    "Title": "Automated GraphQL Federation Chain",
+    "Description": "Automates validation, build, and verification across GraphQL, Apollo Server, Prisma, PostgreSQL, Redis in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "GraphQL",
+      "Apollo Server",
+      "Prisma",
+      "PostgreSQL",
+      "Redis"
+    ]
+  },
+  {
+    "Title": "Production GraphQL Federation Chain",
+    "Description": "Production-hardened workflow orchestrating GraphQL, Apollo Server, Prisma, PostgreSQL, Redis in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "GraphQL",
+      "Apollo Server",
+      "Prisma",
+      "PostgreSQL",
+      "Redis"
+    ]
+  },
+  {
+    "Title": "Local Dev GraphQL Federation Chain",
+    "Description": "Fast local developer feedback loop combining GraphQL, Apollo Server, Prisma, PostgreSQL, Redis in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "GraphQL",
+      "Apollo Server",
+      "Prisma",
+      "PostgreSQL",
+      "Redis"
+    ]
+  },
+  {
+    "Title": "CI Gate GraphQL Federation Chain",
+    "Description": "Pull-request quality and security gate running GraphQL, Apollo Server, Prisma, PostgreSQL, Redis in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "GraphQL",
+      "Apollo Server",
+      "Prisma",
+      "PostgreSQL",
+      "Redis"
+    ]
+  },
+  {
+    "Title": "Automated gRPC Service Mesh Chain",
+    "Description": "Automates validation, build, and verification across gRPC, Buf, Envoy, Jaeger in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "gRPC",
+      "Buf",
+      "Envoy",
+      "Jaeger"
+    ]
+  },
+  {
+    "Title": "Production gRPC Service Mesh Chain",
+    "Description": "Production-hardened workflow orchestrating gRPC, Buf, Envoy, Jaeger in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "gRPC",
+      "Buf",
+      "Envoy",
+      "Jaeger"
+    ]
+  },
+  {
+    "Title": "Local Dev gRPC Service Mesh Chain",
+    "Description": "Fast local developer feedback loop combining gRPC, Buf, Envoy, Jaeger in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "gRPC",
+      "Buf",
+      "Envoy",
+      "Jaeger"
+    ]
+  },
+  {
+    "Title": "CI Gate gRPC Service Mesh Chain",
+    "Description": "Pull-request quality and security gate running gRPC, Buf, Envoy, Jaeger in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "gRPC",
+      "Buf",
+      "Envoy",
+      "Jaeger"
+    ]
+  },
+  {
+    "Title": "Automated Java Cloud Native Chain",
+    "Description": "Automates validation, build, and verification across Quarkus, Gradle, JUnit 5, Jib, Testcontainers in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Quarkus",
+      "Gradle",
+      "JUnit 5",
+      "Jib",
+      "Testcontainers"
+    ]
+  },
+  {
+    "Title": "Production Java Cloud Native Chain",
+    "Description": "Production-hardened workflow orchestrating Quarkus, Gradle, JUnit 5, Jib, Testcontainers in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Quarkus",
+      "Gradle",
+      "JUnit 5",
+      "Jib",
+      "Testcontainers"
+    ]
+  },
+  {
+    "Title": "Local Dev Java Cloud Native Chain",
+    "Description": "Fast local developer feedback loop combining Quarkus, Gradle, JUnit 5, Jib, Testcontainers in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Quarkus",
+      "Gradle",
+      "JUnit 5",
+      "Jib",
+      "Testcontainers"
+    ]
+  },
+  {
+    "Title": "CI Gate Java Cloud Native Chain",
+    "Description": "Pull-request quality and security gate running Quarkus, Gradle, JUnit 5, Jib, Testcontainers in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Quarkus",
+      "Gradle",
+      "JUnit 5",
+      "Jib",
+      "Testcontainers"
+    ]
+  },
+  {
+    "Title": "Automated Spring Boot Observability Chain",
+    "Description": "Automates validation, build, and verification across Spring Boot, Apache Maven, OpenTelemetry, Sentry, Grafana in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Spring Boot",
+      "Apache Maven",
+      "OpenTelemetry",
+      "Sentry",
+      "Grafana"
+    ]
+  },
+  {
+    "Title": "Production Spring Boot Observability Chain",
+    "Description": "Production-hardened workflow orchestrating Spring Boot, Apache Maven, OpenTelemetry, Sentry, Grafana in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Spring Boot",
+      "Apache Maven",
+      "OpenTelemetry",
+      "Sentry",
+      "Grafana"
+    ]
+  },
+  {
+    "Title": "Local Dev Spring Boot Observability Chain",
+    "Description": "Fast local developer feedback loop combining Spring Boot, Apache Maven, OpenTelemetry, Sentry, Grafana in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Spring Boot",
+      "Apache Maven",
+      "OpenTelemetry",
+      "Sentry",
+      "Grafana"
+    ]
+  },
+  {
+    "Title": "CI Gate Spring Boot Observability Chain",
+    "Description": "Pull-request quality and security gate running Spring Boot, Apache Maven, OpenTelemetry, Sentry, Grafana in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Spring Boot",
+      "Apache Maven",
+      "OpenTelemetry",
+      "Sentry",
+      "Grafana"
+    ]
+  },
+  {
+    "Title": "Automated Elixir Realtime Cluster Chain",
+    "Description": "Automates validation, build, and verification across Elixir, Phoenix, PostgreSQL, Flyctl, Prometheus in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Elixir",
+      "Phoenix",
+      "PostgreSQL",
+      "Flyctl",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "Production Elixir Realtime Cluster Chain",
+    "Description": "Production-hardened workflow orchestrating Elixir, Phoenix, PostgreSQL, Flyctl, Prometheus in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Elixir",
+      "Phoenix",
+      "PostgreSQL",
+      "Flyctl",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "Local Dev Elixir Realtime Cluster Chain",
+    "Description": "Fast local developer feedback loop combining Elixir, Phoenix, PostgreSQL, Flyctl, Prometheus in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Elixir",
+      "Phoenix",
+      "PostgreSQL",
+      "Flyctl",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "CI Gate Elixir Realtime Cluster Chain",
+    "Description": "Pull-request quality and security gate running Elixir, Phoenix, PostgreSQL, Flyctl, Prometheus in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Elixir",
+      "Phoenix",
+      "PostgreSQL",
+      "Flyctl",
+      "Prometheus"
+    ]
+  },
+  {
+    "Title": "Automated Laravel Modern Stack Chain",
+    "Description": "Automates validation, build, and verification across Laravel, FrankenPHP, MySQL, Valkey, Mailpit in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Laravel",
+      "FrankenPHP",
+      "MySQL",
+      "Valkey",
+      "Mailpit"
+    ]
+  },
+  {
+    "Title": "Production Laravel Modern Stack Chain",
+    "Description": "Production-hardened workflow orchestrating Laravel, FrankenPHP, MySQL, Valkey, Mailpit in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Laravel",
+      "FrankenPHP",
+      "MySQL",
+      "Valkey",
+      "Mailpit"
+    ]
+  },
+  {
+    "Title": "Local Dev Laravel Modern Stack Chain",
+    "Description": "Fast local developer feedback loop combining Laravel, FrankenPHP, MySQL, Valkey, Mailpit in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Laravel",
+      "FrankenPHP",
+      "MySQL",
+      "Valkey",
+      "Mailpit"
+    ]
+  },
+  {
+    "Title": "CI Gate Laravel Modern Stack Chain",
+    "Description": "Pull-request quality and security gate running Laravel, FrankenPHP, MySQL, Valkey, Mailpit in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Laravel",
+      "FrankenPHP",
+      "MySQL",
+      "Valkey",
+      "Mailpit"
+    ]
+  },
+  {
+    "Title": "Automated Rails Production Deploy Chain",
+    "Description": "Automates validation, build, and verification across Ruby on Rails, PostgreSQL, Redis, Nginx, Docker in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Ruby on Rails",
+      "PostgreSQL",
+      "Redis",
+      "Nginx",
+      "Docker"
+    ]
+  },
+  {
+    "Title": "Production Rails Production Deploy Chain",
+    "Description": "Production-hardened workflow orchestrating Ruby on Rails, PostgreSQL, Redis, Nginx, Docker in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Ruby on Rails",
+      "PostgreSQL",
+      "Redis",
+      "Nginx",
+      "Docker"
+    ]
+  },
+  {
+    "Title": "Local Dev Rails Production Deploy Chain",
+    "Description": "Fast local developer feedback loop combining Ruby on Rails, PostgreSQL, Redis, Nginx, Docker in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Ruby on Rails",
+      "PostgreSQL",
+      "Redis",
+      "Nginx",
+      "Docker"
+    ]
+  },
+  {
+    "Title": "CI Gate Rails Production Deploy Chain",
+    "Description": "Pull-request quality and security gate running Ruby on Rails, PostgreSQL, Redis, Nginx, Docker in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Ruby on Rails",
+      "PostgreSQL",
+      "Redis",
+      "Nginx",
+      "Docker"
+    ]
+  },
+  {
+    "Title": "Automated Security Pentest Recon Chain",
+    "Description": "Automates validation, build, and verification across Nuclei, OWASP ZAP in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Nuclei",
+      "OWASP ZAP"
+    ]
+  },
+  {
+    "Title": "Production Security Pentest Recon Chain",
+    "Description": "Production-hardened workflow orchestrating Nuclei, OWASP ZAP in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Nuclei",
+      "OWASP ZAP"
+    ]
+  },
+  {
+    "Title": "Local Dev Security Pentest Recon Chain",
+    "Description": "Fast local developer feedback loop combining Nuclei, OWASP ZAP in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Nuclei",
+      "OWASP ZAP"
+    ]
+  },
+  {
+    "Title": "CI Gate Security Pentest Recon Chain",
+    "Description": "Pull-request quality and security gate running Nuclei, OWASP ZAP in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Nuclei",
+      "OWASP ZAP"
+    ]
+  },
+  {
+    "Title": "Automated IaC Multi-Cloud Audit Chain",
+    "Description": "Automates validation, build, and verification across Terraform, Terragrunt, Open Policy Agent, Atlantis in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Terraform",
+      "Terragrunt",
+      "Open Policy Agent",
+      "Atlantis"
+    ]
+  },
+  {
+    "Title": "Production IaC Multi-Cloud Audit Chain",
+    "Description": "Production-hardened workflow orchestrating Terraform, Terragrunt, Open Policy Agent, Atlantis in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Terraform",
+      "Terragrunt",
+      "Open Policy Agent",
+      "Atlantis"
+    ]
+  },
+  {
+    "Title": "Local Dev IaC Multi-Cloud Audit Chain",
+    "Description": "Fast local developer feedback loop combining Terraform, Terragrunt, Open Policy Agent, Atlantis in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Terraform",
+      "Terragrunt",
+      "Open Policy Agent",
+      "Atlantis"
+    ]
+  },
+  {
+    "Title": "CI Gate IaC Multi-Cloud Audit Chain",
+    "Description": "Pull-request quality and security gate running Terraform, Terragrunt, Open Policy Agent, Atlantis in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "Terraform",
+      "Terragrunt",
+      "Open Policy Agent",
+      "Atlantis"
+    ]
+  },
+  {
+    "Title": "Automated Secrets & Identity Ops Chain",
+    "Description": "Automates validation, build, and verification across HashiCorp Vault, External Secrets Operator, Keycloak, Certbot, SOPS in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "HashiCorp Vault",
+      "External Secrets Operator",
+      "Keycloak",
+      "Certbot",
+      "SOPS"
+    ]
+  },
+  {
+    "Title": "Production Secrets & Identity Ops Chain",
+    "Description": "Production-hardened workflow orchestrating HashiCorp Vault, External Secrets Operator, Keycloak, Certbot, SOPS in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "HashiCorp Vault",
+      "External Secrets Operator",
+      "Keycloak",
+      "Certbot",
+      "SOPS"
+    ]
+  },
+  {
+    "Title": "Local Dev Secrets & Identity Ops Chain",
+    "Description": "Fast local developer feedback loop combining HashiCorp Vault, External Secrets Operator, Keycloak, Certbot, SOPS in a connected visual pipeline.",
+    "IsVerified": false,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "HashiCorp Vault",
+      "External Secrets Operator",
+      "Keycloak",
+      "Certbot",
+      "SOPS"
+    ]
+  },
+  {
+    "Title": "CI Gate Secrets & Identity Ops Chain",
+    "Description": "Pull-request quality and security gate running HashiCorp Vault, External Secrets Operator, Keycloak, Certbot, SOPS in a connected visual pipeline.",
+    "IsVerified": true,
+    "Visibility": "PUBLIC",
+    "ToolNames": [
+      "HashiCorp Vault",
+      "External Secrets Operator",
+      "Keycloak",
+      "Certbot",
+      "SOPS"
+    ]
+  }
+]

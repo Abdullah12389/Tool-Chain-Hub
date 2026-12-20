@@ -1,64 +1,97 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - ToolHub</title>
+    <title>@ViewData["Title"] - Tool-Chain-Hub</title>
     <script type="importmap"></script>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/drawflow/dist/drawflow.min.css" />
     <link rel="stylesheet" href="~/toolhub.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm th-navbar mb-3">
+<body class="@(ViewData["FullWidth"] as bool? == true ? "tch-fullbleed" : "")">
+    <header class="tch-header sticky-top">
+        <nav class="navbar navbar-expand-md th-navbar">
             <div class="container">
                 <a class="navbar-brand th-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    <span class="th-brand-mark">TH</span>
-                    <span>ToolHub</span>
+                    <span class="th-brand-mark" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="5" width="4" height="6" rx="1.2" fill="currentColor"/>
+                            <rect x="10" y="5" width="4" height="6" rx="1.2" fill="currentColor"/>
+                            <path d="M6 8H10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="8" cy="8" r="1.5" fill="#10B981"/>
+                        </svg>
+                    </span>
+                    <span class="th-brand-text">Tool-Chain-Hub</span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                <button class="navbar-toggler tch-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center">
-                    <ul class="navbar-nav me-auto gap-1">
+                <div class="navbar-collapse collapse justify-content-between align-items-center">
+                    <ul class="navbar-nav mx-auto gap-1 tch-nav-links">
                         <li class="nav-item">
-                            <a class="nav-link text-dark fw-medium" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-controller="Workflow" asp-action="Index">Workflows</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark fw-medium" asp-area="" asp-controller="Workflow" asp-action="Index">Workflows</a>
+                            <a class="nav-link" asp-area="" asp-controller="Tool" asp-action="Index">Tools</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark fw-medium" asp-area="" asp-controller="Tool" asp-action="Index">Tools</a>
+                            <a class="nav-link" href="/#pipeline">Pipeline</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#featured-chains">Featured</a>
                         </li>
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-primary fw-semibold" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
+                                <a class="nav-link tch-admin-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
                             </li>
                         }
                     </ul>
-                    <partial name="_LoginPartial" />
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-md-0">
+                        <partial name="_LoginPartial" />
+                        <a class="btn tch-btn-primary btn-sm" asp-area="" asp-controller="Workflow" asp-action="Create">
+                            + Build Chain
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
 
-    <div class="container">
-        @await RenderSectionAsync("Breadcrumb", required: false)
-        <main role="main" class="pb-4">
+    @if (ViewData["FullWidth"] as bool? == true)
+    {
+        <main role="main">
             @RenderBody()
         </main>
-    </div>
-
-    <footer class="border-top footer text-muted bg-white">
-        <div class="container d-flex justify-content-between align-items-center py-2">
-            <span>&copy; 2026 ToolHub — Developer Toolchain Directory</span>
-            <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted">Privacy</a>
+    }
+    else
+    {
+        <div class="container py-3">
+            @await RenderSectionAsync("Breadcrumb", required: false)
+            <main role="main" class="pb-5">
+                @RenderBody()
+            </main>
         </div>
-    </footer>
+
+        <footer class="tch-footer-compact">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="tch-status-dot tch-dot-green"></span>
+                    <span class="tch-mono small">&copy; 2026 Tool-Chain-Hub — Developer Toolchain Registry</span>
+                </div>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy" class="tch-mono small text-decoration-none">Privacy</a>
+            </div>
+        </footer>
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

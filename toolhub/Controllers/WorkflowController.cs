@@ -3,34 +3,61 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using toolhub.Data;
+using toolhub.Services;
 
 [Authorize]
 public class WorkflowController : Controller
 {
+    private const int PageSize = 50;
     private readonly IWorkflowRepository _workflowRepository;
     private readonly IToolRepository _toolRepository;
     private readonly IWorkflowUpvoteRepository _upvoteRepository;
+    private readonly CacheKeyHelper _cacheHelper;
 
     public WorkflowController(
         IWorkflowRepository workflowRepository,
         IToolRepository toolRepository,
-        IWorkflowUpvoteRepository upvoteRepository)
+        IWorkflowUpvoteRepository upvoteRepository,
+        CacheKeyHelper cacheHelper)
     {
         _upvoteRepository = upvoteRepository;
         _workflowRepository = workflowRepository;
         _toolRepository = toolRepository;
+        _cacheHelper = cacheHelper;
     }
 
     [AllowAnonymous]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int page = 0)
     {
+        if (page < 0) page = 0;
         var json = HttpContext.Session.GetString("RecentWorkflows");
         ViewBag.RecentWorkflows = string.IsNullOrEmpty(json)
             ? new List<RecentWorkflow>()
             : JsonSerializer.Deserialize<List<RecentWorkflow>>(json);
 
-        var workflows = await _workflowRepository.GetPublicAsync();
+        var workflows = await _cacheHelper.GetOrSetAsync(
+            _cacheHelper.WorkflowsPageKey(page),
+            () => _workflowRepository.GetPublicPagedAsync(page * PageSize, PageSize));
+
+        ViewBag.Page = page;
+        ViewBag.PageSize = PageSize;
+        ViewBag.TotalCount = await _workflowRepository.GetPublicCountAsync();
         return View(workflows);
+    }
+
+    [AllowAnonymous]
+    [HttpGet]
+    public async Task<IActionResult> Page(int page = 0)
+    {
+        if (page < 0) page = 0;
+        var workflows = await _cacheHelper.GetOrSetAsync(
+            _cacheHelper.WorkflowsPageKey(page),
+            () => _workflowRepository.GetPublicPagedAsync(page * PageSize, PageSize));
+
+        ViewBag.Page = page;
+        ViewBag.PageSize = PageSize;
+        ViewBag.TotalCount = await _workflowRepository.GetPublicCountAsync();
+        return PartialView("_WorkflowTablePartial", workflows);
     }
 
     [HttpGet]
@@ -54,6 +81,7 @@ public class WorkflowController : Controller
             GraphJson = GraphJson ?? string.Empty,
             UserId = userId,
             Visibility = Visibility,
+            IsVerified = User.IsInRole("Collaborator"),
             CreatedAt = DateTime.UtcNow
         };
 
@@ -62,6 +90,8 @@ public class WorkflowController : Controller
             : ToolIds.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
 
         await _workflowRepository.AddWorkflowWithToolsAsync(toolList, workflow);
+        await _cacheHelper.InvalidateWorkflowsAsync();
+
         return Visibility == Visibility.PRIVATE
             ? Redirect("/Identity/Account/Manage")
             : RedirectToAction(nameof(Index));
@@ -101,6 +131,7 @@ public class WorkflowController : Controller
             : ToolIds.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
 
         await _workflowRepository.UpdateWorkflowWithToolsAsync(toolList, existing);
+        await _cacheHelper.InvalidateWorkflowsAsync();
         return Redirect("/Identity/Account/Manage");
     }
 
@@ -114,6 +145,8 @@ public class WorkflowController : Controller
         if (existing.UserId != userId) return Forbid();
 
         await _workflowRepository.DeleteWorkflowlinks(id);
+        await _cacheHelper.InvalidateWorkflowsAsync();
+
         if (!string.IsNullOrWhiteSpace(returnUrl) && Url.IsLocalUrl(returnUrl))
         {
             return Redirect(returnUrl);
@@ -123,6 +156,7 @@ public class WorkflowController : Controller
 
     [AllowAnonymous]
     [HttpGet]
+    [ResponseCache(Duration = 1200, Location = ResponseCacheLocation.Client, VaryByQueryKeys = new[] { "id" })]
     public async Task<IActionResult> Details(int id)
     {
         var workflow = await _workflowRepository.GetByIdAsync(id);

@@ -11,4 +11,5 @@ public interface IWorkflowRepository : IGenericRepository<Workflow>
     Task<int> GetPublicCountAsync();
     Task<int> GetContributorCountAsync();  
     Task<bool> UpdateWorkflowWithToolsAsync(List<int> toolIds, Workflow workflow);
+    Task<IEnumerable<Workflow>> GetPublicPagedAsync(int offset, int limit = 50);
 }

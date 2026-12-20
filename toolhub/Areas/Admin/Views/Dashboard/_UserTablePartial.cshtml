@@ -1,0 +1,92 @@
+@using toolhub.Areas.Admin.Models
+@model IEnumerable<AdminUserViewModel>
+
+@{
+    int page = ViewBag.Page ?? 0;
+    int pageSize = ViewBag.PageSize ?? 50;
+    int totalCount = ViewBag.TotalCount ?? Model.Count();
+    string term = ViewBag.SearchTerm as string ?? "";
+    int start = totalCount == 0 ? 0 : (page * pageSize) + 1;
+    int end = Math.Min((page + 1) * pageSize, totalCount);
+    bool hasPrev = page > 0;
+    bool hasNext = ((page + 1) * pageSize) < totalCount;
+}
+
+@if (!Model.Any())
+{
+    <div class="th-card p-4 text-center" style="color: var(--th-muted);">
+        No users found matching your query.
+    </div>
+}
+else
+{
+    <div class="th-card overflow-hidden">
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead style="background: var(--th-bg);">
+                    <tr class="tch-mono small" style="color: var(--th-muted);">
+                        <th>User</th>
+                        <th>Current Role</th>
+                        <th>Update Role</th>
+                        <th class="text-end">Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">@user.UserName</div>
+                                <div class="tch-mono small" style="color: var(--th-muted);">@user.Email</div>
+                            </td>
+                            <td>
+                                <span class="@(user.Role == "Admin" ? "tch-badge-private" : user.Role == "Collaborator" ? "tch-badge-verified" : "tch-badge-unverified")">
+                                    @user.Role
+                                </span>
+                            </td>
+                            <td>
+                                <form asp-area="Admin" asp-controller="Dashboard" asp-action="EditUserRole" method="post" class="d-flex align-items-center gap-2">
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <select name="role" class="form-select form-select-sm tch-input w-auto">
+                                        <option value="User" selected="@(user.Role == "User")">User</option>
+                                        <option value="Collaborator" selected="@(user.Role == "Collaborator")">Collaborator</option>
+                                        <option value="Admin" selected="@(user.Role == "Admin")">Admin</option>
+                                    </select>
+                                    <button type="submit" class="btn tch-btn-secondary btn-sm">Save</button>
+                                </form>
+                            </td>
+                            <td class="text-end">
+                                <form asp-area="Admin" asp-controller="Dashboard" asp-action="DeleteUser" method="post" class="d-inline" onsubmit="return confirm('Delete user @user.Email?');">
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <span class="tch-mono small" style="color: var(--th-muted);">
+            Showing @start&ndash;@end of @totalCount users
+        </span>
+        <div class="d-flex gap-2">
+            <button type="button"
+                    class="btn tch-btn-secondary btn-sm"
+                    disabled="@(!hasPrev)"
+                    data-page-url="/Admin/Dashboard/SearchUsers?page=@(page - 1)&term=@Uri.EscapeDataString(term)"
+                    data-page-target="#userTableContainer">
+                &larr; Previous
+            </button>
+            <button type="button"
+                    class="btn tch-btn-secondary btn-sm"
+                    disabled="@(!hasNext)"
+                    data-page-url="/Admin/Dashboard/SearchUsers?page=@(page + 1)&term=@Uri.EscapeDataString(term)"
+                    data-page-target="#userTableContainer">
+                Next &rarr;
+            </button>
+        </div>
+    </div>
+}

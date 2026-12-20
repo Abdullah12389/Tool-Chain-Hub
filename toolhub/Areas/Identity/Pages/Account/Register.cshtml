@@ -3,68 +3,82 @@
 
 @{
     ViewData["Title"] = "Register";
+    ViewData["LinkyMode"] = "compact";
 }
 
-<div class="container mt-5">
+<div class="tch-auth-shell">
     <div class="row justify-content-center">
-        <div class="col-md-6 col-lg-5">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Create a ToolHub Account</h4>
+        <div class="col-md-7 col-lg-5">
+            <div class="tch-auth-card">
+                <div class="tch-auth-hero">
+                    <div class="d-flex justify-content-center mb-2">
+                        <partial name="_LinkyMascot" />
+                    </div>
+                    <div class="tch-section-kicker mb-1">// NEW_BUILDER</div>
+                    <h1 class="h4 fw-bold mb-1">Create a Tool-Chain-Hub Account</h1>
+                    <p class="small mb-0" style="color: var(--th-muted);">
+                        Catalog developer tools and build visual Drawflow pipelines.
+                    </p>
                 </div>
-                <div class="card-body p-4">
+
+                <div class="p-4">
                     <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
 
                         <div class="mb-3">
                             <label asp-for="Input.Email" class="form-label fw-semibold">Email</label>
-                            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                            <input asp-for="Input.Email" class="form-control tch-input" autocomplete="username" aria-required="true" placeholder="name@example.com" />
                             <span asp-validation-for="Input.Email" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="Input.Password" class="form-label fw-semibold">Password</label>
-                            <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="••••••••" />
+                            <input asp-for="Input.Password" class="form-control tch-input" autocomplete="new-password" aria-required="true" placeholder="••••••••" />
                             <span asp-validation-for="Input.Password" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold">Confirm Password</label>
-                            <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="••••••••" />
+                            <input asp-for="Input.ConfirmPassword" class="form-control tch-input" autocomplete="new-password" aria-required="true" placeholder="••••••••" />
                             <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-3">
                             <label asp-for="Input.Bio" class="form-label fw-semibold">Bio</label>
-                            <textarea asp-for="Input.Bio" class="form-control" rows="2" placeholder="Tell us about your dev stack and workflows..."></textarea>
+                            <textarea asp-for="Input.Bio" class="form-control tch-input" rows="2" placeholder="Tell us about your dev stack and workflows..."></textarea>
                             <span asp-validation-for="Input.Bio" class="text-danger small"></span>
                         </div>
 
                         <div class="mb-4">
                             <label asp-for="Input.GithubProfileUrl" class="form-label fw-semibold">GitHub Profile URL</label>
-                            <input asp-for="Input.GithubProfileUrl" class="form-control" placeholder="https://github.com/username" />
+                            <input asp-for="Input.GithubProfileUrl" class="form-control tch-input tch-mono" placeholder="https://github.com/username" />
                             <span asp-validation-for="Input.GithubProfileUrl" class="text-danger small"></span>
                         </div>
 
-                        <button id="registerSubmit" type="submit" class="btn btn-primary w-100">Register</button>
+                        <button id="registerSubmit" type="submit" class="btn tch-btn-primary w-100 py-2">
+                            Create Account &rarr;
+                        </button>
                     </form>
 
                     @if ((Model.ExternalLogins?.Count ?? 0) > 0)
                     {
-                        <hr class="my-4" />
+                        <hr class="my-4" style="border-color: var(--th-border);" />
                         <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="d-grid gap-2">
                             @foreach (var provider in Model.ExternalLogins!)
                             {
-                                <button type="submit" class="btn btn-outline-secondary" name="provider" value="@provider.Name">
+                                <button type="submit" class="btn tch-btn-secondary" name="provider" value="@provider.Name">
                                     Continue with @provider.DisplayName
                                 </button>
                             }
                         </form>
                     }
                 </div>
-                <div class="card-footer bg-light text-center py-3">
-                    <span class="text-muted small">Already have an account?</span>
-                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="small fw-semibold text-decoration-none ms-1">Log in</a>
+
+                <div class="tch-auth-footer">
+                    <span class="small" style="color: var(--th-muted);">Already have an account?</span>
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="tch-mono small fw-semibold text-decoration-none ms-1" style="color: var(--th-primary);">
+                        Log in &rarr;
+                    </a>
                 </div>
             </div>
         </div>

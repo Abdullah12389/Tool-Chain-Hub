@@ -1,0 +1,3002 @@
+[
+  {
+    "Name": "Docker",
+    "Description": "Platform for building, shipping, and running applications inside portable containers.",
+    "Url": "https://www.docker.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Docker Compose",
+    "Description": "Tool for defining and running multi-container Docker applications with YAML.",
+    "Url": "https://docs.docker.com/compose/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Docker Buildx",
+    "Description": "CLI plugin extending Docker build with BuildKit multi-platform image capabilities.",
+    "Url": "https://docs.docker.com/buildx/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Podman",
+    "Description": "Daemonless container engine for developing, managing, and running OCI containers.",
+    "Url": "https://podman.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Buildah",
+    "Description": "Tool that facilitates building OCI-compliant container images without a daemon.",
+    "Url": "https://buildah.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Skopeo",
+    "Description": "Command line utility for inspecting, copying, and signing container images across registries.",
+    "Url": "https://github.com/containers/skopeo",
+    "IsVerified": true
+  },
+  {
+    "Name": "containerd",
+    "Description": "Industry-standard container runtime emphasizing simplicity, robustness, and portability.",
+    "Url": "https://containerd.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kubernetes",
+    "Description": "Open-source system for automating deployment, scaling, and management of containerized apps.",
+    "Url": "https://kubernetes.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "kubectl",
+    "Description": "Official command-line tool for communicating with a Kubernetes cluster control plane.",
+    "Url": "https://kubernetes.io/docs/reference/kubectl/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Helm",
+    "Description": "Package manager for Kubernetes that bundles manifests into versioned charts.",
+    "Url": "https://helm.sh",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kustomize",
+    "Description": "Kubernetes-native configuration management tool for template-free YAML customization.",
+    "Url": "https://kustomize.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "kind",
+    "Description": "Tool for running local Kubernetes clusters using Docker container nodes.",
+    "Url": "https://kind.sigs.k8s.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Minikube",
+    "Description": "Local Kubernetes runner for testing and developing cluster workloads on a workstation.",
+    "Url": "https://minikube.sigs.k8s.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "k3s",
+    "Description": "Lightweight certified Kubernetes distribution built for edge, IoT, and CI environments.",
+    "Url": "https://k3s.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "k9s",
+    "Description": "Terminal-based UI to interact with, observe, and manage Kubernetes clusters.",
+    "Url": "https://k9scli.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rancher",
+    "Description": "Complete container management platform for operating Kubernetes clusters anywhere.",
+    "Url": "https://www.rancher.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Portainer",
+    "Description": "Lightweight service delivery platform for managing Docker, Swarm, and Kubernetes.",
+    "Url": "https://www.portainer.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Lazydocker",
+    "Description": "Terminal UI for managing Docker containers, images, volumes, and compose stacks.",
+    "Url": "https://github.com/jesseduffield/lazydocker",
+    "IsVerified": true
+  },
+  {
+    "Name": "Dive",
+    "Description": "Tool for exploring a Docker image, layer contents, and finding ways to shrink image size.",
+    "Url": "https://github.com/wagoodman/dive",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kaniko",
+    "Description": "Tool to build container images from a Dockerfile inside a container or Kubernetes cluster.",
+    "Url": "https://github.com/GoogleContainerTools/kaniko",
+    "IsVerified": true
+  },
+  {
+    "Name": "ko",
+    "Description": "Simple, fast container image builder for Go applications without requiring Docker.",
+    "Url": "https://ko.build",
+    "IsVerified": true
+  },
+  {
+    "Name": "Jib",
+    "Description": "Containerizes Java applications without a Docker daemon using Maven or Gradle plugins.",
+    "Url": "https://github.com/GoogleContainerTools/jib",
+    "IsVerified": true
+  },
+  {
+    "Name": "Buildpacks",
+    "Description": "Cloud Native Buildpacks transform application source code into runnable OCI images.",
+    "Url": "https://buildpacks.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Nixpacks",
+    "Description": "Takes source directories and produces OCI-compliant images using Nix and build plans.",
+    "Url": "https://nixpacks.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Harbor",
+    "Description": "Open-source trusted cloud-native registry project that stores, signs, and scans content.",
+    "Url": "https://goharbor.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Distroless",
+    "Description": "Minimal language-focused container images containing only your app and runtime dependencies.",
+    "Url": "https://github.com/GoogleContainerTools/distroless",
+    "IsVerified": true
+  },
+  {
+    "Name": "Chainguard Images",
+    "Description": "Minimal, zero-CVE hardened container images built with Wolfi and apko.",
+    "Url": "https://www.chainguard.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Istio",
+    "Description": "Open service mesh providing traffic management, telemetry, and mTLS security.",
+    "Url": "https://istio.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Linkerd",
+    "Description": "Ultralight, security-first service mesh for Kubernetes with minimal resource overhead.",
+    "Url": "https://linkerd.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cilium",
+    "Description": "eBPF-based networking, observability, and security solution for cloud-native workloads.",
+    "Url": "https://cilium.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Calico",
+    "Description": "Open-source networking and network security solution for containers and VMs.",
+    "Url": "https://www.tigera.io/project-calico/",
+    "IsVerified": true
+  },
+  {
+    "Name": "KEDA",
+    "Description": "Kubernetes Event-driven Autoscaling component for scaling workloads from event sources.",
+    "Url": "https://keda.sh",
+    "IsVerified": true
+  },
+  {
+    "Name": "Karpenter",
+    "Description": "Open-source Kubernetes node provisioning project built for cloud elasticity.",
+    "Url": "https://karpenter.sh",
+    "IsVerified": true
+  },
+  {
+    "Name": "Crossplane",
+    "Description": "Cloud-native control plane framework that turns Kubernetes into a universal infrastructure API.",
+    "Url": "https://www.crossplane.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cert-Manager",
+    "Description": "Adds certificates and certificate issuers as resource types in Kubernetes clusters.",
+    "Url": "https://cert-manager.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "ExternalDNS",
+    "Description": "Synchronizes exposed Kubernetes Services and Ingresses with DNS providers.",
+    "Url": "https://github.com/kubernetes-sigs/external-dns",
+    "IsVerified": true
+  },
+  {
+    "Name": "Velero",
+    "Description": "Backup and migrate Kubernetes cluster resources and persistent volumes.",
+    "Url": "https://velero.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Nomad",
+    "Description": "Simple and flexible workload orchestrator for deploying containers and non-containerized apps.",
+    "Url": "https://www.nomadproject.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Skaffold",
+    "Description": "Command line tool that facilitates continuous development for Kubernetes applications.",
+    "Url": "https://skaffold.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Tilt",
+    "Description": "Multi-service dev environment toolkit that automates building and updating containers.",
+    "Url": "https://tilt.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Terraform",
+    "Description": "Infrastructure as Code tool for building, changing, and versioning cloud resources safely.",
+    "Url": "https://www.terraform.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "OpenTofu",
+    "Description": "Open-source, community-driven Infrastructure as Code tool forked from Terraform.",
+    "Url": "https://opentofu.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Pulumi",
+    "Description": "Modern Infrastructure as Code platform using general-purpose programming languages.",
+    "Url": "https://www.pulumi.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ansible",
+    "Description": "Agentless IT automation engine for configuration management, provisioning, and deployment.",
+    "Url": "https://www.ansible.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Packer",
+    "Description": "Automated machine and container image builder for multiple platforms from one config.",
+    "Url": "https://www.packer.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vagrant",
+    "Description": "Tool for building and managing portable virtualized development environments.",
+    "Url": "https://www.vagrantup.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "AWS CLI",
+    "Description": "Unified command-line interface to manage Amazon Web Services.",
+    "Url": "https://aws.amazon.com/cli/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Azure CLI",
+    "Description": "Cross-platform command-line experience for managing Microsoft Azure resources.",
+    "Url": "https://learn.microsoft.com/en-us/cli/azure/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Google Cloud CLI",
+    "Description": "Set of tools to create and manage Google Cloud resources from the command line.",
+    "Url": "https://cloud.google.com/sdk/gcloud",
+    "IsVerified": true
+  },
+  {
+    "Name": "AWS CDK",
+    "Description": "Software development framework for defining cloud infrastructure in code via CloudFormation.",
+    "Url": "https://aws.amazon.com/cdk/",
+    "IsVerified": true
+  },
+  {
+    "Name": "SST",
+    "Description": "Framework for building full-stack serverless and cloud applications on AWS and Cloudflare.",
+    "Url": "https://sst.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Serverless Framework",
+    "Description": "CLI and framework for deploying serverless functions and event-driven architectures.",
+    "Url": "https://www.serverless.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "LocalStack",
+    "Description": "Cloud service emulator that runs AWS services locally in a single container.",
+    "Url": "https://www.localstack.cloud",
+    "IsVerified": true
+  },
+  {
+    "Name": "Wrangler",
+    "Description": "Official CLI for developing, testing, and deploying Cloudflare Workers and Pages.",
+    "Url": "https://developers.cloudflare.com/workers/wrangler/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vercel CLI",
+    "Description": "Command-line interface for deploying and previewing applications on Vercel.",
+    "Url": "https://vercel.com/docs/cli",
+    "IsVerified": true
+  },
+  {
+    "Name": "Netlify CLI",
+    "Description": "Tool for running Netlify Functions locally and deploying static or edge sites.",
+    "Url": "https://docs.netlify.com/cli/get-started/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Flyctl",
+    "Description": "Command-line utility for launching and scaling full-stack apps on Fly.io.",
+    "Url": "https://fly.io/docs/flyctl/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Railway CLI",
+    "Description": "CLI tool to link local directories and deploy services directly to Railway.",
+    "Url": "https://docs.railway.com/guides/cli",
+    "IsVerified": true
+  },
+  {
+    "Name": "Terragrunt",
+    "Description": "Thin wrapper for Terraform/OpenTofu that keeps configurations DRY across environments.",
+    "Url": "https://terragrunt.gruntwork.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Infracost",
+    "Description": "Cloud cost estimates for Terraform and OpenTofu in pull requests.",
+    "Url": "https://www.infracost.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "GitHub Actions",
+    "Description": "Event-driven CI/CD platform integrated directly into GitHub repositories.",
+    "Url": "https://github.com/features/actions",
+    "IsVerified": true
+  },
+  {
+    "Name": "GitLab CI/CD",
+    "Description": "Built-in continuous integration and delivery pipelines for GitLab projects.",
+    "Url": "https://docs.gitlab.com/ee/ci/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Jenkins",
+    "Description": "Extensible open-source automation server for building, testing, and deploying software.",
+    "Url": "https://www.jenkins.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "CircleCI",
+    "Description": "Continuous integration and delivery platform built for speed and parallelism.",
+    "Url": "https://circleci.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Buildkite",
+    "Description": "Hybrid CI/CD platform combining a managed dashboard with self-hosted build agents.",
+    "Url": "https://buildkite.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Dagger",
+    "Description": "Programmable CI/CD engine that runs pipelines in containers via code.",
+    "Url": "https://dagger.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Argo CD",
+    "Description": "Declarative GitOps continuous delivery tool for Kubernetes.",
+    "Url": "https://argo-cd.readthedocs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Flux",
+    "Description": "Open and extensible continuous delivery solution for Kubernetes powered by GitOps.",
+    "Url": "https://fluxcd.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Tekton",
+    "Description": "Cloud-native open-source framework for creating CI/CD systems on Kubernetes.",
+    "Url": "https://tekton.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "act",
+    "Description": "Run your GitHub Actions workflows locally using Docker.",
+    "Url": "https://nektosact.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Earthly",
+    "Description": "Repeatable build automation tool combining Makefile ergonomics with Docker isolation.",
+    "Url": "https://earthly.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Bazel",
+    "Description": "Fast, scalable, multi-language and extensible build system from Google.",
+    "Url": "https://bazel.build",
+    "IsVerified": true
+  },
+  {
+    "Name": "Buck2",
+    "Description": "Extensible, multi-language build system written in Rust for large monorepos.",
+    "Url": "https://buck2.build",
+    "IsVerified": true
+  },
+  {
+    "Name": "Nx",
+    "Description": "Smart monorepo build system with computation caching and affected graph analysis.",
+    "Url": "https://nx.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Turborepo",
+    "Description": "High-performance build system for JavaScript and TypeScript monorepos.",
+    "Url": "https://turbo.build/repo",
+    "IsVerified": true
+  },
+  {
+    "Name": "GoReleaser",
+    "Description": "Automates building, archiving, signing, and publishing Go and Rust release binaries.",
+    "Url": "https://goreleaser.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Semantic Release",
+    "Description": "Fully automated version management and package publishing based on commit messages.",
+    "Url": "https://semantic-release.gitbook.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Changesets",
+    "Description": "Tool to manage versioning and changelogs with a focus on multi-package repositories.",
+    "Url": "https://github.com/changesets/changesets",
+    "IsVerified": true
+  },
+  {
+    "Name": "Release Please",
+    "Description": "Automates CHANGELOG generation, GitHub releases, and version bumps via Conventional Commits.",
+    "Url": "https://github.com/googleapis/release-please",
+    "IsVerified": true
+  },
+  {
+    "Name": "Renovate",
+    "Description": "Automated dependency update tool supporting dozens of package ecosystems.",
+    "Url": "https://docs.renovatebot.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Dependabot",
+    "Description": "Automated dependency vulnerability scanning and pull request updates for repositories.",
+    "Url": "https://github.com/dependabot",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mergify",
+    "Description": "Pull request automation engine for merge queues, backports, and branch rules.",
+    "Url": "https://mergify.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Just",
+    "Description": "Handy command runner for saving and executing project-specific recipes.",
+    "Url": "https://just.systems",
+    "IsVerified": true
+  },
+  {
+    "Name": "Task",
+    "Description": "Task runner and build tool written in Go using a clean YAML Taskfile.",
+    "Url": "https://taskfile.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "GNU Make",
+    "Description": "Classic build automation tool that derives target builds from a Makefile.",
+    "Url": "https://www.gnu.org/software/make/",
+    "IsVerified": true
+  },
+  {
+    "Name": "CMake",
+    "Description": "Cross-platform family of tools designed to build, test, and package C/C++ software.",
+    "Url": "https://cmake.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ninja",
+    "Description": "Small build system with a focus on execution speed for large codebases.",
+    "Url": "https://ninja-build.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Meson",
+    "Description": "Open-source build system meant to be both fast and user-friendly.",
+    "Url": "https://mesonbuild.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Woodpecker CI",
+    "Description": "Simple, scalable container-based continuous integration engine.",
+    "Url": "https://woodpecker-ci.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Drone CI",
+    "Description": "Container-native continuous delivery platform configured with declarative pipelines.",
+    "Url": "https://www.drone.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vite",
+    "Description": "Next-generation frontend build tool with instant HMR and Rollup production bundling.",
+    "Url": "https://vite.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Webpack",
+    "Description": "Static module bundler for modern JavaScript applications with rich plugin ecosystem.",
+    "Url": "https://webpack.js.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rollup",
+    "Description": "Module bundler for JavaScript that compiles small pieces of code into libraries or apps.",
+    "Url": "https://rollupjs.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Parcel",
+    "Description": "Zero-configuration build tool for the web with multicore compilation.",
+    "Url": "https://parceljs.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "esbuild",
+    "Description": "Extremely fast JavaScript and TypeScript bundler and minifier written in Go.",
+    "Url": "https://esbuild.github.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "SWC",
+    "Description": "Super-fast TypeScript and JavaScript compiler written in Rust.",
+    "Url": "https://swc.rs",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rspack",
+    "Description": "High-performance Rust-based web bundler with Webpack API compatibility.",
+    "Url": "https://rspack.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Turbopack",
+    "Description": "Incremental bundler optimized for JavaScript and TypeScript, written in Rust.",
+    "Url": "https://turbo.build/pack",
+    "IsVerified": true
+  },
+  {
+    "Name": "Bun",
+    "Description": "All-in-one JavaScript runtime, bundler, test runner, and package manager.",
+    "Url": "https://bun.sh",
+    "IsVerified": true
+  },
+  {
+    "Name": "Deno",
+    "Description": "Secure-by-default JavaScript and TypeScript runtime with built-in tooling.",
+    "Url": "https://deno.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Node.js",
+    "Description": "Cross-platform JavaScript runtime built on Chrome's V8 engine.",
+    "Url": "https://nodejs.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "pnpm",
+    "Description": "Fast, disk space-efficient package manager using a content-addressable store.",
+    "Url": "https://pnpm.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Yarn",
+    "Description": "Reliable and fast JavaScript package manager supporting workspaces and Plug'n'Play.",
+    "Url": "https://yarnpkg.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "npm",
+    "Description": "Standard package manager and registry for the JavaScript ecosystem.",
+    "Url": "https://www.npmjs.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "TypeScript",
+    "Description": "Strongly typed programming language that builds on JavaScript.",
+    "Url": "https://www.typescriptlang.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "React",
+    "Description": "Declarative library for building component-based user interfaces.",
+    "Url": "https://react.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Next.js",
+    "Description": "Full-stack React framework with hybrid static/server rendering and App Router.",
+    "Url": "https://nextjs.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vue.js",
+    "Description": "Approachable, performant, and versatile progressive JavaScript framework.",
+    "Url": "https://vuejs.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Nuxt",
+    "Description": "Intuitive Vue framework for building type-safe, performant full-stack web apps.",
+    "Url": "https://nuxt.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Svelte",
+    "Description": "Compiler-based UI framework that shifts work out of the browser runtime.",
+    "Url": "https://svelte.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "SvelteKit",
+    "Description": "Full-stack application framework for building Svelte web apps.",
+    "Url": "https://svelte.dev/docs/kit",
+    "IsVerified": true
+  },
+  {
+    "Name": "Angular",
+    "Description": "Platform and framework for building scalable single-page client applications.",
+    "Url": "https://angular.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Astro",
+    "Description": "Web framework for content-driven websites with zero-JS-by-default islands architecture.",
+    "Url": "https://astro.build",
+    "IsVerified": true
+  },
+  {
+    "Name": "Remix",
+    "Description": "Full-stack web framework focused on web standards and nested routing.",
+    "Url": "https://remix.run",
+    "IsVerified": true
+  },
+  {
+    "Name": "SolidJS",
+    "Description": "Fine-grained reactive JavaScript library for building high-performance UIs.",
+    "Url": "https://www.solidjs.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Qwik",
+    "Description": "Resumable web framework delivering instant-on interactivity without hydration overhead.",
+    "Url": "https://qwik.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "HTMX",
+    "Description": "Lightweight library enabling AJAX, CSS transitions, and WebSockets directly in HTML attributes.",
+    "Url": "https://htmx.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Alpine.js",
+    "Description": "Rugged, minimal framework for composing reactive behavior directly in HTML markup.",
+    "Url": "https://alpinejs.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Tailwind CSS",
+    "Description": "Utility-first CSS framework for rapidly building custom user interfaces.",
+    "Url": "https://tailwindcss.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "PostCSS",
+    "Description": "Tool for transforming CSS with JavaScript plugins like Autoprefixer.",
+    "Url": "https://postcss.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Lightning CSS",
+    "Description": "Extremely fast CSS parser, transformer, bundler, and minifier written in Rust.",
+    "Url": "https://lightningcss.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Sass",
+    "Description": "Mature, stable, and powerful professional-grade CSS extension language.",
+    "Url": "https://sass-lang.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "ESLint",
+    "Description": "Pluggable linting utility for identifying and fixing problems in JavaScript and TypeScript.",
+    "Url": "https://eslint.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Prettier",
+    "Description": "Opinionated code formatter supporting JavaScript, TypeScript, CSS, Markdown, and more.",
+    "Url": "https://prettier.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Biome",
+    "Description": "Fast formatter and linter for web projects written in Rust.",
+    "Url": "https://biomejs.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Oxlint",
+    "Description": "High-performance JavaScript and TypeScript linter from the Oxc toolchain.",
+    "Url": "https://oxc.rs",
+    "IsVerified": true
+  },
+  {
+    "Name": "Stylelint",
+    "Description": "Mighty CSS linter that helps enforce conventions and avoid errors in stylesheets.",
+    "Url": "https://stylelint.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Storybook",
+    "Description": "Frontend workshop for building, documenting, and testing UI components in isolation.",
+    "Url": "https://storybook.js.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Chromatic",
+    "Description": "Visual testing and UI review platform built for Storybook components.",
+    "Url": "https://www.chromatic.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Drawflow",
+    "Description": "Simple, lightweight JavaScript library for building visual node-based workflow editors.",
+    "Url": "https://github.com/jerosoler/Drawflow",
+    "IsVerified": true
+  },
+  {
+    "Name": "Playwright",
+    "Description": "Reliable end-to-end testing framework for modern web apps across Chromium, Firefox, and WebKit.",
+    "Url": "https://playwright.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cypress",
+    "Description": "JavaScript end-to-end testing framework with time-travel debugging in the browser.",
+    "Url": "https://www.cypress.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Puppeteer",
+    "Description": "Node.js library providing a high-level API to control Chrome/Chromium over DevTools Protocol.",
+    "Url": "https://pptr.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Selenium",
+    "Description": "Browser automation suite for cross-browser functional web testing.",
+    "Url": "https://www.selenium.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vitest",
+    "Description": "Blazing fast unit test framework powered by Vite with Jest-compatible APIs.",
+    "Url": "https://vitest.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Jest",
+    "Description": "Delightful JavaScript testing framework with zero-config mocking and snapshots.",
+    "Url": "https://jestjs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Testing Library",
+    "Description": "Family of packages for testing UI components in a user-centric way.",
+    "Url": "https://testing-library.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "MSW",
+    "Description": "Mock Service Worker intercepts network requests at the network level for seamless API mocking.",
+    "Url": "https://mswjs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mocha",
+    "Description": "Feature-rich JavaScript test framework running on Node.js and in the browser.",
+    "Url": "https://mochajs.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "pytest",
+    "Description": "Mature, full-featured Python testing framework with fixtures and rich plugin ecosystem.",
+    "Url": "https://docs.pytest.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "xUnit.net",
+    "Description": "Free, open-source, community-focused unit testing tool for the .NET Framework.",
+    "Url": "https://xunit.net",
+    "IsVerified": true
+  },
+  {
+    "Name": "NUnit",
+    "Description": "Unit-testing framework for all .NET languages with rich assertion constraints.",
+    "Url": "https://nunit.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "JUnit 5",
+    "Description": "Next-generation programmer-friendly testing framework for Java and the JVM.",
+    "Url": "https://junit.org/junit5/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Testcontainers",
+    "Description": "Library providing lightweight, throwaway instances of databases and services in Docker for tests.",
+    "Url": "https://testcontainers.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "k6",
+    "Description": "Modern load testing tool for engineering teams using JavaScript test scripts.",
+    "Url": "https://k6.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Locust",
+    "Description": "Easy-to-use, distributed user load testing tool where behavior is defined in Python.",
+    "Url": "https://locust.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Artillery",
+    "Description": "Modern, powerful & developer-friendly load testing and smoke testing toolkit.",
+    "Url": "https://www.artillery.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Gatling",
+    "Description": "High-performance load testing framework for web applications and APIs.",
+    "Url": "https://gatling.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apache JMeter",
+    "Description": "Open-source Java application designed to load test functional behavior and measure performance.",
+    "Url": "https://jmeter.apache.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vegeta",
+    "Description": "HTTP load testing tool and library built to drill HTTP services with a constant request rate.",
+    "Url": "https://github.com/tsenart/vegeta",
+    "IsVerified": true
+  },
+  {
+    "Name": "hey",
+    "Description": "Tiny program that sends load to a web application and prints latency histograms.",
+    "Url": "https://github.com/rakyll/hey",
+    "IsVerified": true
+  },
+  {
+    "Name": "wrk",
+    "Description": "Modern HTTP benchmarking tool capable of generating significant load from a single multi-core box.",
+    "Url": "https://github.com/wg/wrk",
+    "IsVerified": true
+  },
+  {
+    "Name": "oha",
+    "Description": "HTTP load generator inspired by rakyll/hey with a real-time TUI powered by Rust.",
+    "Url": "https://github.com/hatoo/oha",
+    "IsVerified": true
+  },
+  {
+    "Name": "Pact",
+    "Description": "Code-first consumer-driven contract testing tool for microservices and APIs.",
+    "Url": "https://pact.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "WireMock",
+    "Description": "Flexible tool for mocking HTTP-based APIs and simulating fault scenarios.",
+    "Url": "https://wiremock.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "PostgreSQL",
+    "Description": "World's most advanced open-source object-relational database system.",
+    "Url": "https://www.postgresql.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "MySQL",
+    "Description": "Widely deployed open-source relational database management system.",
+    "Url": "https://www.mysql.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "MariaDB",
+    "Description": "Community-developed, commercially supported fork of the MySQL relational database.",
+    "Url": "https://mariadb.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "SQLite",
+    "Description": "C-language library implementing a small, fast, self-contained SQL database engine.",
+    "Url": "https://www.sqlite.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "DuckDB",
+    "Description": "In-process analytical SQL database management system optimized for OLAP queries.",
+    "Url": "https://duckdb.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "ClickHouse",
+    "Description": "Open-source column-oriented DBMS for real-time analytical queries at scale.",
+    "Url": "https://clickhouse.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "CockroachDB",
+    "Description": "Distributed SQL database built for cloud-native resilience and horizontal scalability.",
+    "Url": "https://www.cockroachlabs.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "TiDB",
+    "Description": "Open-source distributed SQL database supporting Hybrid Transactional and Analytical Processing.",
+    "Url": "https://www.pingcap.com/tidb/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Redis",
+    "Description": "In-memory data structure store used as a database, cache, streaming engine, and message broker.",
+    "Url": "https://redis.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Valkey",
+    "Description": "Open-source high-performance key/value datastore backed by the Linux Foundation.",
+    "Url": "https://valkey.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Memcached",
+    "Description": "High-performance, distributed memory object caching system.",
+    "Url": "https://memcached.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "MongoDB",
+    "Description": "Document-oriented NoSQL database designed for modern application development.",
+    "Url": "https://www.mongodb.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apache Cassandra",
+    "Description": "Highly scalable, high-performance distributed NoSQL database.",
+    "Url": "https://cassandra.apache.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "ScyllaDB",
+    "Description": "Monstrously fast and scalable NoSQL database compatible with Cassandra and DynamoDB.",
+    "Url": "https://www.scylladb.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Neo4j",
+    "Description": "Native graph database platform built to store and query connected data.",
+    "Url": "https://neo4j.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "SurrealDB",
+    "Description": "Multi-model database combining relational, document, and graph capabilities.",
+    "Url": "https://surrealdb.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Qdrant",
+    "Description": "High-performance vector similarity search engine and vector database written in Rust.",
+    "Url": "https://qdrant.tech",
+    "IsVerified": true
+  },
+  {
+    "Name": "Milvus",
+    "Description": "Open-source vector database built for scalable similarity search and AI applications.",
+    "Url": "https://milvus.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Weaviate",
+    "Description": "Open-source vector database that stores both objects and vectors for hybrid search.",
+    "Url": "https://weaviate.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Chroma",
+    "Description": "AI-native open-source embedding database for building LLM applications.",
+    "Url": "https://www.trychroma.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "pgvector",
+    "Description": "Open-source vector similarity search extension for PostgreSQL.",
+    "Url": "https://github.com/pgvector/pgvector",
+    "IsVerified": true
+  },
+  {
+    "Name": "Turso",
+    "Description": "Edge-hosted distributed database built on libSQL, the open contribution fork of SQLite.",
+    "Url": "https://turso.tech",
+    "IsVerified": true
+  },
+  {
+    "Name": "Neon",
+    "Description": "Serverless PostgreSQL with database branching, autoscaling, and bottomless storage.",
+    "Url": "https://neon.tech",
+    "IsVerified": true
+  },
+  {
+    "Name": "Supabase",
+    "Description": "Open-source Firebase alternative built on PostgreSQL, Auth, Edge Functions, and Realtime.",
+    "Url": "https://supabase.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Firebase",
+    "Description": "App development platform offering Firestore, Auth, Hosting, and Cloud Functions.",
+    "Url": "https://firebase.google.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "PocketBase",
+    "Description": "Open-source Go backend in 1 file with embedded SQLite, realtime subscriptions, and auth.",
+    "Url": "https://pocketbase.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Appwrite",
+    "Description": "End-to-end open-source backend server for web, mobile, and Flutter developers.",
+    "Url": "https://appwrite.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Prisma",
+    "Description": "Next-generation TypeScript and Node.js ORM with declarative schema migrations.",
+    "Url": "https://www.prisma.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Drizzle ORM",
+    "Description": "Headless TypeScript ORM with SQL-like syntax and zero runtime overhead.",
+    "Url": "https://orm.drizzle.team",
+    "IsVerified": true
+  },
+  {
+    "Name": "Entity Framework Core",
+    "Description": "Modern object-database mapper for .NET supporting LINQ queries and migrations.",
+    "Url": "https://learn.microsoft.com/en-us/ef/core/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Dapper",
+    "Description": "Simple object mapper for .NET that extends IDbConnection with high-speed query mapping.",
+    "Url": "https://github.com/DapperLib/Dapper",
+    "IsVerified": true
+  },
+  {
+    "Name": "SQLAlchemy",
+    "Description": "Python SQL toolkit and Object Relational Mapper giving full power and flexibility of SQL.",
+    "Url": "https://www.sqlalchemy.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Alembic",
+    "Description": "Lightweight database migration tool for usage with SQLAlchemy in Python.",
+    "Url": "https://alembic.sqlalchemy.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Flyway",
+    "Description": "Version control for your database using plain SQL or Java-based migrations.",
+    "Url": "https://flywaydb.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Liquibase",
+    "Description": "Database schema change management solution tracking changesets across environments.",
+    "Url": "https://www.liquibase.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Atlas",
+    "Description": "Manage database schemas as code with declarative HCL/SQL workflows and CI linting.",
+    "Url": "https://atlasgo.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Meilisearch",
+    "Description": "Lightning-fast, hyper-relevant open-source search engine.",
+    "Url": "https://www.meilisearch.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Typesense",
+    "Description": "Open-source typo-tolerant search engine optimized for instant search experiences.",
+    "Url": "https://typesense.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Elasticsearch",
+    "Description": "Distributed, RESTful search and analytics engine capable of solving growing use cases.",
+    "Url": "https://www.elastic.co/elasticsearch",
+    "IsVerified": true
+  },
+  {
+    "Name": "OpenSearch",
+    "Description": "Community-driven, Apache 2.0-licensed open-source search and analytics suite.",
+    "Url": "https://opensearch.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "PgBouncer",
+    "Description": "Lightweight connection pooler for PostgreSQL.",
+    "Url": "https://www.pgbouncer.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Patroni",
+    "Description": "Template for high availability PostgreSQL solutions using Python and distributed consensus.",
+    "Url": "https://patroni.readthedocs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vitess",
+    "Description": "Database clustering system for horizontal scaling of MySQL.",
+    "Url": "https://vitess.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "MinIO",
+    "Description": "High-performance, S3-compatible object storage built for cloud-native workloads.",
+    "Url": "https://min.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "dbt",
+    "Description": "Data build tool enabling analytics engineers to transform data in warehouses using SQL.",
+    "Url": "https://www.getdbt.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Go",
+    "Description": "Open-source programming language designed for simple, reliable, and efficient software.",
+    "Url": "https://go.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rust",
+    "Description": "Systems programming language empowering everyone to build reliable and efficient software.",
+    "Url": "https://www.rust-lang.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Python",
+    "Description": "Versatile, readable programming language powering web backends, automation, and AI.",
+    "Url": "https://www.python.org",
+    "IsVerified": true
+  },
+  {
+    "Name": ".NET",
+    "Description": "Free, cross-platform, open-source developer platform for building many types of applications.",
+    "Url": "https://dotnet.microsoft.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "ASP.NET Core",
+    "Description": "Cross-platform, high-performance framework for building modern cloud-enabled web apps.",
+    "Url": "https://learn.microsoft.com/en-us/aspnet/core/",
+    "IsVerified": true
+  },
+  {
+    "Name": "FastAPI",
+    "Description": "Modern, fast Python web framework for building APIs based on standard type hints.",
+    "Url": "https://fastapi.tiangolo.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Django",
+    "Description": "High-level Python web framework encouraging rapid development and clean pragmatic design.",
+    "Url": "https://www.djangoproject.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Flask",
+    "Description": "Lightweight WSGI web application framework in Python.",
+    "Url": "https://flask.palletsprojects.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Spring Boot",
+    "Description": "Opinionated Java/Kotlin framework for creating stand-alone, production-grade Spring apps.",
+    "Url": "https://spring.io/projects/spring-boot",
+    "IsVerified": true
+  },
+  {
+    "Name": "Quarkus",
+    "Description": "Kubernetes-native Java stack tailored for OpenJDK HotSpot and GraalVM.",
+    "Url": "https://quarkus.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Express",
+    "Description": "Fast, unopinionated, minimalist web framework for Node.js.",
+    "Url": "https://expressjs.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Fastify",
+    "Description": "Fast and low overhead web framework for Node.js with JSON schema validation.",
+    "Url": "https://fastify.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "NestJS",
+    "Description": "Progressive Node.js framework for building efficient, scalable server-side applications.",
+    "Url": "https://nestjs.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Hono",
+    "Description": "Small, simple, and ultrafast web framework built on Web Standards for any JS runtime.",
+    "Url": "https://hono.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "ElysiaJS",
+    "Description": "Ergonomic framework for humans building high-performance TypeScript backends on Bun.",
+    "Url": "https://elysiajs.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "tRPC",
+    "Description": "End-to-end typesafe APIs made easy for TypeScript full-stack applications.",
+    "Url": "https://trpc.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Gin",
+    "Description": "High-performance HTTP web framework written in Go.",
+    "Url": "https://gin-gonic.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Fiber",
+    "Description": "Express-inspired web framework built on top of Fasthttp for Go.",
+    "Url": "https://gofiber.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Echo",
+    "Description": "High performance, extensible, minimalist Go web framework.",
+    "Url": "https://echo.labstack.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Axum",
+    "Description": "Ergonomic and modular web application framework built with Tokio and Tower in Rust.",
+    "Url": "https://github.com/tokio-rs/axum",
+    "IsVerified": true
+  },
+  {
+    "Name": "Actix Web",
+    "Description": "Powerful, pragmatic, and extremely fast web framework for Rust.",
+    "Url": "https://actix.rs",
+    "IsVerified": true
+  },
+  {
+    "Name": "Tokio",
+    "Description": "Asynchronous runtime for the Rust programming language.",
+    "Url": "https://tokio.rs",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ruby on Rails",
+    "Description": "Full-stack web application framework optimized for programmer happiness in Ruby.",
+    "Url": "https://rubyonrails.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Laravel",
+    "Description": "PHP web application framework with expressive, elegant syntax.",
+    "Url": "https://laravel.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Symfony",
+    "Description": "Set of reusable PHP components and a web application framework.",
+    "Url": "https://symfony.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Phoenix",
+    "Description": "Productive web framework in Elixir built for real-time, fault-tolerant applications.",
+    "Url": "https://www.phoenixframework.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "uv",
+    "Description": "Extremely fast Python package and project manager, written in Rust.",
+    "Url": "https://docs.astral.sh/uv/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ruff",
+    "Description": "Extremely fast Python linter and code formatter, written in Rust.",
+    "Url": "https://docs.astral.sh/ruff/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Poetry",
+    "Description": "Python packaging and dependency management tool.",
+    "Url": "https://python-poetry.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mypy",
+    "Description": "Static type checker for Python.",
+    "Url": "https://mypy-lang.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Pyright",
+    "Description": "Fast type checker meant for large Python source bases.",
+    "Url": "https://github.com/microsoft/pyright",
+    "IsVerified": true
+  },
+  {
+    "Name": "Black",
+    "Description": "Uncompromising Python code formatter.",
+    "Url": "https://black.readthedocs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cargo",
+    "Description": "Rust package manager and build system.",
+    "Url": "https://doc.rust-lang.org/cargo/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Zig",
+    "Description": "General-purpose programming language and toolchain for maintaining robust, optimal software.",
+    "Url": "https://ziglang.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Elixir",
+    "Description": "Dynamic, functional language for building scalable and maintainable applications on the BEAM.",
+    "Url": "https://elixir-lang.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kotlin",
+    "Description": "Concise, multiplatform, statically typed programming language from JetBrains.",
+    "Url": "https://kotlinlang.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Gradle",
+    "Description": "Flexible, high-performance build automation tool for Java, Kotlin, and Android.",
+    "Url": "https://gradle.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apache Maven",
+    "Description": "Software project management and comprehension tool based on the Project Object Model.",
+    "Url": "https://maven.apache.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "SignalR",
+    "Description": "Open-source library for ASP.NET Core that adds real-time web functionality to apps.",
+    "Url": "https://learn.microsoft.com/en-us/aspnet/core/signalr/introduction",
+    "IsVerified": true
+  },
+  {
+    "Name": "GraphQL",
+    "Description": "Query language for APIs and a runtime for fulfilling those queries with your existing data.",
+    "Url": "https://graphql.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apollo Server",
+    "Description": "Spec-compliant GraphQL server compatible with any GraphQL client.",
+    "Url": "https://www.apollographql.com/docs/apollo-server/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Hasura",
+    "Description": "Instant GraphQL and REST APIs over your databases with role-based access control.",
+    "Url": "https://hasura.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "PostgREST",
+    "Description": "Standalone web server that turns your PostgreSQL database directly into a RESTful API.",
+    "Url": "https://postgrest.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "gRPC",
+    "Description": "High-performance, open-source universal RPC framework.",
+    "Url": "https://grpc.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Buf",
+    "Description": "Modern toolchain for working with Protocol Buffers, linting, breaking-change detection, and codegen.",
+    "Url": "https://buf.build",
+    "IsVerified": true
+  },
+  {
+    "Name": "OpenAPI",
+    "Description": "Standard, language-agnostic interface specification for HTTP APIs.",
+    "Url": "https://www.openapis.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Scalar",
+    "Description": "Modern open-source API documentation and interactive playground for OpenAPI specs.",
+    "Url": "https://scalar.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Postman",
+    "Description": "API platform for building, testing, documenting, and mocking APIs.",
+    "Url": "https://www.postman.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Insomnia",
+    "Description": "Open-source API client for REST, GraphQL, WebSockets, and gRPC.",
+    "Url": "https://insomnia.rest",
+    "IsVerified": true
+  },
+  {
+    "Name": "Bruno",
+    "Description": "Fast, Git-friendly, offline-first API client storing collections in plain files.",
+    "Url": "https://www.usebruno.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Hoppscotch",
+    "Description": "Open-source API development ecosystem with a lightweight web and desktop client.",
+    "Url": "https://hoppscotch.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "HTTPie",
+    "Description": "Human-friendly command-line HTTP client for the API era.",
+    "Url": "https://httpie.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "curl",
+    "Description": "Command-line tool and library for transferring data with URLs.",
+    "Url": "https://curl.se",
+    "IsVerified": true
+  },
+  {
+    "Name": "Nginx",
+    "Description": "High-performance HTTP server, reverse proxy, and load balancer.",
+    "Url": "https://nginx.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Caddy",
+    "Description": "Powerful, extensible web server and reverse proxy with automatic HTTPS.",
+    "Url": "https://caddyserver.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Traefik",
+    "Description": "Modern HTTP reverse proxy and load balancer that integrates with service discovery.",
+    "Url": "https://traefik.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Envoy",
+    "Description": "High-performance C++ distributed proxy designed for single services and service meshes.",
+    "Url": "https://www.envoyproxy.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "HAProxy",
+    "Description": "Reliable, high-performance TCP/HTTP load balancer and proxy server.",
+    "Url": "https://www.haproxy.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kong Gateway",
+    "Description": "Cloud-native, platform-agnostic, scalable API Gateway.",
+    "Url": "https://konghq.com/products/kong-gateway",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apache Kafka",
+    "Description": "Distributed event streaming platform for high-throughput data pipelines.",
+    "Url": "https://kafka.apache.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Redpanda",
+    "Description": "Kafka-compatible streaming data platform written in C++ with no JVM or ZooKeeper.",
+    "Url": "https://redpanda.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "RabbitMQ",
+    "Description": "Reliable and mature open-source message broker supporting AMQP, MQTT, and STOMP.",
+    "Url": "https://www.rabbitmq.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "NATS",
+    "Description": "Simple, secure, and high-performance messaging system for cloud-native systems.",
+    "Url": "https://nats.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Temporal",
+    "Description": "Durable execution platform that guarantees reliable execution of long-running workflows.",
+    "Url": "https://temporal.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "BullMQ",
+    "Description": "Message queue and batch processing for Node.js and TypeScript backed by Redis.",
+    "Url": "https://bullmq.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Celery",
+    "Description": "Distributed task queue focused on real-time processing and task scheduling in Python.",
+    "Url": "https://docs.celeryq.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Debezium",
+    "Description": "Distributed platform for change data capture (CDC) turning databases into event streams.",
+    "Url": "https://debezium.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mockoon",
+    "Description": "Easiest and quickest way to design and run mock REST APIs locally.",
+    "Url": "https://mockoon.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "ngrok",
+    "Description": "Unified ingress platform for instantly exposing local servers behind NATs and firewalls.",
+    "Url": "https://ngrok.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Prometheus",
+    "Description": "Open-source systems monitoring and alerting toolkit with a time-series database.",
+    "Url": "https://prometheus.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Grafana",
+    "Description": "Open-source observability platform for querying, visualizing, and alerting on metrics and logs.",
+    "Url": "https://grafana.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Grafana Loki",
+    "Description": "Horizontally scalable, highly available log aggregation system inspired by Prometheus.",
+    "Url": "https://grafana.com/oss/loki/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Grafana Tempo",
+    "Description": "Open-source, easy-to-use, and high-scale distributed tracing backend.",
+    "Url": "https://grafana.com/oss/tempo/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Jaeger",
+    "Description": "Open-source, end-to-end distributed tracing system.",
+    "Url": "https://www.jaegertracing.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "OpenTelemetry",
+    "Description": "Vendor-neutral open-source observability framework for traces, metrics, and logs.",
+    "Url": "https://opentelemetry.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Sentry",
+    "Description": "Application monitoring software for tracking errors and performance issues in real time.",
+    "Url": "https://sentry.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Datadog",
+    "Description": "Monitoring and security platform for cloud applications, infrastructure, and logs.",
+    "Url": "https://www.datadoghq.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Honeycomb",
+    "Description": "Observability platform built for high-cardinality event querying and distributed tracing.",
+    "Url": "https://www.honeycomb.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "New Relic",
+    "Description": "All-in-one observability platform for full-stack application performance monitoring.",
+    "Url": "https://newrelic.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Fluent Bit",
+    "Description": "Super-fast, lightweight, and highly scalable logging and metrics processor.",
+    "Url": "https://fluentbit.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Fluentd",
+    "Description": "Open-source data collector for unified logging layers.",
+    "Url": "https://www.fluentd.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Vector",
+    "Description": "High-performance observability data pipeline for collecting and routing logs and metrics.",
+    "Url": "https://vector.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kibana",
+    "Description": "Data visualization dashboard for Elasticsearch.",
+    "Url": "https://www.elastic.co/kibana",
+    "IsVerified": true
+  },
+  {
+    "Name": "Logstash",
+    "Description": "Server-side data processing pipeline that ingests data from multiple sources simultaneously.",
+    "Url": "https://www.elastic.co/logstash",
+    "IsVerified": true
+  },
+  {
+    "Name": "Uptime Kuma",
+    "Description": "Fancy self-hosted monitoring tool for HTTP, TCP, and DNS endpoints.",
+    "Url": "https://uptime.kuma.pet",
+    "IsVerified": true
+  },
+  {
+    "Name": "Netdata",
+    "Description": "Real-time, low-overhead infrastructure monitoring and troubleshooting platform.",
+    "Url": "https://www.netdata.cloud",
+    "IsVerified": true
+  },
+  {
+    "Name": "Signoz",
+    "Description": "Open-source observability platform native to OpenTelemetry for logs, metrics, and traces.",
+    "Url": "https://signoz.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "GlitchTip",
+    "Description": "Simple, open-source error tracking and uptime monitoring compatible with Sentry SDKs.",
+    "Url": "https://glitchtip.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "btop",
+    "Description": "Resource monitor showing usage and stats for processor, memory, disks, network, and processes.",
+    "Url": "https://github.com/aristocratos/btop",
+    "IsVerified": true
+  },
+  {
+    "Name": "Trivy",
+    "Description": "Comprehensive open-source vulnerability, misconfiguration, and secret scanner.",
+    "Url": "https://trivy.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Grype",
+    "Description": "Vulnerability scanner for container images and filesystems.",
+    "Url": "https://github.com/anchore/grype",
+    "IsVerified": true
+  },
+  {
+    "Name": "Syft",
+    "Description": "CLI tool and Go library for generating a Software Bill of Materials (SBOM) from images.",
+    "Url": "https://github.com/anchore/syft",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cosign",
+    "Description": "Container signing, verification, and storage in an OCI registry from Sigstore.",
+    "Url": "https://docs.sigstore.dev/cosign/overview/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Snyk",
+    "Description": "Developer security platform for finding and fixing vulnerabilities in code, dependencies, and IaC.",
+    "Url": "https://snyk.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Semgrep",
+    "Description": "Fast, open-source static analysis engine for finding bugs and enforcing code standards.",
+    "Url": "https://semgrep.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "SonarQube",
+    "Description": "Code quality and security platform for continuous inspection of codebases.",
+    "Url": "https://www.sonarsource.com/products/sonarqube/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Checkov",
+    "Description": "Static code analysis tool for scanning Infrastructure as Code for misconfigurations.",
+    "Url": "https://www.checkov.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Bandit",
+    "Description": "Tool designed to find common security issues in Python code.",
+    "Url": "https://bandit.readthedocs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Gitleaks",
+    "Description": "Fast, light-weight way to scan git repos for hardcoded secrets and API keys.",
+    "Url": "https://gitleaks.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "TruffleHog",
+    "Description": "Find, verify, and analyze leaked credentials across git history, filesystems, and buckets.",
+    "Url": "https://trufflesecurity.com/trufflehog",
+    "IsVerified": true
+  },
+  {
+    "Name": "OWASP ZAP",
+    "Description": "World's most widely used web application security scanner.",
+    "Url": "https://www.zaproxy.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Nuclei",
+    "Description": "Fast and customizable vulnerability scanner based on simple YAML templates.",
+    "Url": "https://projectdiscovery.io/nuclei",
+    "IsVerified": true
+  },
+  {
+    "Name": "Falco",
+    "Description": "Cloud-native runtime security project that detects unexpected application behavior.",
+    "Url": "https://falco.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Open Policy Agent",
+    "Description": "General-purpose policy engine for unified, context-aware policy enforcement across stacks.",
+    "Url": "https://www.openpolicyagent.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kyverno",
+    "Description": "Policy engine designed specifically for Kubernetes.",
+    "Url": "https://kyverno.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "HashiCorp Vault",
+    "Description": "Identity-based secrets and encryption management system.",
+    "Url": "https://www.vaultproject.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Doppler",
+    "Description": "Universal secrets manager for syncing environment variables across local dev and production.",
+    "Url": "https://www.doppler.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Infisical",
+    "Description": "Open-source secret management platform for teams to sync secrets and certificates.",
+    "Url": "https://infisical.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "SOPS",
+    "Description": "Editor of encrypted files that supports YAML, JSON, ENV, and INI formats with KMS.",
+    "Url": "https://github.com/getsops/sops",
+    "IsVerified": true
+  },
+  {
+    "Name": "age",
+    "Description": "Simple, modern, and secure file encryption tool with small explicit keys.",
+    "Url": "https://age-encryption.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Keycloak",
+    "Description": "Open-source Identity and Access Management for modern applications and services.",
+    "Url": "https://www.keycloak.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Auth0",
+    "Description": "Flexible, drop-in solution to add authentication and authorization services to applications.",
+    "Url": "https://auth0.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Clerk",
+    "Description": "Complete suite of embeddable UIs, flexible APIs, and admin dashboards for user auth.",
+    "Url": "https://clerk.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ory Kratos",
+    "Description": "API-first identity and user management system built for cloud-native architectures.",
+    "Url": "https://www.ory.sh/kratos/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Tailscale",
+    "Description": "Zero-config mesh VPN built on WireGuard for connecting developer devices and servers.",
+    "Url": "https://tailscale.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "WireGuard",
+    "Description": "Extremely simple yet fast and modern VPN utilizing state-of-the-art cryptography.",
+    "Url": "https://www.wireguard.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Certbot",
+    "Description": "Free, open-source software tool for automatically using Let's Encrypt certificates.",
+    "Url": "https://certbot.eff.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "mkcert",
+    "Description": "Simple zero-config tool to make locally trusted development certificates.",
+    "Url": "https://github.com/FiloSottile/mkcert",
+    "IsVerified": true
+  },
+  {
+    "Name": "mitmproxy",
+    "Description": "Interactive, SSL/TLS-capable intercepting proxy for penetration testers and developers.",
+    "Url": "https://mitmproxy.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Git",
+    "Description": "Free and open-source distributed version control system.",
+    "Url": "https://git-scm.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "GitHub CLI",
+    "Description": "Official command-line tool bringing pull requests, issues, and Actions to the terminal.",
+    "Url": "https://cli.github.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "GitLab CLI",
+    "Description": "Open-source GitLab CLI tool bringing GitLab to your command line.",
+    "Url": "https://gitlab.com/gitlab-org/cli",
+    "IsVerified": true
+  },
+  {
+    "Name": "Jujutsu",
+    "Description": "Git-compatible distributed version control system designed for safety and ergonomics.",
+    "Url": "https://martinvonz.github.io/jj/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Lazygit",
+    "Description": "Simple terminal UI for git commands.",
+    "Url": "https://github.com/jesseduffield/lazygit",
+    "IsVerified": true
+  },
+  {
+    "Name": "Delta",
+    "Description": "Syntax-highlighting pager for git, diff, grep, and blame output.",
+    "Url": "https://dandavison.github.io/delta/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Difftastic",
+    "Description": "Structural diff tool that compares files based on their syntax tree.",
+    "Url": "https://difftastic.wilfred.me.uk",
+    "IsVerified": true
+  },
+  {
+    "Name": "ripgrep",
+    "Description": "Line-oriented search tool that recursively searches the current directory for regex patterns.",
+    "Url": "https://github.com/BurntSushi/ripgrep",
+    "IsVerified": true
+  },
+  {
+    "Name": "fd",
+    "Description": "Simple, fast and user-friendly alternative to the Unix find command.",
+    "Url": "https://github.com/sharkdp/fd",
+    "IsVerified": true
+  },
+  {
+    "Name": "fzf",
+    "Description": "General-purpose command-line fuzzy finder.",
+    "Url": "https://github.com/junegunn/fzf",
+    "IsVerified": true
+  },
+  {
+    "Name": "bat",
+    "Description": "A cat clone with syntax highlighting and Git integration.",
+    "Url": "https://github.com/sharkdp/bat",
+    "IsVerified": true
+  },
+  {
+    "Name": "eza",
+    "Description": "Modern, maintained replacement for the venerable file-listing command-line program ls.",
+    "Url": "https://eza.rocks",
+    "IsVerified": true
+  },
+  {
+    "Name": "zoxide",
+    "Description": "Smarter cd command inspired by z and autojump.",
+    "Url": "https://github.com/ajeetdsouza/zoxide",
+    "IsVerified": true
+  },
+  {
+    "Name": "jq",
+    "Description": "Lightweight and flexible command-line JSON processor.",
+    "Url": "https://jqlang.github.io/jq/",
+    "IsVerified": true
+  },
+  {
+    "Name": "yq",
+    "Description": "Portable command-line YAML, JSON, XML, CSV, and TOML processor.",
+    "Url": "https://mikefarah.gitbook.io/yq/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Starship",
+    "Description": "Minimal, blazing-fast, and infinitely customizable prompt for any shell.",
+    "Url": "https://starship.rs",
+    "IsVerified": true
+  },
+  {
+    "Name": "tmux",
+    "Description": "Terminal multiplexer for switching easily between several programs in one terminal.",
+    "Url": "https://github.com/tmux/tmux",
+    "IsVerified": true
+  },
+  {
+    "Name": "Zellij",
+    "Description": "Terminal workspace with batteries included written in Rust.",
+    "Url": "https://zellij.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Neovim",
+    "Description": "Hyperextensible Vim-based text editor.",
+    "Url": "https://neovim.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Helix",
+    "Description": "Post-modern modal text editor with built-in tree-sitter and LSP support.",
+    "Url": "https://helix-editor.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Zed",
+    "Description": "High-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
+    "Url": "https://zed.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Visual Studio Code",
+    "Description": "Lightweight but powerful source code editor with rich extension marketplace.",
+    "Url": "https://code.visualstudio.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "JetBrains Rider",
+    "Description": "Cross-platform .NET IDE based on IntelliJ and ReSharper.",
+    "Url": "https://www.jetbrains.com/rider/",
+    "IsVerified": true
+  },
+  {
+    "Name": "IntelliJ IDEA",
+    "Description": "Capable and ergonomic IDE for JVM, Kotlin, and polyglot development.",
+    "Url": "https://www.jetbrains.com/idea/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Pre-commit",
+    "Description": "Framework for managing and maintaining multi-language pre-commit git hooks.",
+    "Url": "https://pre-commit.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Husky",
+    "Description": "Modern native Git hooks made easy for JavaScript and TypeScript projects.",
+    "Url": "https://typicode.github.io/husky/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Commitlint",
+    "Description": "Lint commit messages against conventional commit standards.",
+    "Url": "https://commitlint.js.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "hyperfine",
+    "Description": "Command-line benchmarking tool with statistical analysis.",
+    "Url": "https://github.com/sharkdp/hyperfine",
+    "IsVerified": true
+  },
+  {
+    "Name": "direnv",
+    "Description": "Unclutter your profile by loading and unloading environment variables per directory.",
+    "Url": "https://direnv.net",
+    "IsVerified": true
+  },
+  {
+    "Name": "mise",
+    "Description": "Polyglot tool version manager, environment manager, and task runner.",
+    "Url": "https://mise.jdx.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Nix",
+    "Description": "Purely functional package manager and build system for reproducible environments.",
+    "Url": "https://nixos.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Devbox",
+    "Description": "Instant, easy, and predictable development shells powered by Nix.",
+    "Url": "https://www.jetify.com/devbox",
+    "IsVerified": true
+  },
+  {
+    "Name": "Dev Containers",
+    "Description": "Open specification for enriching containers with development environment metadata.",
+    "Url": "https://containers.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Homebrew",
+    "Description": "The missing package manager for macOS and Linux.",
+    "Url": "https://brew.sh",
+    "IsVerified": true
+  },
+  {
+    "Name": "Scoop",
+    "Description": "Command-line installer for Windows.",
+    "Url": "https://scoop.sh",
+    "IsVerified": true
+  },
+  {
+    "Name": "Winget",
+    "Description": "Windows Package Manager CLI tool for discovering and installing applications.",
+    "Url": "https://learn.microsoft.com/en-us/windows/package-manager/winget/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rclone",
+    "Description": "Command-line program to manage files on cloud storage.",
+    "Url": "https://rclone.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Restic",
+    "Description": "Fast, secure, and efficient backup program.",
+    "Url": "https://restic.net",
+    "IsVerified": true
+  },
+  {
+    "Name": "Wireshark",
+    "Description": "World's foremost and widely-used network protocol analyzer.",
+    "Url": "https://www.wireshark.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "nmap",
+    "Description": "Free and open-source utility for network discovery and security auditing.",
+    "Url": "https://nmap.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "PyTorch",
+    "Description": "Machine learning framework accelerating the path from research prototyping to production.",
+    "Url": "https://pytorch.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "TensorFlow",
+    "Description": "End-to-end open-source platform for machine learning.",
+    "Url": "https://www.tensorflow.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "JAX",
+    "Description": "High-performance numerical computing and machine learning library with composable transforms.",
+    "Url": "https://jax.readthedocs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Hugging Face Transformers",
+    "Description": "State-of-the-art machine learning library for PyTorch, TensorFlow, and JAX.",
+    "Url": "https://huggingface.co/docs/transformers",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ollama",
+    "Description": "Get up and running with open-weight large language models locally.",
+    "Url": "https://ollama.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "vLLM",
+    "Description": "High-throughput and memory-efficient inference and serving engine for LLMs.",
+    "Url": "https://docs.vllm.ai",
+    "IsVerified": true
+  },
+  {
+    "Name": "llama.cpp",
+    "Description": "Port of LLaMA model inference in pure C/C++ for local hardware.",
+    "Url": "https://github.com/ggerganov/llama.cpp",
+    "IsVerified": true
+  },
+  {
+    "Name": "LangChain",
+    "Description": "Framework for developing applications powered by language models.",
+    "Url": "https://www.langchain.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "LlamaIndex",
+    "Description": "Data framework for connecting custom data sources to large language models.",
+    "Url": "https://www.llamaindex.ai",
+    "IsVerified": true
+  },
+  {
+    "Name": "Promptfoo",
+    "Description": "Test and evaluate LLM prompts, agents, and RAG pipelines automatically.",
+    "Url": "https://www.promptfoo.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "MLflow",
+    "Description": "Open-source platform for managing the end-to-end machine learning lifecycle.",
+    "Url": "https://mlflow.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Weights & Biases",
+    "Description": "Developer-first MLOps platform for experiment tracking, dataset versioning, and evals.",
+    "Url": "https://wandb.ai",
+    "IsVerified": true
+  },
+  {
+    "Name": "DVC",
+    "Description": "Data Version Control for tracking large datasets and ML pipelines alongside Git.",
+    "Url": "https://dvc.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ray",
+    "Description": "Unified framework for scaling AI and Python applications from a laptop to a cluster.",
+    "Url": "https://www.ray.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apache Airflow",
+    "Description": "Platform created by the community to programmatically author, schedule, and monitor workflows.",
+    "Url": "https://airflow.apache.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Prefect",
+    "Description": "Workflow orchestration framework for building resilient data pipelines in Python.",
+    "Url": "https://www.prefect.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Dagster",
+    "Description": "Cloud-native orchestrator for the whole data platform lifecycle.",
+    "Url": "https://dagster.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apache Spark",
+    "Description": "Multi-language engine for executing data engineering, data science, and ML on clusters.",
+    "Url": "https://spark.apache.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Apache Flink",
+    "Description": "Framework and distributed processing engine for stateful computations over data streams.",
+    "Url": "https://flink.apache.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Polars",
+    "Description": "Lightning-fast DataFrame library implemented in Rust using Apache Arrow.",
+    "Url": "https://pola.rs",
+    "IsVerified": true
+  },
+  {
+    "Name": "Pandas",
+    "Description": "Fast, powerful, flexible, and easy-to-use open-source data analysis tool for Python.",
+    "Url": "https://pandas.pydata.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "NumPy",
+    "Description": "Fundamental package for scientific computing with Python.",
+    "Url": "https://numpy.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "JupyterLab",
+    "Description": "Latest web-based interactive development environment for notebooks, code, and data.",
+    "Url": "https://jupyter.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Marimo",
+    "Description": "Reactive Python notebook that is reproducible, git-friendly, and executable as a script.",
+    "Url": "https://marimo.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "LiteLLM",
+    "Description": "Call 100+ LLM APIs in the OpenAI format via a unified Python SDK or proxy.",
+    "Url": "https://www.litellm.ai",
+    "IsVerified": true
+  },
+  {
+    "Name": "Docusaurus",
+    "Description": "Easy-to-maintain open-source documentation website generator by Meta.",
+    "Url": "https://docusaurus.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "MkDocs",
+    "Description": "Fast, simple, and downright gorgeous static site generator geared towards project docs.",
+    "Url": "https://www.mkdocs.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Hugo",
+    "Description": "World's fastest framework for building websites, written in Go.",
+    "Url": "https://gohugo.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Eleventy",
+    "Description": "Simpler static site generator transforming templates into HTML.",
+    "Url": "https://www.11ty.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Quarto",
+    "Description": "Open-source scientific and technical publishing system built on Pandoc.",
+    "Url": "https://quarto.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mermaid",
+    "Description": "JavaScript-based diagramming and charting tool that renders Markdown-inspired text.",
+    "Url": "https://mermaid.js.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Excalidraw",
+    "Description": "Virtual collaborative whiteboard tool for sketching hand-drawn-like diagrams.",
+    "Url": "https://excalidraw.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Stripe CLI",
+    "Description": "Developer tool to test webhooks, tail API logs, and trigger Stripe events locally.",
+    "Url": "https://docs.stripe.com/stripe-cli",
+    "IsVerified": true
+  },
+  {
+    "Name": "Resend",
+    "Description": "Email API for developers with React Email support and webhook diagnostics.",
+    "Url": "https://resend.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mailpit",
+    "Description": "Email and SMTP testing tool with a clean web UI and API for developers.",
+    "Url": "https://mailpit.axllent.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Directus",
+    "Description": "Instant REST & GraphQL API and intuitive no-code app for any SQL database.",
+    "Url": "https://directus.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Strapi",
+    "Description": "Leading open-source headless CMS, 100% JavaScript/TypeScript and fully customizable.",
+    "Url": "https://strapi.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Payload CMS",
+    "Description": "Next.js native headless CMS and application framework written in TypeScript.",
+    "Url": "https://payloadcms.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Sanity",
+    "Description": "Composable content cloud with real-time collaborative editing and GROQ queries.",
+    "Url": "https://www.sanity.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Convex",
+    "Description": "Reactive backend-as-a-service with end-to-end TypeScript type safety.",
+    "Url": "https://www.convex.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Upstash",
+    "Description": "Serverless Redis and Kafka data platform priced per request.",
+    "Url": "https://upstash.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cloudflared",
+    "Description": "Cloudflare Tunnel client daemon for securely exposing local services without open ports.",
+    "Url": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+    "IsVerified": true
+  },
+  {
+    "Name": "FrankenPHP",
+    "Description": "Modern PHP app server built on top of the Caddy web server.",
+    "Url": "https://frankenphp.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Uvicorn",
+    "Description": "ASGI web server implementation for Python.",
+    "Url": "https://www.uvicorn.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Gunicorn",
+    "Description": "Python WSGI HTTP Server for UNIX.",
+    "Url": "https://gunicorn.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "PM2",
+    "Description": "Production process manager for Node.js applications with a built-in load balancer.",
+    "Url": "https://pm2.keymetrics.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Air",
+    "Description": "Live reload for Go apps during local development.",
+    "Url": "https://github.com/air-verse/air",
+    "IsVerified": true
+  },
+  {
+    "Name": "Codecov",
+    "Description": "Code coverage reporting and pull request analysis platform.",
+    "Url": "https://about.codecov.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Reviewdog",
+    "Description": "Automated code review tool that posts linter findings directly as PR comments.",
+    "Url": "https://github.com/reviewdog/reviewdog",
+    "IsVerified": true
+  },
+  {
+    "Name": "Graphite",
+    "Description": "CLI and code review platform for stacked pull requests.",
+    "Url": "https://graphite.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Helmfile",
+    "Description": "Declarative spec for deploying Helm charts across multiple Kubernetes environments.",
+    "Url": "https://helmfile.readthedocs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Werf",
+    "Description": "GitOps CLI tool to build images and deploy them to Kubernetes with Helm.",
+    "Url": "https://werf.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mirrord",
+    "Description": "Lets developers run local processes in the context of their cloud Kubernetes cluster.",
+    "Url": "https://mirrord.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Telepresence",
+    "Description": "Local development against a remote Kubernetes cluster by proxying traffic.",
+    "Url": "https://www.telepresence.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "DevSpace",
+    "Description": "Open-source developer tool for Kubernetes that automates building and hot-reloading.",
+    "Url": "https://www.devspace.sh",
+    "IsVerified": true
+  },
+  {
+    "Name": "Garden",
+    "Description": "Automation for Kubernetes development and testing with a portable Stack Graph.",
+    "Url": "https://garden.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Okteto",
+    "Description": "Development platform for building cloud-native applications directly in Kubernetes.",
+    "Url": "https://www.okteto.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kubectx",
+    "Description": "Fast way to switch between clusters and namespaces in kubectl.",
+    "Url": "https://github.com/ahmetb/kubectx",
+    "IsVerified": true
+  },
+  {
+    "Name": "Stern",
+    "Description": "Multi-pod and container log tailing for Kubernetes.",
+    "Url": "https://github.com/stern/stern",
+    "IsVerified": true
+  },
+  {
+    "Name": "Kubescape",
+    "Description": "Kubernetes open-source security platform for risk analysis and RBAC visualization.",
+    "Url": "https://kubescape.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Polaris",
+    "Description": "Fairwinds validation tool for Kubernetes deployment best practices.",
+    "Url": "https://www.fairwinds.com/polaris",
+    "IsVerified": true
+  },
+  {
+    "Name": "Popeye",
+    "Description": "Utility that scans live Kubernetes clusters and reports potential issues with resources.",
+    "Url": "https://popeyecli.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Goldilocks",
+    "Description": "Utility to help identify a starting point for Kubernetes resource requests and limits.",
+    "Url": "https://goldilocks.docs.fairwinds.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Sealed Secrets",
+    "Description": "Kubernetes controller and CLI for one-way encrypted Secrets safe to commit to Git.",
+    "Url": "https://sealed-secrets.netlify.app",
+    "IsVerified": true
+  },
+  {
+    "Name": "External Secrets Operator",
+    "Description": "Kubernetes operator that integrates external secret management systems like Vault and AWS SM.",
+    "Url": "https://external-secrets.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Reloader",
+    "Description": "Kubernetes controller to watch changes in ConfigMap and Secrets and trigger rolling upgrades.",
+    "Url": "https://github.com/stakater/Reloader",
+    "IsVerified": true
+  },
+  {
+    "Name": "Descheduler",
+    "Description": "Evicts pods based on scheduling policies to rebalance Kubernetes clusters.",
+    "Url": "https://github.com/kubernetes-sigs/descheduler",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cluster Autoscaler",
+    "Description": "Component that automatically adjusts the size of a Kubernetes cluster.",
+    "Url": "https://github.com/kubernetes/autoscaler",
+    "IsVerified": true
+  },
+  {
+    "Name": "MetalLB",
+    "Description": "Load-balancer implementation for bare metal Kubernetes clusters using standard routing protocols.",
+    "Url": "https://metallb.universe.tf",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ingress-NGINX",
+    "Description": "Ingress controller for Kubernetes using NGINX as a reverse proxy and load balancer.",
+    "Url": "https://kubernetes.github.io/ingress-nginx/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rook",
+    "Description": "Cloud-native storage orchestrator for Kubernetes turning Ceph into self-managing storage.",
+    "Url": "https://rook.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Longhorn",
+    "Description": "Lightweight, reliable, and easy-to-use distributed block storage system for Kubernetes.",
+    "Url": "https://longhorn.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "MinIO Operator",
+    "Description": "Kubernetes operator for deploying and managing multi-tenant MinIO object storage.",
+    "Url": "https://min.io/docs/minio/kubernetes/upstream/",
+    "IsVerified": true
+  },
+  {
+    "Name": "CloudNativePG",
+    "Description": "Open-source Kubernetes operator designed to manage PostgreSQL workloads natively.",
+    "Url": "https://cloudnative-pg.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Strimzi",
+    "Description": "Apache Kafka on Kubernetes made simple with operators and CRDs.",
+    "Url": "https://strimzi.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "KubeVirt",
+    "Description": "Virtual machine management add-on for Kubernetes.",
+    "Url": "https://kubevirt.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "vCluster",
+    "Description": "Create fully functional virtual Kubernetes clusters inside namespaces of a host cluster.",
+    "Url": "https://www.vcluster.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Talos Linux",
+    "Description": "Modern, immutable, and minimal Linux OS designed specifically for Kubernetes.",
+    "Url": "https://www.talos.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "k0s",
+    "Description": "All-inclusive Kubernetes distribution packaged as a single static binary.",
+    "Url": "https://k0sproject.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "MicroK8s",
+    "Description": "Low-ops, minimal production Kubernetes from Canonical.",
+    "Url": "https://microk8s.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "OrbStack",
+    "Description": "Fast, light, and simple way to run Docker containers and Linux machines on macOS.",
+    "Url": "https://orbstack.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Colima",
+    "Description": "Container runtimes on macOS and Linux with minimal setup.",
+    "Url": "https://github.com/abiosoft/colima",
+    "IsVerified": true
+  },
+  {
+    "Name": "Lima",
+    "Description": "Linux virtual machines on macOS with automatic file sharing and port forwarding.",
+    "Url": "https://lima-vm.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rancher Desktop",
+    "Description": "Open-source desktop application providing container management and Kubernetes.",
+    "Url": "https://rancherdesktop.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Firecracker",
+    "Description": "Secure and fast microVMs for serverless computing from AWS.",
+    "Url": "https://firecracker-microvm.github.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "QEMU",
+    "Description": "Generic and open-source machine emulator and virtualizer.",
+    "Url": "https://www.qemu.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Multipass",
+    "Description": "Lightweight VM manager for Linux, Windows, and macOS from Ubuntu.",
+    "Url": "https://multipass.run",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cloud-init",
+    "Description": "Industry-standard multi-distribution method for cross-platform cloud instance initialization.",
+    "Url": "https://cloud-init.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Consul",
+    "Description": "Service networking solution to connect and secure services across any runtime platform.",
+    "Url": "https://www.consul.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "etcd",
+    "Description": "Strongly consistent, distributed key-value store for critical distributed system data.",
+    "Url": "https://etcd.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Spacelift",
+    "Description": "Sophisticated CI/CD platform for Infrastructure as Code including Terraform and Pulumi.",
+    "Url": "https://spacelift.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Atlantis",
+    "Description": "Terraform pull request automation tool for team collaboration.",
+    "Url": "https://www.runatlantis.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "TFLint",
+    "Description": "Pluggable Terraform linter for detecting possible errors and deprecated syntax.",
+    "Url": "https://github.com/terraform-linters/tflint",
+    "IsVerified": true
+  },
+  {
+    "Name": "tfsec",
+    "Description": "Static analysis security scanner for Terraform code.",
+    "Url": "https://aquasecurity.github.io/tfsec/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Terrascan",
+    "Description": "Detect compliance and security violations across Infrastructure as Code.",
+    "Url": "https://runterrascan.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Ansible Lint",
+    "Description": "Command-line tool for linting playbooks, roles, and collections in Ansible.",
+    "Url": "https://ansible.readthedocs.io/projects/lint/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Molecule",
+    "Description": "Testing framework designed to aid in the development and testing of Ansible roles.",
+    "Url": "https://ansible.readthedocs.io/projects/molecule/",
+    "IsVerified": true
+  },
+  {
+    "Name": "SaltStack",
+    "Description": "Event-driven infrastructure automation and remote execution engine.",
+    "Url": "https://saltproject.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Chef Infra",
+    "Description": "Infrastructure automation framework turning infrastructure into testable code.",
+    "Url": "https://www.chef.io/products/chef-infra",
+    "IsVerified": true
+  },
+  {
+    "Name": "Puppet",
+    "Description": "Automated configuration management and compliance platform for servers.",
+    "Url": "https://www.puppet.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "TeamCity",
+    "Description": "General-purpose CI/CD solution by JetBrains with rich build chain visualization.",
+    "Url": "https://www.jetbrains.com/teamcity/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Bamboo",
+    "Description": "Continuous integration and deployment server from Atlassian.",
+    "Url": "https://www.atlassian.com/software/bamboo",
+    "IsVerified": true
+  },
+  {
+    "Name": "Azure Pipelines",
+    "Description": "Cloud service that automatically builds and tests code projects for any language.",
+    "Url": "https://azure.microsoft.com/en-us/products/devops/pipelines",
+    "IsVerified": true
+  },
+  {
+    "Name": "AWS CodeBuild",
+    "Description": "Fully managed continuous integration service that compiles source code and runs tests.",
+    "Url": "https://aws.amazon.com/codebuild/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Google Cloud Build",
+    "Description": "Serverless CI/CD platform that executes builds on Google Cloud infrastructure.",
+    "Url": "https://cloud.google.com/build",
+    "IsVerified": true
+  },
+  {
+    "Name": "Harness",
+    "Description": "Software delivery platform with AI-assisted CI/CD and feature flags.",
+    "Url": "https://www.harness.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Spinnaker",
+    "Description": "Open-source, multi-cloud continuous delivery platform for releasing software changes.",
+    "Url": "https://spinnaker.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Concourse CI",
+    "Description": "Open-source continuous thing-doer built on simple resource and task primitives.",
+    "Url": "https://concourse-ci.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Semaphore CI",
+    "Description": "Fast continuous integration and delivery service for high-velocity engineering teams.",
+    "Url": "https://semaphoreci.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Travis CI",
+    "Description": "Hosted continuous integration service used to build and test software projects.",
+    "Url": "https://www.travis-ci.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "AppVeyor",
+    "Description": "Continuous integration and deployment service for Windows, Linux, and macOS.",
+    "Url": "https://www.appveyor.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cirrus CI",
+    "Description": "Modern CI system built for containers and free for open-source repositories.",
+    "Url": "https://cirrus-ci.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Buildbot",
+    "Description": "Python-based continuous integration framework for automating complex compile/test cycles.",
+    "Url": "https://buildbot.net",
+    "IsVerified": true
+  },
+  {
+    "Name": "Lerna",
+    "Description": "Fast, modern build system for managing and publishing multiple JavaScript/TypeScript packages.",
+    "Url": "https://lerna.js.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Rush",
+    "Description": "Scalable monorepo manager for the web engineered for large TypeScript codebases.",
+    "Url": "https://rushjs.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Moon",
+    "Description": "Task runner and monorepo management tool for the modern web ecosystem.",
+    "Url": "https://moonrepo.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "Pants",
+    "Description": "Ergonomic, fast, and scalable build system for Python, Go, Java, Scala, and Shell.",
+    "Url": "https://www.pantsbuild.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Please",
+    "Description": "High-performance extensible build system for reproducible polyglot builds.",
+    "Url": "https://please.build",
+    "IsVerified": true
+  },
+  {
+    "Name": "SCons",
+    "Description": "Open-source software construction tool implemented in Python.",
+    "Url": "https://scons.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Premake",
+    "Description": "Command line utility that reads scripted definitions to generate project files.",
+    "Url": "https://premake.github.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Bazelisk",
+    "Description": "User-friendly launcher for Bazel that downloads the right version per project.",
+    "Url": "https://github.com/bazelbuild/bazelisk",
+    "IsVerified": true
+  },
+  {
+    "Name": "ccache",
+    "Description": "Fast C/C++ compiler cache that speeds up recompilation.",
+    "Url": "https://ccache.dev",
+    "IsVerified": true
+  },
+  {
+    "Name": "sccache",
+    "Description": "Shared compilation cache for Rust, C, and C++ supporting cloud storage backends.",
+    "Url": "https://github.com/mozilla/sccache",
+    "IsVerified": true
+  },
+  {
+    "Name": "Mold",
+    "Description": "Modern, extremely fast drop-in replacement for existing Unix linkers.",
+    "Url": "https://github.com/rui314/mold",
+    "IsVerified": true
+  },
+  {
+    "Name": "lld",
+    "Description": "The LLVM linker designed to be a fast, drop-in replacement for GNU ld.",
+    "Url": "https://lld.llvm.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Clang",
+    "Description": "C, C++, and Objective-C compiler front end for the LLVM project.",
+    "Url": "https://clang.llvm.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "GCC",
+    "Description": "The GNU Compiler Collection supporting C, C++, Fortran, Go, and more.",
+    "Url": "https://gcc.gnu.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Zig cc",
+    "Description": "Cross-compiling C/C++ compiler driver bundled inside the Zig toolchain.",
+    "Url": "https://ziglang.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "vcpkg",
+    "Description": "Free C/C++ package manager for acquiring and managing libraries on Windows, Linux, and macOS.",
+    "Url": "https://vcpkg.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "Conan",
+    "Description": "Decentralized, open-source C and C++ package manager.",
+    "Url": "https://conan.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "NuGet",
+    "Description": "Package manager for .NET.",
+    "Url": "https://www.nuget.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Paket",
+    "Description": "Dependency manager for .NET and F# projects supporting NuGet and Git dependencies.",
+    "Url": "https://fsprojects.github.io/Paket/",
+    "IsVerified": true
+  },
+  {
+    "Name": "Cake",
+    "Description": "Cross-platform build automation system with a C# DSL.",
+    "Url": "https://cakebuild.net",
+    "IsVerified": true
+  },
+  {
+    "Name": "NUKE",
+    "Description": "Smart automation system for C#/.NET with IDE integration and strongly typed build steps.",
+    "Url": "https://nuke.build",
+    "IsVerified": true
+  },
+  {
+    "Name": "Bullseye",
+    "Description": "Lightweight .NET target runner for defining build targets in plain C#.",
+    "Url": "https://github.com/adamralph/bullseye",
+    "IsVerified": true
+  },
+  {
+    "Name": "Octopus Deploy",
+    "Description": "Automated deployment and release management server for .NET and cloud teams.",
+    "Url": "https://octopus.com",
+    "IsVerified": true
+  },
+  {
+    "Name": "Fastlane",
+    "Description": "Open-source platform aimed at simplifying Android and iOS app deployment.",
+    "Url": "https://fastlane.tools",
+    "IsVerified": true
+  },
+  {
+    "Name": "XcodeGen",
+    "Description": "Command-line tool that generates Xcode projects from a YAML spec and folder structure.",
+    "Url": "https://github.com/yonaskolb/XcodeGen",
+    "IsVerified": true
+  },
+  {
+    "Name": "Tuist",
+    "Description": "Command line tool to generate, maintain, and interact with Xcode projects at scale.",
+    "Url": "https://tuist.io",
+    "IsVerified": true
+  },
+  {
+    "Name": "CocoaPods",
+    "Description": "Dependency manager for Swift and Objective-C Cocoa projects.",
+    "Url": "https://cocoapods.org",
+    "IsVerified": true
+  },
+  {
+    "Name": "Swift Package Manager",
+    "Description": "Official tool for managing the distribution of Swift code.",
+    "Url": "https://www.swift.org/package-manager/",
+    "IsVerified": true
+  }
+]

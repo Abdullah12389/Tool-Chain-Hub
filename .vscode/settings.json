@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/a24cf12e-782c-4437-abd1-9053ba0b5eb7/resourceGroups/ToolChainHub/providers/Microsoft.Web/sites/toolchainhub",
+    "appService.deploySubpath": "toolhub\\publish"
+}

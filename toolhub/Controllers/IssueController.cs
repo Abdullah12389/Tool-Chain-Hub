@@ -4,25 +4,30 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using toolhub.Data;
 using toolhub.Hubs;
+using toolhub.Services;
 
 [Authorize]
 public class IssueController : Controller
 {
+    private const int PageSize = 50;
     private readonly IIssueRepository _issueRepository;
     private readonly IWorkflowRepository _workflowRepository;
     private readonly INotificationRepository _notificationRepository;
     private readonly IHubContext<NotificationHub> _hubContext;
+    private readonly CacheKeyHelper _cacheHelper;
 
     public IssueController(
         IIssueRepository issueRepository,
         IWorkflowRepository workflowRepository,
         INotificationRepository notificationRepository,
-        IHubContext<NotificationHub> hubContext)
+        IHubContext<NotificationHub> hubContext,
+        CacheKeyHelper cacheHelper)
     {
         _issueRepository = issueRepository;
         _workflowRepository = workflowRepository;
         _notificationRepository = notificationRepository;
         _hubContext = hubContext;
+        _cacheHelper = cacheHelper;
     }
 
     [HttpPost]
@@ -45,6 +50,7 @@ public class IssueController : Controller
         };
 
         await _issueRepository.AddAsync(issue);
+        await _cacheHelper.InvalidateIssuesAsync(WorkflowId);
         await _hubContext.Clients.All.SendAsync("ReceiveNewIssue", WorkflowId, Title);
 
         if (workflow.UserId != userId)
@@ -63,8 +69,9 @@ public class IssueController : Controller
         return RedirectToAction(nameof(Index), new { workflowId = WorkflowId });
     }
 
-    public async Task<IActionResult> Index(int workflowId)
+    public async Task<IActionResult> Index(int workflowId, int page = 0)
     {
+        if (page < 0) page = 0;
         var workflow = await _workflowRepository.GetByIdAsync(workflowId);
         if (workflow == null) return NotFound();
 
@@ -77,8 +84,14 @@ public class IssueController : Controller
         ViewBag.isOwner = workflow.UserId == userId;
         ViewBag.WorkflowId = workflowId;
         ViewBag.WorkflowTitle = workflow.Title;
+        ViewBag.Page = page;
+        ViewBag.PageSize = PageSize;
+        ViewBag.TotalCount = await _issueRepository.GetCountByWorkflowIdAsync(workflowId);
 
-        var workflowIssues = await _issueRepository.GetByWorkflowIdAsync(workflowId);
+        var workflowIssues = await _cacheHelper.GetOrSetAsync(
+            _cacheHelper.IssuesPageKey(workflowId, page),
+            () => _issueRepository.GetByWorkflowIdPagedAsync(workflowId, page * PageSize, PageSize));
+
         return View(workflowIssues);
     }
 
@@ -118,6 +131,7 @@ public class IssueController : Controller
         existing.WorkflowId = WorkflowId;
 
         await _issueRepository.UpdateAsync(existing);
+        await _cacheHelper.InvalidateIssuesAsync(existing.WorkflowId);
         return RedirectToAction(nameof(Index), new { workflowId = existing.WorkflowId });
     }
 
@@ -132,6 +146,7 @@ public class IssueController : Controller
 
         int workflowId = existing.WorkflowId;
         await _issueRepository.DeleteAsync(id);
+        await _cacheHelper.InvalidateIssuesAsync(workflowId);
         return RedirectToAction(nameof(Index), new { workflowId });
     }
 
@@ -151,6 +166,11 @@ public class IssueController : Controller
         if (issue == null) return NotFound();
 
         bool changed = await _issueRepository.ChangeStatus(id, status);
+        if (changed)
+        {
+            await _cacheHelper.InvalidateIssuesAsync(wid);
+        }
+
         if (changed && status.Equals("Resolved", StringComparison.OrdinalIgnoreCase) && issue.UserId != userId)
         {
             var notification = new Notification

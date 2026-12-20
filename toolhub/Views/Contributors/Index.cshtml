@@ -1,0 +1,136 @@
+@using toolhub.Data
+@model IEnumerable<ContributorViewModel>
+
+@{
+    var workflow = ViewBag.Workflow as Workflow;
+    bool isOwner = ViewBag.IsOwner ?? false;
+    ViewData["Title"] = $"Contributors - {workflow?.Title}";
+}
+
+@section Breadcrumb {
+    <nav aria-label="breadcrumb" class="th-breadcrumb">
+        <ol class="breadcrumb mb-0 tch-mono small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Index" class="text-decoration-none">Workflows</a></li>
+            @if (workflow != null)
+            {
+                <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Details" asp-route-id="@workflow.Id" class="text-decoration-none">@workflow.Title</a></li>
+            }
+            <li class="breadcrumb-item active" aria-current="page">Contributors</li>
+        </ol>
+    </nav>
+}
+
+<div class="tch-page-head">
+    <div>
+        <div class="tch-section-kicker mb-1">// WORKFLOW_CONTRIBUTORS</div>
+        <h1 class="tch-page-title">Contributors &mdash; @workflow?.Title</h1>
+        <p class="mb-0 mt-1" style="color: var(--th-muted);">Manage Owner, Editor, and Resolver access levels for this workflow.</p>
+    </div>
+    @if (workflow != null)
+    {
+        <a asp-controller="Workflow" asp-action="Details" asp-route-id="@workflow.Id" class="btn tch-btn-secondary btn-sm">&larr; Back to Workflow</a>
+    }
+</div>
+
+@if (TempData["ContributorError"] != null)
+{
+    <div class="alert alert-danger">@TempData["ContributorError"]</div>
+}
+@if (TempData["ContributorSuccess"] != null)
+{
+    <div class="alert alert-success">@TempData["ContributorSuccess"]</div>
+}
+
+<div class="row g-4">
+    @if (isOwner)
+    {
+        <div class="col-lg-4">
+            <div class="th-card p-4">
+                <h5 class="fw-bold mb-3">Add Contributor</h5>
+                <form asp-controller="Contributors" asp-action="AddOrUpdate" method="post">
+                    <input type="hidden" name="workflowId" value="@workflow?.Id" />
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">User Email</label>
+                        <input type="email" id="email" name="email" class="form-control tch-input" placeholder="developer@example.com" required />
+                    </div>
+                    <div class="mb-4">
+                        <label for="accessLevel" class="form-label fw-semibold">Access Level</label>
+                        <select id="accessLevel" name="accessLevel" class="form-select tch-input">
+                            <option value="Resolver">Resolver (review issues &amp; edit progress)</option>
+                            <option value="Editor">Editor (edit workflow &amp; handle issues)</option>
+                            <option value="Owner">Owner (all access)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn tch-btn-primary w-100">+ Add Contributor</button>
+                </form>
+            </div>
+        </div>
+    }
+
+    <div class="@(isOwner ? "col-lg-8" : "col-12")">
+        <div class="th-card overflow-hidden">
+            <div class="px-4 py-3 border-bottom" style="background: var(--th-bg); border-color: var(--th-border) !important;">
+                <span class="tch-mono small fw-semibold">// ASSIGNED_MEMBERS (@Model.Count())</span>
+            </div>
+            @if (!Model.Any())
+            {
+                <div class="p-4 text-center" style="color: var(--th-muted);">No contributors assigned yet.</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table mb-0 align-middle">
+                        <thead>
+                            <tr class="tch-mono small" style="color: var(--th-muted);">
+                                <th>User</th>
+                                <th>Access Level</th>
+                                @if (isOwner)
+                                {
+                                    <th>Edit Access</th>
+                                    <th class="text-end">Remove</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="fw-semibold">@item.UserName</div>
+                                        <div class="tch-mono small" style="color: var(--th-muted);">@item.Email</div>
+                                    </td>
+                                    <td>
+                                        <span class="tch-badge-verified">@item.AccessLevel</span>
+                                    </td>
+                                    @if (isOwner)
+                                    {
+                                        <td>
+                                            <form asp-controller="Contributors" asp-action="UpdateAccess" method="post" class="d-flex align-items-center gap-2">
+                                                <input type="hidden" name="workflowId" value="@item.WorkflowId" />
+                                                <input type="hidden" name="userId" value="@item.UserId" />
+                                                <select name="accessLevel" class="form-select form-select-sm tch-input w-auto">
+                                                    <option value="Resolver" selected="@(item.AccessLevel == ContributorAccessLevel.Resolver)">Resolver</option>
+                                                    <option value="Editor" selected="@(item.AccessLevel == ContributorAccessLevel.Editor)">Editor</option>
+                                                    <option value="Owner" selected="@(item.AccessLevel == ContributorAccessLevel.Owner)">Owner</option>
+                                                </select>
+                                                <button type="submit" class="btn tch-btn-secondary btn-sm">Save</button>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <form asp-controller="Contributors" asp-action="Remove" method="post" class="d-inline" onsubmit="return confirm('Remove @item.Email from this workflow?');">
+                                                <input type="hidden" name="workflowId" value="@item.WorkflowId" />
+                                                <input type="hidden" name="userId" value="@item.UserId" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                                            </form>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
