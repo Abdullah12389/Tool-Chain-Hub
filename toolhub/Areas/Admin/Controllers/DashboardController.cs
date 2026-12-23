@@ -1,5 +1,4 @@
-using System.Data;
-using Dapper;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -12,16 +11,19 @@ using toolhub.Services;
 namespace toolhub.Areas.Admin.Controllers;
 
 [Area("Admin")]
-[Authorize(Roles = "Admin")]
+[Authorize(Policy = "AdminPageAccess")]
 public class DashboardController : Controller
 {
     private const int PageSize = 50;
+    private const string ContributorClaimType = "ContributorAccess";
+    private static readonly string[] AllowedContributorClaims = ["Owner", "Editor", "Resolver"];
+
     private readonly IWorkflowRepository _workflowRepository;
     private readonly IToolRepository _toolRepository;
     private readonly IIssueRepository _issueRepository;
     private readonly INotificationRepository _notificationRepository;
+    private readonly IUserRepository _userRepository;
     private readonly IHubContext<NotificationHub> _hubContext;
-    private readonly IDbConnection _dbConnection;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly CacheKeyHelper _cacheHelper;
 
@@ -30,8 +32,8 @@ public class DashboardController : Controller
         IToolRepository toolRepository,
         IIssueRepository issueRepository,
         INotificationRepository notificationRepository,
+        IUserRepository userRepository,
         IHubContext<NotificationHub> hubContext,
-        IDbConnection dbConnection,
         UserManager<ApplicationUser> userManager,
         CacheKeyHelper cacheHelper)
     {
@@ -39,53 +41,56 @@ public class DashboardController : Controller
         _toolRepository = toolRepository;
         _issueRepository = issueRepository;
         _notificationRepository = notificationRepository;
+        _userRepository = userRepository;
         _hubContext = hubContext;
-        _dbConnection = dbConnection;
         _userManager = userManager;
         _cacheHelper = cacheHelper;
     }
 
     public async Task<IActionResult> Index()
     {
-        var workflows = await _workflowRepository.GetAllAsync();
-        var tools = await _toolRepository.GetAllAsync();
-        var issues = await _issueRepository.GetAllAsync();
-
-        ViewBag.WorkflowCount = workflows.Count();
-        ViewBag.ToolCount = tools.Count();
-        ViewBag.IssueCount = issues.Count();
-        ViewBag.UnverifiedWorkflows = workflows.Count(w => !w.IsVerified);
-        ViewBag.UserCount = await _dbConnection.ExecuteScalarAsync<int>("SELECT COUNT(Id) FROM AspNetUsers");
+        ViewBag.WorkflowCount = await _workflowRepository.GetCountAsync();
+        ViewBag.ToolCount = await _toolRepository.GetCountAsync();
+        ViewBag.IssueCount = await _issueRepository.GetCountAsync();
+        ViewBag.UnverifiedWorkflows = await _workflowRepository.GetUnverifiedCountAsync();
+        ViewBag.UserCount = await _userRepository.GetCountAsync();
 
         return View();
     }
 
+    [Authorize(Policy = "AdminOnly")]
     public async Task<IActionResult> Users(int page = 0, string? term = null)
     {
         if (page < 0) page = 0;
-        var users = await GetPagedUsersCachedAsync(page, term);
+        var users = await _cacheHelper.GetOrSetAsync(
+            _cacheHelper.AdminUsersPageKey(page, term),
+            () => _userRepository.GetPagedAsync(page * PageSize, PageSize, term));
 
         ViewBag.Page = page;
         ViewBag.PageSize = PageSize;
         ViewBag.SearchTerm = term ?? string.Empty;
-        ViewBag.TotalCount = await GetUsersCountAsync(term);
+        ViewBag.TotalCount = await _userRepository.GetCountAsync(term);
         return View(users);
     }
 
     [HttpGet]
+    [Authorize(Policy = "AdminOnly")]
     public async Task<IActionResult> SearchUsers(string? term = null, int page = 0)
     {
         if (page < 0) page = 0;
-        var users = await GetPagedUsersCachedAsync(page, term);
+        var users = await _cacheHelper.GetOrSetAsync(
+            _cacheHelper.AdminUsersPageKey(page, term),
+            () => _userRepository.GetPagedAsync(page * PageSize, PageSize, term));
 
         ViewBag.Page = page;
         ViewBag.PageSize = PageSize;
         ViewBag.SearchTerm = term ?? string.Empty;
-        ViewBag.TotalCount = await GetUsersCountAsync(term);
+        ViewBag.TotalCount = await _userRepository.GetCountAsync(term);
         return PartialView("_UserTablePartial", users);
     }
 
     [HttpPost]
+    [Authorize(Policy = "AdminOnly")]
     public async Task<IActionResult> EditUserRole(string userId, string role)
     {
         string[] allowedRoles = ["User", "Collaborator", "Admin"];
@@ -103,12 +108,70 @@ public class DashboardController : Controller
             await _userManager.RemoveFromRolesAsync(user, currentRoles);
         }
         await _userManager.AddToRoleAsync(user, role);
+        await _userManager.UpdateSecurityStampAsync(user);
+        await _cacheHelper.InvalidateAdminUsersAsync();
+
+        return RedirectToAction(nameof(Users));
+    }
+
+    [HttpGet]
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> EditUserClaims(string userId)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user == null) return NotFound();
+
+        var currentClaims = await _userManager.GetClaimsAsync(user);
+        var currentValues = currentClaims
+            .Where(c => c.Type == ContributorClaimType)
+            .Select(c => c.Value)
+            .ToHashSet(StringComparer.Ordinal);
+
+        ViewBag.UserId = user.Id;
+        ViewBag.UserEmail = user.Email ?? user.UserName ?? user.Id;
+        ViewBag.AllClaims = AllowedContributorClaims;
+        ViewBag.SelectedClaims = currentValues;
+        return View();
+    }
+
+    [HttpPost]
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> EditUserClaims(string userId, List<string>? selectedClaims)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user == null) return NotFound();
+
+        var selected = (selectedClaims ?? [])
+            .Where(v => AllowedContributorClaims.Contains(v))
+            .Distinct(StringComparer.Ordinal)
+            .ToHashSet(StringComparer.Ordinal);
+
+        var currentClaims = (await _userManager.GetClaimsAsync(user))
+            .Where(c => c.Type == ContributorClaimType)
+            .ToList();
+
+        var currentValues = currentClaims
+            .Select(c => c.Value)
+            .ToHashSet(StringComparer.Ordinal);
+
+        foreach (var value in selected.Except(currentValues))
+        {
+            await _userManager.AddClaimAsync(user, new Claim(ContributorClaimType, value));
+        }
+
+        foreach (var claim in currentClaims.Where(c => !selected.Contains(c.Value)))
+        {
+            await _userManager.RemoveClaimAsync(user, claim);
+        }
+
+        await _userManager.UpdateSecurityStampAsync(user);
         await _cacheHelper.InvalidateAdminUsersAsync();
 
         return RedirectToAction(nameof(Users));
     }
 
     [HttpPost]
+    [Authorize(Policy = "AdminOnly")]
     public async Task<IActionResult> DeleteUser(string userId)
     {
         var user = await _userManager.FindByIdAsync(userId);
@@ -174,45 +237,5 @@ public class DashboardController : Controller
         }
 
         return RedirectToAction(nameof(Tools));
-    }
-
-    private Task<List<AdminUserViewModel>> GetPagedUsersCachedAsync(int page, string? term)
-    {
-        return _cacheHelper.GetOrSetAsync(_cacheHelper.AdminUsersPageKey(page, term), async () =>
-        {
-            string? likeTerm = string.IsNullOrWhiteSpace(term) ? null : $"%{term.Trim()}%";
-            const string sql = """
-                SELECT u.Id,
-                       COALESCE(u.Email, '') AS Email,
-                       COALESCE(u.UserName, '') AS UserName,
-                       COALESCE(MIN(r.Name), 'User') AS Role,
-                       u.EmailConfirmed
-                FROM AspNetUsers u
-                LEFT JOIN AspNetUserRoles ur ON ur.UserId = u.Id
-                LEFT JOIN AspNetRoles r ON r.Id = ur.RoleId
-                WHERE (@Term IS NULL OR u.Email LIKE @Term OR u.UserName LIKE @Term)
-                GROUP BY u.Id, u.Email, u.UserName, u.EmailConfirmed
-                ORDER BY u.Email ASC, u.Id ASC
-                OFFSET @Offset ROWS FETCH NEXT @Limit ROWS ONLY
-                """;
-            var rows = await _dbConnection.QueryAsync<AdminUserViewModel>(sql, new
-            {
-                Term = likeTerm,
-                Offset = page * PageSize,
-                Limit = PageSize
-            });
-            return rows.ToList();
-        });
-    }
-
-    private Task<int> GetUsersCountAsync(string? term)
-    {
-        string? likeTerm = string.IsNullOrWhiteSpace(term) ? null : $"%{term.Trim()}%";
-        const string sql = """
-            SELECT COUNT(Id)
-            FROM AspNetUsers
-            WHERE (@Term IS NULL OR Email LIKE @Term OR UserName LIKE @Term)
-            """;
-        return _dbConnection.ExecuteScalarAsync<int>(sql, new { Term = likeTerm });
     }
 }

@@ -167,8 +167,18 @@ public class WorkflowRepository : GenericRepository<Workflow>, IWorkflowReposito
 
     public async Task<int> GetPublicCountAsync()
     {
-        string query = "SELECT COUNT(Id) FROM Workflows WHERE Visibility = @Visibility";
+        string query = "SELECT COUNT(*) FROM Workflows WHERE Visibility = @Visibility";
         return await _connection.ExecuteScalarAsync<int>(query, new { Visibility = (int)Visibility.PUBLIC });
+    }
+
+    public async Task<int> GetCountAsync()
+    {
+        return await _connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Workflows");
+    }
+
+    public async Task<int> GetUnverifiedCountAsync()
+    {
+        return await _connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Workflows WHERE IsVerified = 0");
     }
 
     public async Task<int> GetContributorCountAsync()

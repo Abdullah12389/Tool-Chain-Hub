@@ -4,6 +4,7 @@
     ViewData["Title"] = Model.Name;
     int upvoteCount = ViewBag.UpvoteCount ?? 0;
     bool hasUpvoted = ViewBag.HasUpvoted ?? false;
+    bool canEdit = ViewBag.CanEdit ?? false;
 }
 
 @section Breadcrumb {
@@ -38,9 +39,17 @@
                         <span class="tch-badge-unverified">Unverified</span>
                     }
                 </div>
-                <a asp-controller="Tool" asp-action="Index" class="btn tch-btn-secondary btn-sm">
-                    &larr; Back to Tools
-                </a>
+                <div class="d-flex gap-2">
+                    @if (canEdit)
+                    {
+                        <a asp-controller="Tool" asp-action="Edit" asp-route-id="@Model.Id" class="btn tch-btn-secondary btn-sm">
+                            Edit
+                        </a>
+                    }
+                    <a asp-controller="Tool" asp-action="Index" class="btn tch-btn-secondary btn-sm">
+                        &larr; Back to Tools
+                    </a>
+                </div>
             </div>
 
             <div class="p-4">

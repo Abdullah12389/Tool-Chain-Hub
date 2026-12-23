@@ -14,7 +14,6 @@ public class HomeController : Controller
         _toolRepository = toolRepository;
         _workflowRepository = workflowRepository;
     }
-
     public async Task<IActionResult> Index()
     {
         var allTools = await _toolRepository.GetAllAsync();

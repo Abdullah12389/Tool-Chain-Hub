@@ -49,7 +49,7 @@
                         <li class="nav-item">
                             <a class="nav-link" href="/#featured-chains">Featured</a>
                         </li>
-                        @if (User.IsInRole("Admin"))
+                        @if (User.IsInRole("Admin") || User.IsInRole("Collaborator"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link tch-admin-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>

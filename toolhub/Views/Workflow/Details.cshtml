@@ -6,6 +6,7 @@
     var tools = ViewBag.Tools as IEnumerable<Tool> ?? Enumerable.Empty<Tool>();
     var upvoteCount = ViewBag.UpvoteCount ?? 0;
     var hasUpvoted = ViewBag.HasUpvoted ?? false;
+    bool canEdit = ViewBag.CanEdit ?? false;
 }
 
 @section Breadcrumb {
@@ -54,6 +55,12 @@
             <a asp-controller="Workflow" asp-action="Index" class="btn tch-btn-secondary btn-sm">
                 &larr; Back to Workflows
             </a>
+            @if (canEdit)
+            {
+                <a asp-controller="Workflow" asp-action="Edit" asp-route-id="@Model.Id" class="btn tch-btn-secondary btn-sm">
+                    Edit
+                </a>
+            }
             <a asp-controller="Contributors" asp-action="Index" asp-route-workflowId="@Model.Id" class="btn tch-btn-secondary btn-sm">
                 Contributors
             </a>
@@ -77,9 +84,18 @@
             <p class="mb-0" style="font-size: 1.03rem; line-height: 1.6;">@Model.Description</p>
         </div>
 
-        <div class="mb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div class="tch-stat-label mb-0">Workflow Diagram</div>
-            <span class="tch-mono small" style="color: var(--th-muted);">Read-only Drawflow view &middot; Created @Model.CreatedAt.ToString("MMM dd, yyyy")</span>
+        <div class="tch-canvas-toolbar">
+            <div class="d-flex align-items-center gap-2">
+                <div class="tch-stat-label mb-0">Workflow Diagram</div>
+                <span class="tch-node-id" id="dfNodeCount">0 nodes</span>
+                <span class="tch-mono small d-none d-md-inline" style="color: var(--th-muted);">Created @Model.CreatedAt.ToString("MMM dd, yyyy")</span>
+            </div>
+            <div class="tch-zoom-group" aria-label="Canvas zoom controls">
+                <button type="button" onclick="dfZoomOut()" title="Zoom out">&minus;</button>
+                <span class="tch-zoom-readout" id="dfZoomReadout">100%</span>
+                <button type="button" onclick="dfZoomIn()" title="Zoom in">+</button>
+                <button type="button" onclick="dfZoomReset()" title="Reset zoom">Reset</button>
+            </div>
         </div>
 
         <div id="drawflow" class="tch-drawflow-frame"></div>
@@ -101,9 +117,31 @@
     <script>
         const container = document.getElementById("drawflow");
         const editor = new Drawflow(container);
+        editor.zoom_min = 0.4;
+        editor.zoom_max = 1.6;
+        editor.zoom_value = 0.1;
 
-        editor.editor_mode = "fixed";
+        editor.editor_mode = "view";
         editor.start();
+
+        function updateCanvasMeta() {
+            const countEl = document.getElementById("dfNodeCount");
+            if (countEl) {
+                const nodes = editor.export().drawflow.Home.data || {};
+                const n = Object.keys(nodes).length;
+                countEl.textContent = n + (n === 1 ? " node" : " nodes");
+            }
+            const zoomEl = document.getElementById("dfZoomReadout");
+            if (zoomEl) {
+                zoomEl.textContent = Math.round(editor.zoom * 100) + "%";
+            }
+        }
+
+        function dfZoomIn() { editor.zoom_in(); updateCanvasMeta(); }
+        function dfZoomOut() { editor.zoom_out(); updateCanvasMeta(); }
+        function dfZoomReset() { editor.zoom_reset(); updateCanvasMeta(); }
+
+        editor.on("zoom", updateCanvasMeta);
 
         const savedJson = @Html.Raw(Json.Serialize(Model.GraphJson));
         if (savedJson) {
@@ -112,6 +150,7 @@
             const startHtml = document.getElementById("tpl-node-start").innerHTML;
             editor.addNode("start", 0, 1, 80, 200, "start-node", {}, startHtml);
         }
+        updateCanvasMeta();
     </script>
     <script>
         const currentWorkflowId = @Model.Id;

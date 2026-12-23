@@ -1,9 +1,8 @@
 using System.Data;
-using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using toolhub.Authorization;
 using toolhub.Data;
 using toolhub.Hubs;
 using toolhub.Middleware;
@@ -25,6 +24,11 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.R
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+    options.ValidationInterval = TimeSpan.FromMinutes(1);
+});
+
 // 2.2 App Type Services
 builder.Services.AddControllersWithViews();
 builder.Services.AddSignalR();
@@ -32,16 +36,19 @@ builder.Services.AddDistributedMemoryCache();
 builder.Services.AddResponseCaching();
 builder.Services.AddSession();
 
-// 2.3 Authorization Policies & Handlers
-builder.Services.AddSingleton<IAuthorizationHandler, ContributorAccessHandler>();
+// 2.3 Authorization Policies (RequireClaim only)
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy("ContributorOwner", policy =>
-        policy.Requirements.Add(new ContributorAccessRequirement(ContributorAccessLevel.Owner)));
+        policy.RequireClaim("ContributorAccess", "Owner"));
     options.AddPolicy("ContributorEditor", policy =>
-        policy.Requirements.Add(new ContributorAccessRequirement(ContributorAccessLevel.Owner, ContributorAccessLevel.Editor)));
+        policy.RequireClaim("ContributorAccess", "Owner", "Editor"));
     options.AddPolicy("ContributorResolver", policy =>
-        policy.Requirements.Add(new ContributorAccessRequirement(ContributorAccessLevel.Owner, ContributorAccessLevel.Resolver)));
+        policy.RequireClaim("ContributorAccess", "Owner", "Resolver"));
+    options.AddPolicy("AdminPageAccess", policy =>
+        policy.RequireClaim(ClaimTypes.Role, "Admin", "Collaborator"));
+    options.AddPolicy("AdminOnly", policy =>
+        policy.RequireClaim(ClaimTypes.Role, "Admin"));
 });
 
 // 2.4 Dependency Injection
@@ -54,6 +61,7 @@ builder.Services.AddScoped<IToolUpvoteRepository, ToolUpvoteRepostiory>();
 builder.Services.AddScoped<IWorkflowUpvoteRepository, WorkflowUpvoteRepository>();
 builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 builder.Services.AddScoped<IContributorsRepository, ContributorsRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 // 3. App building
 var app = builder.Build();

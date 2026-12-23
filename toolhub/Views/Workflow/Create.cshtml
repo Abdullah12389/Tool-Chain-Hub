@@ -91,6 +91,20 @@
                 </div>
             }
 
+            <!-- Drawflow Canvas Controls -->
+            <div class="tch-canvas-toolbar">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="tch-node-id" id="dfNodeCount">1 node</span>
+                    <span class="tch-mono small" style="color: var(--th-muted);">Drag nodes &middot; connect orange ports &middot; right-click to delete</span>
+                </div>
+                <div class="tch-zoom-group" aria-label="Canvas zoom controls">
+                    <button type="button" onclick="dfZoomOut()" title="Zoom out">&minus;</button>
+                    <span class="tch-zoom-readout" id="dfZoomReadout">100%</span>
+                    <button type="button" onclick="dfZoomIn()" title="Zoom in">+</button>
+                    <button type="button" onclick="dfZoomReset()" title="Reset zoom">Reset</button>
+                </div>
+            </div>
+
             <!-- Drawflow Canvas -->
             <div id="drawflow" class="tch-drawflow-frame mb-4"></div>
 
@@ -140,9 +154,33 @@
         const isViewOnly = @isViewOnly.ToString().ToLower();
         const container = document.getElementById("drawflow");
         const editor = new Drawflow(container);
+        editor.zoom_min = 0.4;
+        editor.zoom_max = 1.6;
+        editor.zoom_value = 0.1;
 
         if (isViewOnly) editor.editor_mode = "fixed";
         editor.start();
+
+        function updateCanvasMeta() {
+            const countEl = document.getElementById("dfNodeCount");
+            if (countEl) {
+                const nodes = editor.export().drawflow.Home.data || {};
+                const n = Object.keys(nodes).length;
+                countEl.textContent = n + (n === 1 ? " node" : " nodes");
+            }
+            const zoomEl = document.getElementById("dfZoomReadout");
+            if (zoomEl) {
+                zoomEl.textContent = Math.round(editor.zoom * 100) + "%";
+            }
+        }
+
+        function dfZoomIn() { editor.zoom_in(); updateCanvasMeta(); }
+        function dfZoomOut() { editor.zoom_out(); updateCanvasMeta(); }
+        function dfZoomReset() { editor.zoom_reset(); updateCanvasMeta(); }
+
+        editor.on("nodeCreated", updateCanvasMeta);
+        editor.on("nodeRemoved", updateCanvasMeta);
+        editor.on("zoom", updateCanvasMeta);
 
         const savedJson = document.getElementById("GraphJson").value;
         if (savedJson) {
@@ -151,11 +189,18 @@
             const startHtml = document.getElementById("tpl-node-start").innerHTML;
             editor.addNode("start", 0, 1, 80, 200, "start-node", {}, startHtml);
         }
+        updateCanvasMeta();
 
-        function addSelectedToolNode(fromNodeId = null, x = 350, y = 200) {
+        let cascadeOffset = 0;
+        function addSelectedToolNode(fromNodeId = null, x = null, y = null) {
             const select = document.getElementById("toolSelector");
             if (!select.value) return;
             const html = document.getElementById(`tpl-node-${select.value}`).innerHTML;
+            if (x === null || y === null) {
+                x = 340 + (cascadeOffset % 3) * 40;
+                y = 140 + (cascadeOffset % 4) * 55;
+                cascadeOffset++;
+            }
             const newId = editor.addNode("tool", 1, 1, x, y, "tool-node", { toolId: select.value }, html);
 
             if (fromNodeId) {

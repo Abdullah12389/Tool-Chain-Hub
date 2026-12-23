@@ -4,79 +4,77 @@
 @{
     bool isEdit = ViewBag.Page == "Edit";
     ViewData["Title"] = isEdit ? "Edit Issue" : "Report New Issue";
-    var workflows = ViewBag.Workflows as IEnumerable<Workflow> ?? Enumerable.Empty<Workflow>();
-    int? selectedWorkflowId = Model?.WorkflowId ?? ViewBag.SelectedWorkflowId as int?;
+    int selectedWorkflowId = Model?.WorkflowId ?? ViewBag.SelectedWorkflowId as int? ?? 0;
+    string workflowTitle = ViewBag.WorkflowTitle as string ?? $"Workflow #{selectedWorkflowId}";
 }
 
 @section Breadcrumb {
     <nav aria-label="breadcrumb" class="th-breadcrumb">
-        <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-            <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Index">Workflows</a></li>
+        <ol class="breadcrumb mb-0 tch-mono small">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Index" class="text-decoration-none">Workflows</a></li>
+            @if (selectedWorkflowId > 0)
+            {
+                <li class="breadcrumb-item"><a asp-controller="Workflow" asp-action="Details" asp-route-id="@selectedWorkflowId" class="text-decoration-none">@workflowTitle</a></li>
+            }
             <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
         </ol>
     </nav>
 }
 
-<div class="row justify-content-center">
+<div class="row justify-content-center py-2">
     <div class="col-md-8 col-lg-6">
-        <div class="card th-card">
-            <div class="card-header bg-white border-bottom py-3">
-                <h4 class="mb-0 fw-bold">@ViewData["Title"]</h4>
+        <div class="th-card overflow-hidden">
+            <div class="px-4 py-3 border-bottom d-flex justify-content-between align-items-center" style="background: var(--th-bg); border-color: var(--th-border) !important;">
+                <div>
+                    <div class="tch-section-kicker mb-0">// @(isEdit ? "EDIT_ISSUE" : "REPORT_ISSUE")</div>
+                    <h1 class="h4 mb-0 fw-bold">@ViewData["Title"]</h1>
+                </div>
+                <span class="tch-node-id">WF-@selectedWorkflowId</span>
             </div>
-            <div class="card-body p-4">
+
+            <div class="p-4">
                 <form asp-controller="Issue" asp-action="@(isEdit ? "Edit" : "Create")" method="post">
                     @if (isEdit)
                     {
                         <input type="hidden" name="Id" value="@Model?.Id" />
                     }
+                    <input type="hidden" id="WorkflowId" name="WorkflowId" value="@selectedWorkflowId" />
+
+                    <div class="mb-3 p-3 rounded d-flex justify-content-between align-items-center" style="background: var(--th-bg); border: 1px solid var(--th-border);">
+                        <div>
+                            <div class="tch-stat-label mb-1">Target Workflow</div>
+                            <div class="fw-semibold">@workflowTitle</div>
+                        </div>
+                        <span class="tch-node-id">WF-@selectedWorkflowId</span>
+                    </div>
 
                     <div class="mb-3">
                         <label for="Title" class="form-label fw-semibold">Title</label>
                         <input type="text"
-                               class="form-control"
+                               class="form-control tch-input"
                                id="Title"
                                name="Title"
                                value="@Model?.Title"
+                               placeholder="Brief summary of the issue"
                                required />
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="WorkflowId" class="form-label fw-semibold">Workflow</label>
-                        <select class="form-select" id="WorkflowId" name="WorkflowId" required>
-                            <option value="">-- Select Workflow --</option>
-                            @foreach (var wf in workflows)
-                            {
-                                <option value="@wf.Id" selected="@(selectedWorkflowId == wf.Id)">
-                                    @wf.Title
-                                </option>
-                            }
-                        </select>
                     </div>
 
                     <div class="mb-4">
                         <label for="Desciption" class="form-label fw-semibold">Description</label>
-                        <textarea class="form-control"
+                        <textarea class="form-control tch-input"
                                   id="Desciption"
                                   name="Desciption"
-                                  rows="3"
+                                  rows="4"
+                                  placeholder="Steps to reproduce or expected behavior..."
                                   required>@Model?.Desciption</textarea>
                     </div>
 
-                    <div class="d-flex justify-content-end gap-2">
-                        @if (selectedWorkflowId.HasValue && selectedWorkflowId.Value > 0)
-                        {
-                            <a asp-controller="Issue" asp-action="Index" asp-route-workflowId="@selectedWorkflowId.Value" class="btn btn-outline-secondary">
-                                Cancel
-                            </a>
-                        }
-                        else
-                        {
-                            <a asp-controller="Workflow" asp-action="Index" class="btn btn-outline-secondary">
-                                Cancel
-                            </a>
-                        }
-                        <button type="submit" class="btn btn-primary">
+                    <div class="d-flex justify-content-end gap-2 pt-2 border-top" style="border-color: var(--th-border) !important;">
+                        <a asp-controller="Issue" asp-action="Index" asp-route-workflowId="@selectedWorkflowId" class="btn tch-btn-secondary px-3">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn tch-btn-primary px-4">
                             @(isEdit ? "Update Issue" : "Submit Issue")
                         </button>
                     </div>

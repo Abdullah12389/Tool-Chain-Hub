@@ -34,8 +34,13 @@ public class IssueReposiory : GenericRepository<Issue>, IIssueRepository
 
     public async Task<int> GetCountByWorkflowIdAsync(int workflowId)
     {
-        const string query = "SELECT COUNT(Id) FROM Issues WHERE WorkflowId = @WorkflowId";
+        const string query = "SELECT COUNT(*) FROM Issues WHERE WorkflowId = @WorkflowId";
         return await _connection.ExecuteScalarAsync<int>(query, new { WorkflowId = workflowId });
+    }
+
+    public async Task<int> GetCountAsync()
+    {
+        return await _connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM Issues");
     }
 
     public async Task<IEnumerable<IssueViewModel>> GetByUserIdAsync(string userId, string? term = null)

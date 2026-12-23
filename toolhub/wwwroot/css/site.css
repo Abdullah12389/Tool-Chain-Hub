@@ -1112,3 +1112,232 @@ body {
   padding: 1rem 1.5rem;
   text-align: center;
 }
+
+/* =========================================================
+   Drawflow Canvas Beautification (Create & Details)
+   ========================================================= */
+.tch-drawflow-frame {
+  position: relative;
+  height: 520px;
+  width: 100%;
+  background-color: var(--th-bg);
+  background-image:
+    radial-gradient(var(--th-border-strong) 1px, transparent 1px),
+    linear-gradient(to right, rgba(226, 224, 219, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 224, 219, 0.35) 1px, transparent 1px);
+  background-size: 20px 20px, 100px 100px, 100px 100px;
+  border: 1px solid var(--th-border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 4px rgba(26, 26, 26, 0.04);
+}
+
+.tch-canvas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.tch-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--th-border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--th-surface);
+}
+
+.tch-zoom-group button {
+  border: 0;
+  background: transparent;
+  color: var(--th-text);
+  font-family: var(--th-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.28rem 0.6rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tch-zoom-group button:hover {
+  background: var(--th-surface-warm);
+  color: var(--th-primary);
+}
+
+.tch-zoom-group .tch-zoom-readout {
+  font-family: var(--th-font-mono);
+  font-size: 0.74rem;
+  color: var(--th-muted);
+  padding: 0 0.5rem;
+  border-left: 1px solid var(--th-border);
+  border-right: 1px solid var(--th-border);
+}
+
+.drawflow .drawflow-node {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  min-width: 196px;
+  width: 210px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(26, 26, 26, 0.07);
+  transition: box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.drawflow .drawflow-node:hover {
+  box-shadow: 0 10px 24px rgba(26, 26, 26, 0.12);
+}
+
+.drawflow .drawflow-node.selected .tch-df-node {
+  border-color: var(--th-primary) !important;
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.18);
+}
+
+.tch-df-node {
+  background: var(--th-surface);
+  border: 1.5px solid var(--th-border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.tch-df-start {
+  background: var(--th-dark);
+  border-color: var(--th-dark);
+  color: #FFFFFF;
+}
+
+.tch-df-node-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--th-border);
+}
+
+.tch-df-start .tch-df-node-head {
+  border-bottom-color: var(--th-dark-border);
+}
+
+.tch-df-title {
+  font-family: var(--th-font-sans);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.tch-df-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #9CA3AF;
+  flex-shrink: 0;
+}
+
+.tch-df-dot.is-start {
+  background: var(--th-primary);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.25);
+}
+
+.tch-df-dot.is-verified {
+  background: var(--th-success);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.tch-df-node-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  background: var(--th-bg);
+}
+
+.tch-df-start .tch-df-node-body {
+  background: #232320;
+}
+
+.tch-df-link {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--th-primary);
+  text-decoration: none;
+}
+
+.tch-df-link:hover {
+  text-decoration: underline;
+}
+
+.tch-df-actions {
+  gap: 3px;
+}
+
+.tch-df-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px !important;
+  border: 1px solid var(--th-border-strong);
+  background: var(--th-surface);
+  color: var(--th-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tch-df-btn.tch-df-add:hover {
+  background: var(--th-success);
+  border-color: var(--th-success);
+  color: #FFFFFF;
+}
+
+.tch-df-btn.tch-df-del:hover {
+  background: var(--th-danger);
+  border-color: var(--th-danger);
+  color: #FFFFFF;
+}
+
+.drawflow .drawflow-node .input,
+.drawflow .drawflow-node .output {
+  width: 14px !important;
+  height: 14px !important;
+  background: var(--th-surface) !important;
+  border: 2.5px solid var(--th-primary) !important;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.drawflow .drawflow-node .input:hover,
+.drawflow .drawflow-node .output:hover {
+  background: var(--th-primary) !important;
+  transform: scale(1.2);
+}
+
+.drawflow .connection .main-path {
+  stroke: var(--th-primary) !important;
+  stroke-width: 3px !important;
+  stroke-dasharray: 8 5;
+  animation: tch-flow 1.8s linear infinite;
+}
+
+.drawflow .connection .main-path:hover {
+  stroke: var(--th-success) !important;
+  stroke-width: 4px !important;
+}
+
+.drawflow .connection .point {
+  fill: var(--th-primary) !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 2px;
+}
+
+.drawflow-delete {
+  background: var(--th-danger) !important;
+  border: 2px solid #FFFFFF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}

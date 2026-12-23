@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Edit User Claims";
+    string userId = ViewBag.UserId as string ?? "";
+    string userEmail = ViewBag.UserEmail as string ?? "";
+    string[] allClaims = ViewBag.AllClaims as string[] ?? [];
+    var selectedClaims = ViewBag.SelectedClaims as HashSet<string> ?? new HashSet<string>();
+}
+
+<div class="tch-page-head">
+    <div>
+        <div class="tch-section-kicker mb-1">// USER_CLAIMS</div>
+        <h1 class="tch-page-title">Edit Claims &mdash; @userEmail</h1>
+        <p class="mb-0 mt-1" style="color: var(--th-muted);">Select ContributorAccess claims for this user.</p>
+    </div>
+    <a asp-action="Users" class="btn tch-btn-secondary btn-sm">&larr; Back to Users</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="th-card p-4">
+            <form asp-area="Admin" asp-controller="Dashboard" asp-action="EditUserClaims" method="post">
+                <input type="hidden" name="userId" value="@userId" />
+
+                <div class="mb-4">
+                    <div class="form-label fw-semibold mb-2">ContributorAccess Claims</div>
+                    @foreach (var claim in allClaims)
+                    {
+                        <div class="form-check mb-2">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="selectedClaims"
+                                   value="@claim"
+                                   id="claim_@claim"
+                                   checked="@selectedClaims.Contains(claim)" />
+                            <label class="form-check-label tch-mono" for="claim_@claim">@claim</label>
+                        </div>
+                    }
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Users" class="btn tch-btn-secondary">Cancel</a>
+                    <button type="submit" class="btn tch-btn-primary">Save Claims</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

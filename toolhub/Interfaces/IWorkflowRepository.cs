@@ -9,6 +9,8 @@ public interface IWorkflowRepository : IGenericRepository<Workflow>
     Task<IEnumerable<Workflow>> SearchPublicAsync(string? term);
     Task<IEnumerable<Workflow>> GetByUserIdAsync(string userId, string? term = null);
     Task<int> GetPublicCountAsync();
+    Task<int> GetCountAsync();
+    Task<int> GetUnverifiedCountAsync();
     Task<int> GetContributorCountAsync();  
     Task<bool> UpdateWorkflowWithToolsAsync(List<int> toolIds, Workflow workflow);
     Task<IEnumerable<Workflow>> GetPublicPagedAsync(int offset, int limit = 50);

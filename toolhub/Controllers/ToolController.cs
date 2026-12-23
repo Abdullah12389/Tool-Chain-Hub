@@ -153,6 +153,7 @@ public class ToolController : Controller
 
         ViewBag.UpvoteCount = await _upvoteRepository.GetToolUpvoteCount(id);
         ViewBag.HasUpvoted = userId != null && await _upvoteRepository.GetUpvote(id, userId) != null;
+        ViewBag.CanEdit = userId != null && tool.UserId == userId;
         return View(tool);
     }
 }

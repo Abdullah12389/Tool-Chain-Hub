@@ -11,19 +11,22 @@
 </div>
 
 <div class="row g-3">
-    <div class="col-md-6 col-lg-3">
-        <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
-            <div>
-                <div class="th-stat-label">Registered Users</div>
-                <div class="th-stat-value">@ViewBag.UserCount</div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-6 col-lg-3">
+            <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="th-stat-label">Registered Users</div>
+                    <div class="th-stat-value">@ViewBag.UserCount</div>
+                </div>
+                <a asp-action="Users" class="tch-mono small fw-semibold text-decoration-none mt-3 d-inline-block" style="color: var(--th-primary);">
+                    Manage Users &rarr;
+                </a>
             </div>
-            <a asp-action="Users" class="tch-mono small fw-semibold text-decoration-none mt-3 d-inline-block" style="color: var(--th-primary);">
-                Manage Users &rarr;
-            </a>
         </div>
-    </div>
+    }
 
-    <div class="col-md-6 col-lg-3">
+    <div class="@(User.IsInRole("Admin") ? "col-md-6 col-lg-3" : "col-md-4")">
         <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
             <div>
                 <div class="th-stat-label">Total Workflows</div>
@@ -35,7 +38,7 @@
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
+    <div class="@(User.IsInRole("Admin") ? "col-md-6 col-lg-3" : "col-md-4")">
         <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
             <div>
                 <div class="th-stat-label">Total Tools</div>
@@ -47,7 +50,7 @@
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
+    <div class="@(User.IsInRole("Admin") ? "col-md-6 col-lg-3" : "col-md-4")">
         <div class="th-stat-card h-100 d-flex flex-column justify-content-between">
             <div>
                 <div class="th-stat-label">Pending Verification</div>

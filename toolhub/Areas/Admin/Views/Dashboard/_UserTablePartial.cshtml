@@ -28,6 +28,7 @@ else
                         <th>User</th>
                         <th>Current Role</th>
                         <th>Update Role</th>
+                        <th>Claims</th>
                         <th class="text-end">Delete</th>
                     </tr>
                 </thead>
@@ -54,6 +55,9 @@ else
                                     </select>
                                     <button type="submit" class="btn tch-btn-secondary btn-sm">Save</button>
                                 </form>
+                            </td>
+                            <td>
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="EditUserClaims" asp-route-userId="@user.Id" class="btn tch-btn-secondary btn-sm">Claims</a>
                             </td>
                             <td class="text-end">
                                 <form asp-area="Admin" asp-controller="Dashboard" asp-action="DeleteUser" method="post" class="d-inline" onsubmit="return confirm('Delete user @user.Email?');">

@@ -12,17 +12,20 @@ public class WorkflowController : Controller
     private readonly IWorkflowRepository _workflowRepository;
     private readonly IToolRepository _toolRepository;
     private readonly IWorkflowUpvoteRepository _upvoteRepository;
+    private readonly IContributorsRepository _contributorsRepository;
     private readonly CacheKeyHelper _cacheHelper;
 
     public WorkflowController(
         IWorkflowRepository workflowRepository,
         IToolRepository toolRepository,
         IWorkflowUpvoteRepository upvoteRepository,
+        IContributorsRepository contributorsRepository,
         CacheKeyHelper cacheHelper)
     {
         _upvoteRepository = upvoteRepository;
         _workflowRepository = workflowRepository;
         _toolRepository = toolRepository;
+        _contributorsRepository = contributorsRepository;
         _cacheHelper = cacheHelper;
     }
 
@@ -104,7 +107,13 @@ public class WorkflowController : Controller
         if (workflow == null) return NotFound();
 
         string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (workflow.UserId != userId) return Forbid();
+        bool canEdit = userId != null && workflow.UserId == userId;
+        if (!canEdit && userId != null)
+        {
+            var contrib = await _contributorsRepository.GetByUserAndWorkflowAsync(userId, workflow.Id);
+            canEdit = contrib != null && (contrib.AccessLevel == ContributorAccessLevel.Owner || contrib.AccessLevel == ContributorAccessLevel.Editor);
+        }
+        if (!canEdit) return Forbid();
 
         ViewBag.Page = "Edit";
         ViewBag.IsViewOnly = false;
@@ -119,7 +128,13 @@ public class WorkflowController : Controller
         if (existing == null) return NotFound();
 
         string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (existing.UserId != userId) return Forbid();
+        bool canEdit = userId != null && existing.UserId == userId;
+        if (!canEdit && userId != null)
+        {
+            var contrib = await _contributorsRepository.GetByUserAndWorkflowAsync(userId, existing.Id);
+            canEdit = contrib != null && (contrib.AccessLevel == ContributorAccessLevel.Owner || contrib.AccessLevel == ContributorAccessLevel.Editor);
+        }
+        if (!canEdit) return Forbid();
 
         existing.Title = Title;
         existing.Description = Description;
@@ -179,9 +194,17 @@ public class WorkflowController : Controller
 
         HttpContext.Session.SetString("RecentWorkflows", JsonSerializer.Serialize(recent));
 
+        bool canEdit = userId != null && workflow.UserId == userId;
+        if (!canEdit && userId != null)
+        {
+            var contrib = await _contributorsRepository.GetByUserAndWorkflowAsync(userId, workflow.Id);
+            canEdit = contrib != null && (contrib.AccessLevel == ContributorAccessLevel.Owner || contrib.AccessLevel == ContributorAccessLevel.Editor);
+        }
+
         ViewBag.Tools = await _toolRepository.GetAllAsync();
         ViewBag.UpvoteCount = await _upvoteRepository.GetWorkflowUpvoteCount(id);
         ViewBag.HasUpvoted = userId != null && await _upvoteRepository.GetUpvote(id, userId) != null;
+        ViewBag.CanEdit = canEdit;
         return View(workflow);
     }
 

@@ -98,8 +98,16 @@ public class IssueController : Controller
     [HttpGet]
     public async Task<IActionResult> Create(int? workflowId = null)
     {
-        ViewBag.Workflows = await _workflowRepository.GetPublicAsync();
-        ViewBag.SelectedWorkflowId = workflowId;
+        if (!workflowId.HasValue || workflowId.Value <= 0)
+        {
+            return RedirectToAction("Index", "Workflow");
+        }
+
+        var workflow = await _workflowRepository.GetByIdAsync(workflowId.Value);
+        if (workflow == null) return NotFound();
+
+        ViewBag.SelectedWorkflowId = workflow.Id;
+        ViewBag.WorkflowTitle = workflow.Title;
         return View();
     }
 
@@ -112,8 +120,10 @@ public class IssueController : Controller
         string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (issue.UserId != userId) return Forbid();
 
+        var workflow = await _workflowRepository.GetByIdAsync(issue.WorkflowId);
         ViewBag.Page = "Edit";
-        ViewBag.Workflows = await _workflowRepository.GetPublicAsync();
+        ViewBag.SelectedWorkflowId = issue.WorkflowId;
+        ViewBag.WorkflowTitle = workflow?.Title ?? $"Workflow #{issue.WorkflowId}";
         return View("Create", issue);
     }
 
