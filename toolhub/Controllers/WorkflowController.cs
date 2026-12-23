@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using toolhub.Data;
 using toolhub.Services;
@@ -13,6 +14,8 @@ public class WorkflowController : Controller
     private readonly IToolRepository _toolRepository;
     private readonly IWorkflowUpvoteRepository _upvoteRepository;
     private readonly IContributorsRepository _contributorsRepository;
+    private readonly UserManager<ApplicationUser> _userManager;
+    private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly CacheKeyHelper _cacheHelper;
 
     public WorkflowController(
@@ -20,12 +23,16 @@ public class WorkflowController : Controller
         IToolRepository toolRepository,
         IWorkflowUpvoteRepository upvoteRepository,
         IContributorsRepository contributorsRepository,
+        UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager,
         CacheKeyHelper cacheHelper)
     {
         _upvoteRepository = upvoteRepository;
         _workflowRepository = workflowRepository;
         _toolRepository = toolRepository;
         _contributorsRepository = contributorsRepository;
+        _userManager = userManager;
+        _signInManager = signInManager;
         _cacheHelper = cacheHelper;
     }
 
@@ -93,6 +100,19 @@ public class WorkflowController : Controller
             : ToolIds.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
 
         await _workflowRepository.AddWorkflowWithToolsAsync(toolList, workflow);
+
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user != null)
+        {
+            var claims = await _userManager.GetClaimsAsync(user);
+            if (!claims.Any(c => c.Type == "ContributorAccess" && c.Value == "Owner"))
+            {
+                await _userManager.AddClaimAsync(user, new Claim("ContributorAccess", "Owner"));
+                await _userManager.UpdateSecurityStampAsync(user);
+                await _signInManager.RefreshSignInAsync(user);
+            }
+        }
+
         await _cacheHelper.InvalidateWorkflowsAsync();
 
         return Visibility == Visibility.PRIVATE

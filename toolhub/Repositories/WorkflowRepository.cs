@@ -25,6 +25,9 @@ public class WorkflowRepository : GenericRepository<Workflow>, IWorkflowReposito
         string addContributer = $@"
             INSERT INTO Contributers (WorkflowId, UserId, Role) 
             VALUES (@WorkflowId,@UserId,@Role);";
+        string addContributor = @"
+            INSERT INTO Contributors (WorkflowId, UserId, AccessLevel, CreatedAt)
+            VALUES (@WorkflowId, @UserId, @AccessLevel, @CreatedAt);";
 
         using IDbTransaction transaction = _connection.BeginTransaction();
         try
@@ -53,6 +56,7 @@ public class WorkflowRepository : GenericRepository<Workflow>, IWorkflowReposito
                 );
             }
             await _connection.ExecuteAsync(addContributer, new {WorkflowId = workflowId, UserId = workflow.UserId, Role = Role.Owner},transaction);
+            await _connection.ExecuteAsync(addContributor, new { WorkflowId = workflowId, UserId = workflow.UserId, AccessLevel = (int)ContributorAccessLevel.Owner, CreatedAt = DateTime.UtcNow }, transaction);
 
             transaction.Commit();
             return workflowId;
